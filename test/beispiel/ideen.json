@@ -1,0 +1,488 @@
+[
+ {
+  "id": "so-bohinj-soca",
+  "titel": "Bohinj + Soča-Tal (Kobarid)",
+  "land": "SI",
+  "region": "Julische Alpen / Triglav-Nationalpark",
+  "arten": [
+   "see",
+   "natur",
+   "berg",
+   "familie"
+  ],
+  "zeiten": [
+   "sommer",
+   "pfingsten"
+  ],
+  "anreise": [
+   "auto"
+  ],
+  "fahrzeit_h": 5,
+  "dauer": "10–11 Tage",
+  "stationen": [
+   {
+    "ort": "Bohinj (Stara Fužina oder Ribčev Laz)",
+    "naechte": 5,
+    "warum": "Großer, ruhigerer Bergsee statt Bled; Klamm, Wasserfall und Seilbahn in kurzer Distanz, viele Ferienwohnungen in den Dörfern."
+   },
+   {
+    "ort": "Kobarid",
+    "naechte": 5,
+    "warum": "Kleiner Ort im Soča-Tal mit smaragdgrünem Fluss, Hängebrücken und dem Kozjak-Wasserfall direkt vor der Tür; Tolminer Klammen in 20 Minuten."
+   }
+  ],
+  "highlights": [
+   "Mostnica-Klamm (Korita Mostnice) ab Stara Fužina: schmale Schlucht, Rundweg; laut bohinj.si nur zwei kurze Anstiege von je ca. 5 Minuten",
+   "Vogel-Seilbahn auf 1535 m, ca. 1000 m über dem Bohinjer See; Kombipaket mit Schifffahrt, Savica-Wasserfall und Mostnica-Klamm",
+   "Bootsfahrt über den Bohinjer See und Spaziergang zum Savica-Wasserfall (Treppenweg zum Aussichtspunkt)",
+   "Kozjak-Wasserfall über den Historischen Weg Kobarid mit Hängebrücken über die Soča",
+   "Tolminer Klammen (Tolminska korita): Rundweg am tiefsten Punkt des Triglav-Nationalparks"
+  ],
+  "trubel": 2,
+  "kosten": 2,
+  "passt_weil": "Klammen, Wasserfälle, Bergsee mit Boot und eine Seilbahn – alles mit kurzen Wegen und für eine Sechsjährige machbar; Bohinj ist deutlich ruhiger als Bled.",
+  "hinweise": "Savica-Wasserfall ist laut bohinj.si einer der meistbesuchten Orte Sloweniens: früh hingehen oder Saisonbus ab Ukanc nutzen; Bled meiden. 15.8. (Mariä Himmelfahrt) ist auch in Slowenien Feiertag, und das Soča-Tal liegt an der italienischen Grenze – um Ferragosto mit vielen Tagesgästen aus Italien rechnen (Erfahrungswert, nicht belegt). Öffnungszeiten Kozjak/Tolminer Klammen nur aus Drittquellen (Hochsaison ca. 8–18 Uhr), vor Ort prüfen. Wechsel Bohinj–Kobarid über den Vršič-Pass (viele Kehren) oder über Tarvisio/Predil, ca. 1,5–2 h. Maut: Vignette AT und SI (digital), Tauernautobahn- und Karawankentunnel-Sondermaut. Fahrzeit geschätzt (Beispielstadt–Salzburg–Villach–Karawanken–Bohinj). FeWo für August bis spätestens Jahresanfang buchen. Quellen nur per Websuche geprüft, Seiten nicht direkt abgerufen.",
+  "quellen": [
+   {
+    "titel": "Bohinj (offiziell): Mostnica Gorge and Voje Valley",
+    "url": "https://www.bohinj.si/en/mostnica-gorge-and-voje-valley/"
+   },
+   {
+    "titel": "Bohinj (offiziell): Bohinj packages",
+    "url": "https://www.bohinj.si/en/information/bohinj-packages/"
+   },
+   {
+    "titel": "Soča Valley (offiziell): Nature for families",
+    "url": "https://www.soca-valley.com/en/in-search-of-adventure/nature/for-families/"
+   },
+   {
+    "titel": "Slovenia.info: Soča Valley",
+    "url": "https://www.slovenia.info/en/places-to-go/attractions/soca-valley"
+   }
+  ],
+  "geprueft": "websuche",
+  "koord": [
+   46.28,
+   13.88
+  ]
+ },
+ {
+  "id": "so-vinschgau-brixen",
+  "titel": "Oberer Vinschgau + Brixen",
+  "land": "IT",
+  "region": "Südtirol",
+  "arten": [
+   "stadt",
+   "berg",
+   "see",
+   "familie"
+  ],
+  "zeiten": [
+   "sommer",
+   "pfingsten"
+  ],
+  "anreise": [
+   "auto",
+   "bahn"
+  ],
+  "fahrzeit_h": 3,
+  "dauer": "10–11 Tage",
+  "stationen": [
+   {
+    "ort": "Glurns oder Mals (Oberer Vinschgau)",
+    "naechte": 5,
+    "warum": "Ruhiger Teil Südtirols: Glurns ist ein kleines, ummauertes Mittelalterstädtchen, Reschensee mit Kirchturm und Nationalparkhaus in der Nähe."
+   },
+   {
+    "ort": "Brixen",
+    "naechte": 5,
+    "warum": "Überschaubare Bischofsstadt mit Altstadt und direkter Bus-Anbindung an die Plose-Seilbahn; Rückfahrt über den Brenner."
+   }
+  ],
+  "highlights": [
+   "Glurns: Stadtmauer, Lauben und Tore als kleine Entdeckerrunde",
+   "Reschensee mit dem versunkenen Kirchturm von Graun, Schiffsrundfahrt (MS Hubertus; aktueller Fahrplan unklar)",
+   "Nationalparkhaus aquaprad in Prad: 14 Aquarien zu heimischen Fischen und Wasser",
+   "Plose ab Brixen (Bus 321 zur Talstation): WoodyWalk-Familienweg und Plosebob-Sommerrodelbahn (Kinder 4–11 ab 105 cm mit Erwachsenem)"
+  ],
+  "trubel": 2,
+  "kosten": 2,
+  "passt_weil": "Verbindet zwei kleine Städte mit Seilbahn, See und Nationalpark, ohne in die Dolomiten-Hotspots (Seiser Alm, Gröden, Pragser Wildsee) zu müssen.",
+  "hinweise": "Ferragosto (15.8.) ist in Italien und Südtirol der Höhepunkt der Saison: rund um die Woche des 15.8. sind Bergbahnen, Pässe und Parkplätze am vollsten, Geschäfte am 15.8. geschlossen. Wenn möglich die Reise erst ab ca. 17.8. starten oder die Brixen-Woche in die zweite Augusthälfte legen. Watles (Familienberg bei Mals) ist laut Vinschgau-Planer 2026 wegen Umbau geschlossen – ob 2027 offen, unklar. Plosebob-/Seilbahnpreise aus Drittquelle (Kinder unter 8 auf der Seilbahn frei), aktuelle Liste auf plose.org prüfen. Anreise über Fernpass–Reschen (Wochenendstau Fernpass!), Heimweg über den Brenner: Vignette AT, Brennermaut, italienische Autobahnmaut. Bahn möglich (Brixen direkt per Zug), Deutschland-Ticket aber nur bis zur Grenze. Quellen nur per Websuche geprüft.",
+  "quellen": [
+   {
+    "titel": "Vinschgau (offiziell): Reschensee",
+    "url": "https://www.vinschgau.net/en/resia-pass/kultur-ku.html"
+   },
+   {
+    "titel": "Vinschgau (offiziell): Besucherzentrum aquaprad",
+    "url": "https://www.vinschgau.net/de/prad-am-stilfserjoch/kultur-kunst/stilfserjoch/nationalparkhaeuser/121145989-centro-visite-aquaprad.html"
+   },
+   {
+    "titel": "Plose Brixen (Betreiber): Anreise",
+    "url": "https://www.plose.org/en/how-to-arrive"
+   },
+   {
+    "titel": "Pustertal (offiziell): Mariä Himmelfahrt am 15. August",
+    "url": "https://pustertal.org/en/highlights/tradition-and-culture/assumption-day"
+   }
+  ],
+  "geprueft": "websuche",
+  "koord": [
+   46.69,
+   10.55
+  ]
+ },
+ {
+  "id": "ku-annecy-chamonix",
+  "titel": "Annecy + Ausflug Chamonix",
+  "land": "FR",
+  "region": "Haute-Savoie",
+  "arten": [
+   "see",
+   "berg",
+   "stadt",
+   "natur"
+  ],
+  "zeiten": [
+   "pfingsten"
+  ],
+  "anreise": [
+   "auto",
+   "flug"
+  ],
+  "fahrzeit_h": 6.5,
+  "dauer": "5–7 Tage",
+  "stationen": [
+   {
+    "ort": "Annecy",
+    "naechte": 6,
+    "warum": "Altstadt mit Kanälen, Seepromenade und Schiffe direkt vor der Tür; Chamonix ist mit rund 1,5 h Auto als Tagesausflug machbar"
+   }
+  ],
+  "zwischenstopp": "Bern (rund 4 h ab Beispielstadt, dann noch etwa 2 h bis Annecy); 6,5 h am Stück sind mit einem 6-jährigen Kind zu viel",
+  "highlights": [
+   "Schiff auf dem Lac d'Annecy (Compagnie des Bateaux, laut Département ganzjährig in Betrieb, z. B. 1-h-Rundfahrt Grand Lac)",
+   "Gorges du Fier bei Lovagny: Steg-Klamm, rund 60 min, Saison etwa 15. März bis 15. Oktober, Kinder unter 7 frei (Preisstand unsicher)",
+   "Tagesausflug Chamonix: Zahnradbahn Montenvers zum Mer-de-Glace-Gletscher",
+   "Aiguille du Midi (3842 m) nur bei klarem Wetter; Höhe mit einem 6-Jährigen kurz halten",
+   "Altstadt Annecy mit Palais de l'Île und Kanälen"
+  ],
+  "trubel": 2,
+  "kosten": 3,
+  "passt_weil": "Hier gibt es alles auf einmal: Altstadt, See mit Schiffen, eine Klamm und mit Chamonix echtes Hochgebirge. Ende Mai ist es noch vor dem großen Sommerandrang.",
+  "hinweise": "Saison: Für Montenvers ist der Frühling 2027 nur bis 30.04. veröffentlicht. 2025 war der Zug bis 23. Mai zu (Frühjahrsrevision). Ob er in den bayerischen Pfingstferien (18.–28.05.2027) fährt, ist UNSICHER und muss kurz vorher beim Betreiber geprüft werden. Montenvers betreibt seit Ende 2024 eine Régie des Départements, nicht mehr die Compagnie du Mont-Blanc. Für die Aiguille du Midi gibt es keine bestätigten Mai-Zeiten, sie hat aber ihre jährliche Revision im Herbst (ab 1. November, rund 6 Wochen). Im Mai ist sie also wahrscheinlich offen, aber unbestätigt. Anreise: Die Strecke Beispielstadt–Bregenz–Zürich–Bern–Genf–Annecy hat rund 620 km und dauert ohne Stau etwa 6,5 h (Schätzung). Dafür braucht es die Schweizer Vignette und Vignette/Pickerl für Österreich, oder man fährt über Lindau und spart Österreich. In Frankreich kommt etwas Autobahnmaut dazu. Flug: Ab Memmingen gibt es KEINEN Flug nach Genf. Ab München fliegen Lufthansa/Air Dolomiti nonstop in etwa 1:15 h. Das ist eher nicht günstig (ein Beispielpreis lag bei 167 € pro Strecke), easyJet ist auf der Strecke unbestätigt. Von Genf nach Annecy ist man mit Mietwagen oder Bus etwa 45 min unterwegs (Schätzung). Feiertage: Pfingstmontag (17.05.2027) ist in Frankreich und der Schweiz Feiertag, liegt aber vor den bayerischen Ferien. Französische Pfingstferien gibt es nicht. Die Ferienwohnung in Annecy früh buchen, sie ist teuer.",
+  "geprueft": "websuche",
+  "quellen": [
+   {
+    "titel": "Chamonix Tourismus: Mer de Glace et train du Montenvers",
+    "url": "https://en.chamonix.com/activities/practical-information-about-the-lifts/mer-de-glace-et-train-du-montenvers"
+   },
+   {
+    "titel": "Haute-Savoie Tourisme: Compagnie des Bateaux du Lac d'Annecy",
+    "url": "https://www.haute-savoie-tourisme.org/services/transport/navettes/5022592-compagnie-des-bateaux-du-lac-d-annecy"
+   },
+   {
+    "titel": "Haute-Savoie Tourisme: Les Gorges du Fier, Lovagny",
+    "url": "https://www.haute-savoie-tourisme.org/index.php/770885-les-gorges-du-fier"
+   }
+  ],
+  "koord": [
+   45.9,
+   6.13
+  ]
+ },
+ {
+  "id": "ku-ljubljana-postojna",
+  "titel": "Ljubljana + Höhle Postojna",
+  "land": "SI",
+  "region": "Zentralslowenien / Karst",
+  "arten": [
+   "stadt",
+   "erlebnis",
+   "familie"
+  ],
+  "zeiten": [
+   "allerheiligen",
+   "pfingsten"
+  ],
+  "anreise": [
+   "auto"
+  ],
+  "fahrzeit_h": 4.5,
+  "dauer": "5–7 Tage",
+  "stationen": [
+   {
+    "ort": "Ljubljana",
+    "naechte": 5,
+    "warum": "Kleine, autofreie Altstadt an der Ljubljanica, alles zu Fuß erreichbar; Postojna liegt 45 min entfernt"
+   }
+  ],
+  "highlights": [
+   "Höhle Postojna mit Höhlenbahn, ganzjährig, im November Führungen um 10, 12 und 15 Uhr",
+   "Burg Predjama, in eine Felswand gebaut (im November 10–16 Uhr)",
+   "Standseilbahn zur Burg Ljubljana (im Winter etwa 10–20/21 Uhr)",
+   "Altstadt mit Drachenbrücke und Markt"
+  ],
+  "trubel": 1,
+  "kosten": 2,
+  "passt_weil": "Die Stadt ist kompakt und kindgerecht, mit einer Burg samt Bahn. Mit Höhlenbahn und Felsenburg gibt es zwei große Erlebnisse, die nicht vom Wetter abhängen.",
+  "hinweise": "Saison: Postojna hat an 365 Tagen offen, im Winter gibt es aber nur 3 Führungen am Tag, also vorher buchen. In der Höhle hat es etwa 10 °C, Jacke mitnehmen. Ferien: Die slowenischen Herbstferien liegen 2026/27 vom 26. bis 30.10., für 2027 wahrscheinlich ähnlich Ende Oktober (UNSICHER). Dazu kommen die Feiertage 31.10. und 1.11. Das kann sich am Wochenende vor den bayerischen Ferien überschneiden, danach ist es ruhig. Die Zeiten der Burgbahn weichen je nach Quelle ab. Anreise: über Salzburg, Tauern und Karawanken etwa 4,5 h, mit österreichischer und slowenischer Vignette, Tauern- und Karawankenmaut. Mit Triest lässt sich das nicht sinnvoll kombinieren, beides als Alternativen sehen.",
+  "geprueft": "websuche",
+  "quellen": [
+   {
+    "titel": "Postojnska jama: Besuch an 365 Tagen im Jahr möglich",
+    "url": "https://www.postojnska-jama.eu/en/media-centre/news-and-press-releases/visit-to-postojna-cave-and-predjama-castle-is-possible-365-days-per-year/"
+   },
+   {
+    "titel": "Postojnska jama: Führungszeiten",
+    "url": "https://www.postojnska-jama.eu/en/information/tour-timetables/"
+   },
+   {
+    "titel": "gov.si: Schulkalender Grundschulen",
+    "url": "https://www.gov.si/teme/solski-koledar-za-osnovne-sole/"
+   },
+   {
+    "titel": "museum.de: Burg Ljubljana",
+    "url": "https://www.museum.de/en/museen/ljubljana-grad"
+   }
+  ],
+  "koord": [
+   46.05,
+   14.51
+  ]
+ },
+ {
+  "id": "ku-prag",
+  "titel": "Prag mit Kind",
+  "land": "CZ",
+  "region": "Böhmen",
+  "arten": [
+   "stadt",
+   "erlebnis",
+   "familie"
+  ],
+  "zeiten": [
+   "allerheiligen"
+  ],
+  "anreise": [
+   "auto",
+   "bus"
+  ],
+  "fahrzeit_h": 4.5,
+  "dauer": "5–7 Tage",
+  "stationen": [
+   {
+    "ort": "Prag",
+    "naechte": 5,
+    "warum": "Große Altstadt mit viel Programm unter Dach; Straßenbahn und Standseilbahn machen die Wege für ein Kind leicht"
+   }
+  ],
+  "highlights": [
+   "Nationales Technikmuseum (Di–So, Züge, Autos und Flugzeuge, einiges zum Mitmachen)",
+   "Petřín: Standseilbahn (mit normalem ÖPNV-Ticket) und Spiegellabyrinth",
+   "Zoo Prag in Troja mit Kinderzoo, Mini-Tram und Sessellift",
+   "Karlsbrücke und Burg früh am Morgen"
+  ],
+  "trubel": 2,
+  "kosten": 2,
+  "passt_weil": "In Prag gibt es im November genug Programm unter Dach, dazu die Burg und Bahnfahrten. Die Stadt ist nicht weit und günstiger als Städte im Westen.",
+  "hinweise": "Die Zeiten des Technikmuseums widersprechen sich (9–18 oder 9:30–17 Uhr, montags zu), auf ntm.cz prüfen. Die Altstadt und die Karlsbrücke sind auch im November sehr voll, deshalb die Ferienwohnung außerhalb des Kerns nehmen (Vinohrady, Holešovice). Anreise: Mit dem Auto etwa 4,5 h, dafür braucht es die tschechische E-Vignette. Fernbusse ab München gibt es, Fahrzeit und Preis sind ungeprüft. Das Deutschland-Ticket gilt nur bis zur Grenze, ich empfehle es hier nicht. Ferien: Die tschechischen Herbstferien liegen um den 28. Oktober (Nationalfeiertag), für 2027 ist das UNSICHER. Danach sind ruhige Tage zu erwarten.",
+  "geprueft": "websuche",
+  "quellen": [
+   {
+    "titel": "prague.eu: Prag mit Kindern",
+    "url": "https://prague.eu/en/2024/03/21/prague-with-children"
+   },
+   {
+    "titel": "Lonely Planet: Prag mit Kindern",
+    "url": "https://www.lonelyplanet.com/articles/prague-with-kids"
+   }
+  ],
+  "koord": [
+   50.08,
+   14.44
+  ]
+ },
+ {
+  "id": "ku-malaga-flug",
+  "titel": "Málaga (Flug ab Memmingen)",
+  "land": "ES",
+  "region": "Andalusien (Costa del Sol)",
+  "arten": [
+   "stadt",
+   "erlebnis"
+  ],
+  "zeiten": [
+   "allerheiligen"
+  ],
+  "anreise": [
+   "flug"
+  ],
+  "fahrzeit_h": null,
+  "dauer": "5–7 Tage",
+  "stationen": [
+   {
+    "ort": "Málaga",
+    "naechte": 6,
+    "warum": "Im November noch rund 20 °C, Altstadt mit Burgen über dem Meer, alles zu Fuß; ab Memmingen gibt es einen Direktflug"
+   }
+  ],
+  "highlights": [
+   "Alcazaba und Castillo de Gibralfaro (laut Time Out die Top-Wahl für Familien, sonntags ab 14 Uhr frei)",
+   "Centre Pompidou Málaga im bunten Glaswürfel am Hafen (dienstags zu)",
+   "Museo Picasso Málaga (täglich 10–18 Uhr)",
+   "Hafenpromenade Muelle Uno und Strand La Malagueta"
+  ],
+  "trubel": 2,
+  "kosten": 2,
+  "passt_weil": "Hier gibt es noch einmal Sonne vor dem Winter, mit Burg, Meer und Museen. Ab Memmingen kommt man direkt hin und kann mit früher Buchung günstig fliegen.",
+  "hinweise": "Flug: Ryanair fliegt ab Memmingen (FMM) nonstop in etwa 2:55 h, je nach Quelle 3–6 Mal pro Woche. Dass die Strecke im Winterflugplan 2026/27 und im Herbst 2027 fliegt, ist UNSICHER, vor der Buchung im Flugplan prüfen. Bei Ryanair kommt Gepäck extra dazu. Andere FMM-Ziele mit Spanien, Portugal und Italien bietet der Winterflugplan ebenfalls (neu sind z. B. Catania und Tirana). Fahrzeit 1,5 h = Auto Beispielstadt–FMM, Parken am Flughafen kostet extra. Feiertag: Der 1. November ist in Spanien Feiertag. Es wird früh dunkel (gegen 18:15 Uhr), ist aber mild. Die Öffnungszeiten widersprechen sich in den Quellen, vor Ort prüfen.",
+  "geprueft": "websuche",
+  "quellen": [
+   {
+    "titel": "Ryanair: Flüge Memmingen–Málaga",
+    "url": "https://www.ryanair.com/gb/en/flights/flights-from-memmingen-to-malaga"
+   },
+   {
+    "titel": "aeroTELEGRAPH: Winterflugplan 2026/27 am Flughafen Memmingen",
+    "url": "https://www.aerotelegraph.com/ticker/das-bietet-der-winterflugplan-202627-am-flughafen-memmingen/vxt26z3"
+   },
+   {
+    "titel": "Time Out: Málaga",
+    "url": "https://timeout.com/malaga"
+   },
+   {
+    "titel": "Lonely Planet: Die 10 besten Erlebnisse in Málaga",
+    "url": "https://www.lonelyplanet.com/articles/top-things-to-do-in-malaga"
+   }
+  ],
+  "koord": [
+   36.72,
+   -4.42
+  ]
+ },
+ {
+  "id": "we-erding-freising",
+  "titel": "Therme Erding + Freising",
+  "land": "DE",
+  "region": "Oberbayern (Erdinger Land)",
+  "arten": [
+   "wellness",
+   "stadt",
+   "familie"
+  ],
+  "zeiten": [
+   "wochenende",
+   "allerheiligen"
+  ],
+  "anreise": [
+   "auto",
+   "bahn"
+  ],
+  "fahrzeit_h": 1,
+  "dauer": "2–3 Tage",
+  "stationen": [
+   {
+    "ort": "Erding oder Freising",
+    "naechte": 2,
+    "warum": "Ferienwohnung in Erding oder Freising; Therme und Altstädte liegen jeweils kurz entfernt, Regenwetter-tauglich"
+   }
+  ],
+  "highlights": [
+   "Therme Erding: Wellenbad (34 °C) und Kinder-/Babybecken, Bereich Therme + Galaxy für Kinder ab 0 Jahren",
+   "Galaxy Rutschenwelt: eigene Kinderrutschen (Moon/Star/Sunny Slide für 3–6 Jahre), Family Slide ab 6, Rainbow Racer ab 7 empfohlen",
+   "Freising: neue, kostenlose Dombergbahn hinauf zum Domberg, Familien-Stadtplan mit ca. 10 Stationen für Kinder ca. 5–11 Jahre",
+   "Freising Walderlebnispfad: ca. 2 km Waldrunde mit 23 Stationen und Spielpunkten",
+   "Erding Altstadt: Schöner Turm, Stadtturmführung (163 Stufen auf 35 m)"
+  ],
+  "trubel": 3,
+  "kosten": 2,
+  "passt_weil": "Die nächste große Familientherme ab Beispielstadt mit klar getrenntem Kinderbereich; mit Freisings Domberg und Waldpfad wird ein entspanntes Wellness-Wochenende draus, ohne lange Fahrt.",
+  "hinweise": "Altersregeln laut Betreiber: Saunen und VitalOase erst ab 16 Jahren, Kind darf nur in Therme/Wellenbad/Galaxy; damit für die Eltern kein gemeinsamer Saunatag (abwechselnd möglich). Einige Rutschen erst ab 7 oder 8 (Black Mamba ab 8), X-Treme-Rutschen ab 15. Zahl der Rutschen und Längen unterscheiden sich zwischen Betreiberseiten. Kids-Ticket-Aktion (29 €) galt bis 13.09.2026 – aktuelle Preise beim Betreiber prüfen. Wochenenden und Ferientage sehr voll: früh kommen oder Ferienwerktag wählen. Fahrzeit geschätzt. Kinderführung 'Freising kinderleicht' (6–12 J.) nur als Gruppenführung buchbar.",
+  "quellen": [
+   {
+    "titel": "Therme Erding – Galaxy Rutschenwelt",
+    "url": "https://www.therme-erding.de/therme-sauna/therme-erlebnisbad/galaxy-rutschenwelt/"
+   },
+   {
+    "titel": "Therme Erding – Presse: Allgemeine Informationen (Bereiche und Altersfreigaben)",
+    "url": "https://www.therme-erding.de/presse/allgemeine-infos/"
+   },
+   {
+    "titel": "Tourismus Freising – Dombergbahn",
+    "url": "https://tourismus.freising.de/sehenswert/domberg/dombergbahn"
+   },
+   {
+    "titel": "Stadt Erding – Stadt(turm)führungen",
+    "url": "https://www.erding.de/stadt-turm-fuehrungen"
+   }
+  ],
+  "geprueft": "websuche",
+  "koord": [
+   48.29,
+   11.91
+  ]
+ },
+ {
+  "id": "er-hohe-tauern",
+  "titel": "Nationalpark Hohe Tauern: Mittersill + Krimml",
+  "land": "AT",
+  "region": "Salzburger Land (Pinzgau)",
+  "arten": [
+   "erlebnis",
+   "natur",
+   "berg",
+   "familie"
+  ],
+  "zeiten": [
+   "pfingsten",
+   "allerheiligen"
+  ],
+  "anreise": [
+   "auto"
+  ],
+  "fahrzeit_h": 2.5,
+  "dauer": "5–7 Tage",
+  "stationen": [
+   {
+    "ort": "Mittersill",
+    "naechte": 5,
+    "warum": "Ferienwohnung am Nationalparkzentrum; Krimml ca. 30–40 Min. talaufwärts"
+   }
+  ],
+  "highlights": [
+   "Nationalpark Welten Mittersill: Museum zum Anfassen, Experimentier- und Spielbereiche, riesiger Murmeltierbau",
+   "Ranger-Führungen (vorab buchen)",
+   "Krimmler Wasserfälle: Wasserfallweg zu Europas größten Wasserfällen",
+   "Krimmler WasserWelten: Erlebnisgelände zum Thema Wasser"
+  ],
+  "trubel": 2,
+  "kosten": 2,
+  "passt_weil": "Das Nationalparkzentrum ist ein starkes Indoor-Erlebnis für ein Kind im Grundschulalter, die Krimmler Wasserfälle eine kurze, spektakuläre Wanderung – beides ohne Freizeitpark-Rummel.",
+  "hinweise": "Nationalpark Welten: Mai–Oktober 9–17 Uhr, November–April 10–17 Uhr; 2026 wegen Wartung vom 9.11. bis 25.11. geschlossen – ähnliche Schließung 2027 möglich, Allerheiligen-Termin prüfen. Kinder bis 5 frei, 6–14 7,50 €, Familienkarte 35 €. Wasserfallweg laut Betreiber 1.5.–Ende Oktober durchgehend geöffnet (andere Seite nennt Mitte April), die Fälle sind ganzjährig zugänglich; WasserWelten 2026: 1.5.–27.10. – zu Allerheiligen also nur eingeschränkt. Krimml ist im Sommer sehr besucht (Pfingsten moderat). Anfahrt über Kufstein–Kitzbühel–Pass Thurn; Vignette für kurzes Autobahnstück Inntal nötig. Fahrzeit geschätzt.",
+  "quellen": [
+   {
+    "titel": "Nationalpark Welten – Öffnungszeiten & Preise",
+    "url": "https://www.nationalparkzentrum.at/en/visitor-information/opening-hours-prices"
+   },
+   {
+    "titel": "Nationalpark Hohe Tauern – Nationalparkwelten Mittersill",
+    "url": "https://hohetauern.at/de/besuchen/nationalparkzentrum-mittersill.html"
+   },
+   {
+    "titel": "Krimmler Wasserfälle – Tickets & Infrastruktur",
+    "url": "https://www.wasserfaelle-krimml.at/en/besuchen/tickets"
+   },
+   {
+    "titel": "Krimmler Wasserfälle – Der Wasserfallweg",
+    "url": "https://www.wasserfaelle-krimml.at/staunen/der-wasserfallweg"
+   }
+  ],
+  "geprueft": "websuche",
+  "koord": [
+   47.28,
+   12.48
+  ]
+ }
+]

@@ -1,0 +1,15 @@
+{
+  "name": "zenithora",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Zenithora: Familienurlaube planen, als Web-App und Android-App",
+  "scripts": {
+    "bauen": "node build.js",
+    "pruefen": "sh pruefen.sh",
+    "klicktest": "node build.js --beispiel && node test/ui.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

@@ -1,0 +1,88 @@
+<title>Zenithora</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@500;600&family=Marcellus&display=swap">
+<style>
+/*STIL*/
+</style>
+<header class="himmel">
+  <div class="himmel-innen">
+    <div class="marke-name">
+      <span id="logo"></span>
+      <h1>Zenithora</h1>
+    </div>
+    <nav class="nav" aria-label="Ansicht">
+      <button type="button" data-sicht="ideen" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><span>Ideen</span></button>
+      <button type="button" data-sicht="reisen" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5 12h14"/></svg><span>Reisen</span> <span class="zaehler zahl" id="nav-reisen-zahl"></span></button>
+      <button type="button" data-sicht="ferien" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Ferien</span></button>
+      <button type="button" data-sicht="merkliste" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Merkliste</span></button>
+      <button type="button" data-sicht="karte" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Karte</span></button>
+      <button type="button" data-sicht="familie" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M13 17c.6-1.3 1.8-2 3-2 2.5 0 5 2 5 5"/></svg><span>Familie</span></button>
+    </nav>
+  </div>
+</header>
+<div class="rahmen">
+
+  <main id="ansicht-ideen">
+    <details class="filter-klappe" id="filter-klappe">
+    <summary><span>Filter</span> <span class="filter-zahl" id="filter-zahl"></span></summary>
+    <div class="filter" role="group" aria-label="Filter">
+      <div class="gruppe"><span class="etikett">Wann</span><span id="f-zeit" class="gruppe"></span></div>
+      <div class="gruppe"><span class="etikett">Art</span><span id="f-arten" class="gruppe"></span></div>
+      <div class="gruppe"><span class="etikett">Anreise</span><span id="f-anreise" class="gruppe"></span></div>
+      <div class="gruppe">
+        <label for="f-fahrt">Fahrzeit</label>
+        <input type="range" id="f-fahrt" min="1" max="8" step="0.5" value="8">
+        <span class="zahl" id="f-fahrt-wert"></span>
+      </div>
+      <div class="gruppe">
+        <label for="f-sort">Sortieren</label>
+        <select id="f-sort">
+          <option value="passend">Am besten passend</option>
+          <option value="stimmen">Meiste Stimmen</option>
+          <option value="fahrt">Kürzeste Fahrt</option>
+          <option value="ruhig">Am ruhigsten</option>
+        </select>
+      </div>
+      <button type="button" id="filter-weg" class="leise-knopf" hidden>Filter zurücksetzen</button>
+    </div>
+    </details>
+    <p class="treffer" id="treffer"></p>
+    <div class="raster" id="raster"></div>
+  </main>
+
+  <section id="ansicht-reisen" class="abschnitt" hidden></section>
+
+  <section id="ansicht-ferien" class="abschnitt" hidden></section>
+
+  <section id="ansicht-karte" class="abschnitt" hidden></section>
+
+  <section id="ansicht-merkliste" class="abschnitt" hidden>
+    <h2>Merkliste</h2>
+    <p class="hinweis" id="merk-hinweis"></p>
+    <div class="liste" id="merkliste"></div>
+    <h2>Eure Einfälle</h2>
+    <p class="hinweis">Ein Ort aus einem Gespräch, ein Zeitungsartikel, ein Tipp von Freunden: hier notieren. Claude prüft ihn bei der nächsten Session und macht daraus eine richtige Idee mit Quellen.</p>
+    <form class="einfall" id="einfall-form">
+      <label for="e-titel">Ort oder Idee</label>
+      <input id="e-titel" maxlength="80" required placeholder="z. B. Bregenzerwald mit Käsestraße">
+      <label for="e-notiz">Notiz (optional)</label>
+      <textarea id="e-notiz" rows="2" maxlength="400" placeholder="Wer hat es empfohlen, was klang gut?"></textarea>
+      <label for="e-link">Link (optional)</label>
+      <input id="e-link" type="url" maxlength="300" placeholder="https://">
+      <button type="submit">Einfall speichern</button>
+      <p class="hinweis" id="e-status" aria-live="polite"></p>
+    </form>
+    <div class="liste" id="einfaelle"></div>
+  </section>
+
+  <section id="ansicht-familie" class="abschnitt" hidden></section>
+</div>
+<div id="meldung" class="meldung" role="status" aria-live="polite" hidden></div>
+<script>
+/*LEAFLET*/
+</script>
+<script type="application/json" id="daten">/*DATEN*/</script>
+<script>
+/*APP*/
+</script>
