@@ -5,6 +5,7 @@
 set -e
 cd "$(dirname "$0")"
 node test/pruefe_daten.js
+node test/sync_test.js
 node build.js
 node --check dist/check.js
 node --check build.js

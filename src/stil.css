@@ -726,3 +726,19 @@ body.karte-voll .karte-seite, body.karte-voll .karte-klima-legende { position: f
 .lkarte.weit .k-rueck .k-stadt { display: block; }
 .karte-info-feld .karte-info > p { margin: 0; width: 100%; }
 .karte-info-feld .karte-info { row-gap: 6px; }
+
+/* ---------- App: Anmeldung, Abgleich, Konto ---------- */
+.anmeldung { max-width: 460px; margin: 32px auto; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 14px; padding: 20px 22px; box-shadow: var(--schatten); }
+.anmeldung[hidden] { display: none; }
+.anmeldung h2 { margin-bottom: 6px; }
+.anmeldung .felder { display: grid; gap: 8px; }
+.anmeldung input { padding: 9px 12px; border: 1px solid var(--linie); border-radius: 10px; background: var(--bg); color: var(--text); font-size: 1rem; }
+body.ohne-anmeldung .himmel .nav { visibility: hidden; }
+.sync-status { font-size: .78rem; padding: 2px 10px; border-radius: 999px; color: var(--himmel-text); background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); white-space: nowrap; }
+.sync-status[hidden] { display: none; }
+.sync-status.ok::before { content: "✓ "; }
+.sync-status.aus { background: rgba(227,171,85,.25); }
+.sync-status.fehler { background: rgba(236,133,121,.3); }
+.konto { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r); padding: 12px 14px; display: grid; gap: 6px; justify-items: start; }
+.konto p { margin: 0; }
+@media (max-width: 720px) { .sync-status { position: absolute; right: 12px; top: 10px; } }

@@ -131,6 +131,7 @@ function lokalSchreib(pfad, docs) {
   (lokaleAbos[pfad] || []).forEach(function (cb) { cb(kopie(docs)); });
 }
 function abo(pfad, cb) {
+  if (S.art === 'supabase') return sbAbo(pfad, cb);
   if (S.art === 'lokal') {
     (lokaleAbos[pfad] = lokaleAbos[pfad] || []).push(cb);
     cb(lokalLies(pfad));
@@ -164,16 +165,19 @@ function speicherFehler(e) {
 }
 function setze(pfad, id, daten) {
   if (!S.schreiben) return Promise.resolve();
+  if (S.art === 'supabase') return sbAendern(pfad, id, 'setzen', daten);
   if (S.art === 'lokal') { var d = lokalLies(pfad); d[id] = kopie(daten); lokalSchreib(pfad, d); return Promise.resolve(); }
   return inReihe(pfad + '/' + id, function () { return S.db.collection(pfad).doc(id).set(kopie(daten)); });
 }
 function aendere(pfad, id, patch) {
   if (!S.schreiben) return Promise.resolve();
+  if (S.art === 'supabase') return sbAendern(pfad, id, 'aendern', patch);
   if (S.art === 'lokal') { var d = lokalLies(pfad); d[id] = mische(d[id] || {}, patch); lokalSchreib(pfad, d); return Promise.resolve(); }
   return inReihe(pfad + '/' + id, function () { return S.db.collection(pfad).doc(id).update(kopie(patch)); });
 }
 function weg(pfad, id) {
   if (!S.schreiben) return Promise.resolve();
+  if (S.art === 'supabase') return sbAendern(pfad, id, 'loeschen', null);
   if (S.art === 'lokal') { var d = lokalLies(pfad); delete d[id]; lokalSchreib(pfad, d); return Promise.resolve(); }
   return inReihe(pfad + '/' + id, function () { return S.db.collection(pfad).doc(id).delete(); });
 }
