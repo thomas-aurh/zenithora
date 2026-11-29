@@ -4,10 +4,18 @@ Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es
 
 ## Offen
 
-- **Abgleich zwischen zwei Geräten prüfen:** Web-App, APK, Supabase und Inhalte laufen seit 29.11.2026; die erste
-  Anmeldung per Link am PC hat geklappt (Auth-Protokoll 29.11., 19:30). Offen: Handy anmelden, Haken auf einem Gerät
-  setzen und auf dem anderen sehen.
-- **Zweite Person:** Zugang per Einladung; dafür braucht es einen eigenen E-Mail-Versand (SMTP) im Supabase-Projekt.
+- **Abgleich zwischen zwei Geräten nicht geprüft:** Anmeldung am PC (Web-App) und am Handy (APK) geht, Stand
+  29.11.2026. Offen: auf einem Gerät abhaken und auf dem anderen sehen; nach dem Test in der Tabelle `dokumente` die
+  Spalte `geaendert` ansehen (bis 29.11. hat noch kein Gerät geschrieben).
+- **Rücksprung in die App nach dem Anmeldelink nicht am Handy geprüft:** gebaut und im Klicktest mit nachgebildetem
+  Capacitor grün (#5); beim Test am 29.11. war die App nach dem Update noch angemeldet. Prüfen bei der nächsten Anmeldung.
+- **Zweite Person:** Konto anlegen (E-Mail, Zeile in `mitglieder` mit der Familie). E-Mail-Versand läuft seit
+  29.11. über eigenes SMTP (bis 30 Anmelde-E-Mails pro Stunde); Registrierung bleibt aus.
+- **Aus dem alten Artifact übernommen, weiter offen:** Herbstferien und Buß- und Bettag 2027 stammen aus der
+  KMK-Übersicht, vor einer Buchung auf km.bayern.de prüfen. Bundes- und Hauptstraßen nur die wichtigsten (Natural
+  Earth; OSM-Abruf mit `werkzeuge/strassen-bauen.js osm` steht aus). Auswahl der Bahnhöfe hat Thomas nicht
+  durchgesehen. `test/ui.js` legt Reisen in den Weihnachtsferien 2026 und im Sommer 2027 an: nach dem 8.1.2027 auf
+  spätere Termine umstellen.
 - **Später:** Vereinigung mit Gipfel & Gasse (Tourenplaner, gleiche Technik).
 
 ## Entscheidungen
@@ -17,8 +25,23 @@ Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es
 - **Ohne Claude in der App** (29.11.): Tagesplan und Vorschläge von Claude erscheinen nur, wo eine Claude-Schnittstelle
   da ist; neue Ideen kommen über das Einspeisen in Supabase.
 - **PC als installierbare Web-App statt .exe**, **Android über Capacitor** wie Gipfel & Gasse.
+- **Anmeldung per E-Mail mit Code oder Link, Registrierung aus** (29.11.): Konten legt an, wer Zenithora betreut. Die
+  E-Mail enthält Code und Link (eigenes SMTP; mit dem eingebauten Versand von Supabase gingen nur 2 E-Mails pro Stunde
+  und keine Code-Vorlage). Der kopierte Link lässt sich auch einfügen.
 - **gmail.com = googlemail.com** (29.11.): Ist die eingegebene Schreibweise nicht freigeschaltet, fordert die App den
-  Code für die andere an. Ein Konto gibt es je Person nur unter einer der beiden.
+  Code für die andere an. Ein Konto gibt es je Person nur unter einer der beiden. Die Fehlermeldung nennt die Adresse.
 - **Anmeldelink öffnet die Android-App** (29.11.): Die App fordert den Link mit `zenithora://anmeldung` als Ziel an
-  (Intent-Filter im Manifest, Plugin @capacitor/app). Die Adresse muss in Supabase unter Authentication → URL
-  Configuration → Redirect URLs stehen, sonst leitet Supabase auf die Site URL (Web-App). Einfügen des Links geht weiter.
+  (Intent-Filter im Manifest, Plugin @capacitor/app). Die Adresse steht in Supabase unter Authentication → URL
+  Configuration → Redirect URLs; fehlt sie, leitet Supabase auf die Site URL (Web-App).
+
+## Auslieferung
+
+Nach dem Merge auf `main` baut GitHub selbst: Web-App auf GitHub Pages (https://thomas-aurh.github.io/zenithora/),
+APK im Release „neueste“ (https://github.com/thomas-aurh/zenithora/releases/download/neueste/Zenithora.apk). Beide
+Läufe auf grün prüfen; Inhalte kommen aus dem privaten Repo (siehe README).
+
+## Erledigt
+
+- **29.11.** Umzug aus dem Artifact: Code ohne Familieninhalte (#1), Supabase-Abgleich, Web-App und Android (#2),
+  Anmeldung mit gmail/googlemail (#3), Fehlermeldung mit Adresse (#4), Anmeldelink öffnet die App (#5). Supabase-Konto,
+  Inhalte und die eine Reise aus dem Artifact geladen; eigenes SMTP und Weiterleitung eingerichtet.
