@@ -23,7 +23,8 @@ function inhalteAus(o) {
 const daten = {
   ferien: json('src/daten/ferien.json'),
   orientierung: json('src/daten/orientierung.json'),
-  dienst: gibt('src/daten/dienst.json') ? json('src/daten/dienst.json') : null,
+  // mit eingebetteten Inhalten (Tests, lokaler Blick) ohne Supabase: dann gilt der Browser-Speicher
+  dienst: !ordner && gibt('src/daten/dienst.json') ? json('src/daten/dienst.json') : null,
   karte: json('src/daten/karte.json'),
   relief: json('src/daten/relief.json'),
   strassen: json('src/daten/strassen.json'),

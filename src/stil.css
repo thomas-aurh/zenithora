@@ -742,3 +742,4 @@ body.ohne-anmeldung .himmel .nav { visibility: hidden; }
 .konto { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r); padding: 12px 14px; display: grid; gap: 6px; justify-items: start; }
 .konto p { margin: 0; }
 @media (max-width: 720px) { .sync-status { position: absolute; right: 12px; top: 10px; } }
+.anmeldung .felder { border: 0; box-shadow: none; padding: 0; background: none; }

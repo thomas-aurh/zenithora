@@ -1,0 +1,36 @@
+// Klicktest der veröffentlichten Fassung (ohne Inhalte, mit Supabase): Ohne Anmeldung zeigt die App nur die
+// Anmeldung, die Reiter sind verborgen, keine Fehler in der Konsole. Der Code-Versand wird nachgebildet (keine
+// echte E-Mail). Aufruf: node build.js && node test/anmeldung_test.js
+'use strict';
+const path = require('path');
+const { chromium } = (() => { try { return require('playwright'); } catch (e) { return require('playwright-core'); } })();
+const datei = 'file:///' + path.join(__dirname, '..', 'dist', 'Zenithora.html').replace(/\\/g, '/').replace(/^\//, '');
+let fehlerZahl = 0;
+const pruefe = (bed, text) => { console.log((bed ? 'ok  ' : 'FEHLER  ') + text); if (!bed) fehlerZahl++; };
+(async () => {
+  const b = await chromium.launch(process.env.ZT_CHROME ? { executablePath: process.env.ZT_CHROME } : {});
+  const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  const fehler = [];
+  p.on('pageerror', (e) => fehler.push(e.message));
+  p.on('console', (m) => m.type() === 'error' && !/Failed to load resource|ERR_/.test(m.text()) && fehler.push(m.text()));
+  await p.route(/tile\.|fonts\./, (r) => r.abort());
+  // Supabase nachbilden: Code anfordern gelingt, Code prüfen schlägt mit „falscher Code“ fehl
+  await p.route(/supabase\.co\/auth\/v1\/otp/, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+  await p.route(/supabase\.co\/auth\/v1\/verify/, (r) => r.fulfill({ status: 403, contentType: 'application/json', body: JSON.stringify({ code: 403, error_code: 'otp_expired', msg: 'Token has expired or is invalid' }) }));
+  await p.goto(datei);
+  await p.waitForSelector('#anmeldung:not([hidden])');
+  pruefe(await p.isVisible('#anm-mail'), 'ohne Anmeldung: Feld für die E-Mail');
+  pruefe(!(await p.isVisible('#ansicht-ideen')) && !(await p.isVisible('#ansicht-karte')), 'Ansichten verborgen');
+  await p.fill('#anm-mail', 'beispiel@example.org');
+  await p.click('form[data-anm-mail] button[type=submit]');
+  await p.waitForSelector('#anm-code');
+  pruefe((await p.textContent('#anmeldung')).includes('beispiel@example.org'), 'Code angefordert, Feld für den Code');
+  await p.fill('#anm-code', '123456');
+  await p.click('form[data-anm-code] button[type=submit]');
+  await p.waitForSelector('#anmeldung .rot');
+  pruefe((await p.textContent('#anmeldung .rot')).includes('Code stimmt nicht'), 'falscher Code: verständliche Meldung');
+  await p.screenshot({ path: path.join(__dirname, 'out', 'anmeldung.png') }).catch(() => {});
+  pruefe(fehler.length === 0, 'keine Fehler in der Konsole' + (fehler.length ? ': ' + fehler.join(' | ') : ''));
+  await b.close();
+  if (fehlerZahl) process.exit(1);
+})().catch((e) => { console.error(e); process.exit(1); });

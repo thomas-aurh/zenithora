@@ -43,7 +43,7 @@ $$;
 
 -- Tiefes Zusammenführen zweier Objekte wie mische() in der App: Objekte werden verschmolzen, alles andere ersetzt
 create function public.jsonb_tief(a jsonb, b jsonb) returns jsonb
-language sql immutable as $$
+language sql immutable set search_path = public as $$
   select case
     when jsonb_typeof(a) = 'object' and jsonb_typeof(b) = 'object' then (
       select coalesce(jsonb_object_agg(k, case
@@ -108,5 +108,5 @@ grant execute on function public.meine_familie() to authenticated;
 alter publication supabase_realtime add table public.dokumente;
 
 -- Wach-Abruf (GitHub-Workflow alle 3 Tage) ohne Anmeldung: liefert nur das Datum, keine Daten
-create function public.lebenszeichen() returns timestamptz language sql stable as $$ select now() $$;
+create function public.lebenszeichen() returns timestamptz language sql stable set search_path = public as $$ select now() $$;
 grant execute on function public.lebenszeichen() to anon;
