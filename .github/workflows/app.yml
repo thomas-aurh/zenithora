@@ -1,0 +1,122 @@
+# Baut die Android-App und stellt sie nach dem Merge auf main als Download bereit:
+# https://github.com/thomas-aurh/zenithora/releases/latest/download/Zenithora.apk
+# Aufbau wie bei Gipfel & Gasse (dort ausführlicher kommentiert), ohne Routen-Engine und Emulator.
+name: App
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # für die Download-Seite (Release) nach dem Merge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Abhängigkeiten
+        run: npm ci
+
+      - name: Prüfen (Daten, Bau, Datenschutz)
+        env:
+          ZT_SPERRLISTE: ${{ secrets.ZT_SPERRLISTE }}
+        run: sh pruefen.sh
+
+      - name: Web-App in die App kopieren
+        run: npm run sync
+
+      # Fester Schlüssel, in dieser Reihenfolge:
+      # 1. KEYSTORE_B64 + KEYSTORE_PASSWORT als Repo-Geheimnisse,
+      # 2. nur KEYSTORE_PASSWORT: der erste Bau auf main legt den Schlüssel an und bewahrt ihn verschlüsselt im
+      #    Entwurfs-Release „signierschluessel“ auf (Entwürfe sieht nur, wer Schreibrecht hat).
+      # Ohne beides: Ersatzschlüssel im Cache (Updates gehen dann nur, solange der Cache lebt).
+      - name: Signierschlüssel
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASSWORT: ${{ secrets.KEYSTORE_PASSWORT }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ks=android/app/release.keystore
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$ks"
+          elif [ -n "$KEYSTORE_PASSWORT" ]; then
+            tmp=$(mktemp -d)
+            if gh release download signierschluessel -p fest.keystore.enc -D "$tmp" 2>/dev/null; then
+              openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in "$tmp/fest.keystore.enc" -out "$ks" -pass env:KEYSTORE_PASSWORT
+            elif [ "$GITHUB_REF" = refs/heads/main ] && [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+              keytool -genkeypair -keystore "$ks" -storetype PKCS12 -storepass:env KEYSTORE_PASSWORT -keypass:env KEYSTORE_PASSWORT \
+                -alias zenithora -keyalg RSA -keysize 4096 -validity 20000 -dname "CN=Zenithora"
+              openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -in "$ks" -out "$tmp/fest.keystore.enc" -pass env:KEYSTORE_PASSWORT
+              gh release create signierschluessel --draft --title "Signierschlüssel (verschlüsselt, nicht löschen)" \
+                --notes "Fester Signierschlüssel der App, verschlüsselt mit dem Geheimnis KEYSTORE_PASSWORT. Nicht veröffentlichen und nicht löschen: ohne ihn lassen sich Updates nicht mehr über die installierte App legen." \
+                "$tmp/fest.keystore.enc"
+              echo "::warning::Neuer fester Schlüssel angelegt."
+            else
+              echo "::warning::Fester Schlüssel noch nicht angelegt (geschieht beim nächsten Bau auf main)"
+            fi
+            rm -rf "$tmp"
+          else
+            echo "::warning::Kein fester Schlüssel hinterlegt: Ersatzschlüssel aus dem Cache"
+          fi
+      - name: Ersatzschlüssel aus dem Cache
+        if: hashFiles('android/app/release.keystore') == ''
+        uses: actions/cache@v4
+        with:
+          path: android/app/ci.keystore
+          key: ci-keystore-v1
+      - name: Ersatzschlüssel anlegen, falls keiner da ist
+        run: |
+          cd android/app
+          if [ ! -f release.keystore ] && [ ! -f ci.keystore ]; then
+            keytool -genkeypair -keystore ci.keystore -storepass zenithora -keypass zenithora -alias ci \
+              -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Zenithora (GitHub Actions)"
+          fi
+
+      - name: APK bauen
+        working-directory: android
+        env:
+          KEYSTORE_PASSWORT: ${{ secrets.KEYSTORE_PASSWORT }}
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: APK umbenennen
+        run: cp android/app/build/outputs/apk/release/app-release.apk Zenithora.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Zenithora-apk
+          path: Zenithora.apk
+          retention-days: 14
+
+      - name: Download-Seite erneuern (nur auf main)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titel="Zenithora – neueste Fassung (Bau ${{ github.run_number }})"
+          text="Android-App zum Selbstinstallieren. Auf dem Handy diese Seite öffnen, Zenithora.apk antippen, Installation aus dieser Quelle einmal erlauben. Stand: ${{ github.sha }}"
+          wdh() { n=1; until "$@"; do [ "$n" -ge 5 ] && return 1; sleep $((n * 5)); n=$((n + 1)); done; }
+          if ! wdh gh release view neueste >/dev/null 2>&1; then
+            gh release create neueste Zenithora.apk --latest --target "${{ github.sha }}" --title "$titel" --notes "$text"
+            exit 0
+          fi
+          wdh gh release upload neueste Zenithora.apk --clobber
+          wdh gh api -X PATCH "repos/${{ github.repository }}/git/refs/tags/neueste" -f sha="${{ github.sha }}" -F force=true >/dev/null
+          wdh gh release edit neueste --latest --title "$titel" --notes "$text"

@@ -96,6 +96,11 @@ ANSICHT.familie = function () {
     'Weitere Personen lädt ein, wer Zenithora betreut.</p>' +
     '<button type="button" data-abmelden="1">Abmelden</button></div>');
 };
+// Web-App (GitHub Pages): Service Worker, damit sie installierbar ist und ohne Netz startet. Nicht in der Android-App
+// (Capacitor liefert die Seite aus dem Gerät) und nicht in einer lokal geöffneten Datei.
+if (location.protocol === 'https:' && 'serviceWorker' in navigator && !window.Capacitor && !window.claude) {
+  navigator.serviceWorker.register('sw.js').catch(function () {});
+}
 if (sbBereit()) {
   // vom Browser-Speicher auf Supabase umschalten und die Abos neu anlegen (90-start.js hat sie für „lokal“ angelegt)
   STIMMEN = {}; EINFAELLE = {}; VORSCHLAEGE = {}; REISEN = {}; LISTEN = null; PROFIL_EIGEN = null;

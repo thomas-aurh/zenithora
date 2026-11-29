@@ -7,9 +7,18 @@
   "scripts": {
     "bauen": "node build.js",
     "pruefen": "sh pruefen.sh",
-    "klicktest": "node build.js --beispiel && node test/ui.js"
+    "klicktest": "node build.js --beispiel && node test/ui.js",
+    "web": "node build.js && mkdir -p www && cp dist/Zenithora.html www/index.html",
+    "sync": "npm run web && npx cap sync android"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.6.0",
     "playwright": "1.63.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.0",
+    "@capacitor/core": "8.6.0",
+    "@capacitor/filesystem": "8.1.5",
+    "@capacitor/share": "8.0.3"
   }
 }
