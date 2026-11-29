@@ -14,7 +14,9 @@ function anmeldungHtml() {
     return kopf + '<form class="felder" data-anm-code="1"><p>Wir haben eine E-Mail an <b>' + esc(anm.mail) + '</b> geschickt. ' +
       'Darin steht ein Code oder ein Link.</p>' +
       '<label for="anm-code">Code oder Link aus der E-Mail</label><input id="anm-code" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" required>' +
-      '<p class="hinweis klein">Beim Link: lange darauf drücken (am PC Rechtsklick), „Link kopieren“ wählen und hier einfügen.</p>' +
+      (IN_APP ? '<p class="hinweis klein">Tippe auf den Link in der E-Mail, dann öffnet sich Zenithora wieder und du bist angemeldet. ' +
+        'Klappt das nicht: lange auf den Link drücken, „Link kopieren“ wählen und hier einfügen.</p>'
+        : '<p class="hinweis klein">Beim Link: lange darauf drücken (am PC Rechtsklick), „Link kopieren“ wählen und hier einfügen.</p>') +
       '<div class="knoepfe"><button type="submit" class="haupt"' + (anm.laeuft ? ' disabled' : '') + '>Anmelden</button>' +
       '<button type="button" class="leise-knopf" data-anm-zurueck="1">Andere E-Mail</button></div>' +
       (anm.fehler ? '<p class="rot">' + esc(anm.fehler) + '</p>' : '') + '</form>';
@@ -68,8 +70,38 @@ function anmAndereSchreibweise(mail) {
   return m ? m[1] + '@' + (m[2] === 'gmail' ? 'googlemail' : 'gmail') + '.com' : null;
 }
 function anmUnbekannt(e) { return /signups not allowed|not found/i.test((e && (e.message || e.error_description)) || ''); }
+// Android-App: der Link aus der E-Mail führt über zenithora://anmeldung zurück in die App (Intent-Filter im
+// AndroidManifest; die Adresse steht in Supabase unter den erlaubten Weiterleitungen). Web: zurück auf die Seite.
+var CAP = window.Capacitor;
+var IN_APP = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
+var APP_RUECKSPRUNG = 'zenithora://anmeldung';
 function anmCodeAnfordern(mail) {
-  return SB.client.auth.signInWithOtp({ email: mail, options: { shouldCreateUser: false } });
+  var opt = { shouldCreateUser: false };
+  if (IN_APP) opt.emailRedirectTo = APP_RUECKSPRUNG;
+  return SB.client.auth.signInWithOtp({ email: mail, options: opt });
+}
+// Link in der App geöffnet: zenithora://anmeldung#access_token=…&refresh_token=… (oder #error=…)
+function anmLinkOeffnen(url) {
+  if (!url || String(url).indexOf(APP_RUECKSPRUNG) !== 0) return;
+  document.activeElement && document.activeElement.blur && document.activeElement.blur();
+  var q = new URLSearchParams(String(url).split(/[#?]/).slice(1).join('&'));
+  var fehler = q.get('error_description') || q.get('error');
+  if (fehler) { anm.fehler = anmFehler({ message: fehler }); render(); return; }
+  var at = q.get('access_token'), rt = q.get('refresh_token');
+  if (!at || !rt) return;
+  anm.laeuft = true; anm.fehler = ''; render();
+  SB.client.auth.setSession({ access_token: at, refresh_token: rt }).then(function (r) {
+    anm.laeuft = false;
+    if (r.error) { anm.fehler = anmFehler(r.error); render(); return; }
+    anm.schritt = 'mail';
+    if (r.data && r.data.session && !SB.sitzung) sbAngemeldet(r.data.session); else render();
+  });
+}
+function anmLinksAbonnieren() {
+  var app = CAP && ((CAP.Plugins && CAP.Plugins.App) || (CAP.registerPlugin && CAP.registerPlugin('App')));
+  if (!IN_APP || !app) return;
+  app.addListener('appUrlOpen', function (e) { anmLinkOeffnen(e && e.url); });
+  if (app.getLaunchUrl) app.getLaunchUrl().then(function (r) { if (r && r.url) anmLinkOeffnen(r.url); }, function () {});
 }
 SENDEN.push(function (form) {
   if (form.dataset.anmMail) {
@@ -137,5 +169,6 @@ if (sbBereit()) {
   if (aboReise) { aboReise(); aboReise = null; aboReiseId = null; }
   abonniereGrund();
   abonniereReise();
+  anmLinksAbonnieren();
   render();
 }

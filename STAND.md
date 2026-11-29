@@ -19,3 +19,6 @@ Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es
 - **PC als installierbare Web-App statt .exe**, **Android über Capacitor** wie Gipfel & Gasse.
 - **gmail.com = googlemail.com** (29.11.): Ist die eingegebene Schreibweise nicht freigeschaltet, fordert die App den
   Code für die andere an. Ein Konto gibt es je Person nur unter einer der beiden.
+- **Anmeldelink öffnet die Android-App** (29.11.): Die App fordert den Link mit `zenithora://anmeldung` als Ziel an
+  (Intent-Filter im Manifest, Plugin @capacitor/app). Die Adresse muss in Supabase unter Authentication → URL
+  Configuration → Redirect URLs stehen, sonst leitet Supabase auf die Site URL (Web-App). Einfügen des Links geht weiter.
