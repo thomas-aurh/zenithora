@@ -150,7 +150,7 @@ function sbVergessen(ganz) {
 function sbStart() {
   S.art = 'supabase';
   SB.client = window.supabase.createClient(D.dienst.url, D.dienst.anonKey, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'zt:sb:auth' }
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'zt:sb:auth' }
   });
   SB.kopie = sbLies('dok', {}); SB.ws = sbLies('ws', []); SB.stand = sbLies('stand', null);
   var fam = sbLies('familie', null); if (fam) { SB.familie = fam.id; S.namen = fam.namen || {}; }

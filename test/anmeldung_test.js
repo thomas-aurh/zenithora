@@ -29,6 +29,15 @@ const pruefe = (bed, text) => { console.log((bed ? 'ok  ' : 'FEHLER  ') + text);
   await p.click('form[data-anm-code] button[type=submit]');
   await p.waitForSelector('#anmeldung .rot');
   pruefe((await p.textContent('#anmeldung .rot')).includes('Code stimmt nicht'), 'falscher Code: verständliche Meldung');
+  // Link aus der Standard-E-Mail einfügen: die App schickt den Token-Hash statt eines Codes
+  let gesendet = null;
+  await p.unroute(/supabase\.co\/auth\/v1\/verify/);
+  await p.route(/supabase\.co\/auth\/v1\/verify/, (r) => { gesendet = r.request().postDataJSON(); r.fulfill({ status: 403, contentType: 'application/json', body: JSON.stringify({ code: 403, error_code: 'otp_expired', msg: 'Token has expired or is invalid' }) }); });
+  await p.fill('#anm-code', ' https://beispiel.supabase.co/auth/v1/verify?token=abc123hash&type=magiclink&redirect_to=https://example.org/ ');
+  await p.click('form[data-anm-code] button[type=submit]');
+  await p.waitForFunction(() => document.querySelector('#anmeldung .rot'));
+  await p.waitForTimeout(300);
+  pruefe(gesendet && gesendet.token_hash === 'abc123hash' && gesendet.type === 'magiclink' && !gesendet.token, 'eingefügter Link: Token-Hash wird geprüft (' + JSON.stringify(gesendet) + ')');
   await p.screenshot({ path: path.join(__dirname, 'out', 'anmeldung.png') }).catch(() => {});
   pruefe(fehler.length === 0, 'keine Fehler in der Konsole' + (fehler.length ? ': ' + fehler.join(' | ') : ''));
   await b.close();

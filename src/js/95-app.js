@@ -11,8 +11,10 @@ function anmeldungHtml() {
   var kopf = '<div class="anmeldung-kopf"><h2>Anmelden</h2><p class="hinweis">Zenithora zeigt eure Ideen, Reisen und Listen nach der Anmeldung. ' +
     'Angemeldet bleibt ihr auf diesem Gerät, bis ihr euch abmeldet.</p></div>';
   if (anm.schritt === 'code') {
-    return kopf + '<form class="felder" data-anm-code="1"><p>Wir haben einen Code an <b>' + esc(anm.mail) + '</b> geschickt.</p>' +
-      '<label for="anm-code">Code aus der E-Mail</label><input id="anm-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required>' +
+    return kopf + '<form class="felder" data-anm-code="1"><p>Wir haben eine E-Mail an <b>' + esc(anm.mail) + '</b> geschickt. ' +
+      'Darin steht ein Code oder ein Link.</p>' +
+      '<label for="anm-code">Code oder Link aus der E-Mail</label><input id="anm-code" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" required>' +
+      '<p class="hinweis klein">Beim Link: lange darauf drücken (am PC Rechtsklick), „Link kopieren“ wählen und hier einfügen.</p>' +
       '<div class="knoepfe"><button type="submit" class="haupt"' + (anm.laeuft ? ' disabled' : '') + '>Anmelden</button>' +
       '<button type="button" class="leise-knopf" data-anm-zurueck="1">Andere E-Mail</button></div>' +
       (anm.fehler ? '<p class="rot">' + esc(anm.fehler) + '</p>' : '') + '</form>';
@@ -47,6 +49,17 @@ function anmFehler(e) {
   if (/fetch|network/i.test(m)) return 'Keine Verbindung. Für die Anmeldung braucht es Netz.';
   return 'Das hat nicht geklappt: ' + m;
 }
+// Eingabe aus der E-Mail: sechsstelliger Code oder der kopierte Anmeldelink (…/auth/v1/verify?token=…&type=magiclink).
+// Die Standard-E-Mail von Supabase enthält nur den Link; der Parameter token ist dort der Token-Hash.
+function anmPruefung(eingabe, mail) {
+  var t = String(eingabe || '').trim();
+  var hash = /[?&#]token=([^&#\s]+)/.exec(t);
+  if (hash) {
+    var typ = /[?&#]type=([a-z_]+)/.exec(t);
+    return { token_hash: decodeURIComponent(hash[1]), type: typ && typ[1] === 'magiclink' ? 'magiclink' : 'email' };
+  }
+  return { email: mail, token: t.replace(/\s/g, ''), type: 'email' };
+}
 SENDEN.push(function (form) {
   if (form.dataset.anmMail) {
     anm.mail = $('anm-mail').value.trim().toLowerCase(); anm.laeuft = true; anm.fehler = '';
@@ -61,10 +74,10 @@ SENDEN.push(function (form) {
     return true;
   }
   if (form.dataset.anmCode) {
-    var code = $('anm-code').value.replace(/\s/g, ''); anm.laeuft = true; anm.fehler = '';
+    var pruefung = anmPruefung($('anm-code').value, anm.mail); anm.laeuft = true; anm.fehler = '';
     document.activeElement && document.activeElement.blur && document.activeElement.blur();
     render();
-    SB.client.auth.verifyOtp({ email: anm.mail, token: code, type: 'email' }).then(function (r) {
+    SB.client.auth.verifyOtp(pruefung).then(function (r) {
       anm.laeuft = false;
       if (r.error) { anm.fehler = anmFehler(r.error); render(); return; }
       anm.schritt = 'mail';
