@@ -1,0 +1,57 @@
+{
+ "familie": "Zwei Erwachsene und ein Kind (Beispiel)",
+ "wohnort": "Beispielstadt",
+ "heimat_koord": [
+  48.4,
+  9.99
+ ],
+ "personen": [
+  "Elternteil A",
+  "Elternteil B",
+  "Tochter"
+ ],
+ "mag": [
+  "Städte: Altstädte, Kultur, kinderfreundliche Museen",
+  "Wandern 2–4 Stunden: Klammen, Bergbahnen, Hütten mit Spielplatz, Wildparks, Wege mit Entdeckerwert",
+  "Seen: Promenaden, Schifffahrt, Bergseen (Baden nicht nötig)",
+  "Ferienwohnung als Unterkunft"
+ ],
+ "rahmen": [
+  "Sommer: 10–11 Tage, zwei Stationen",
+  "Auto höchstens etwa 6 Stunden"
+ ],
+ "max_fahrzeit_h": 6,
+ "besucht": [
+  {
+   "jahr": 2026,
+   "zeit": "Sommer",
+   "orte": [
+    "Würzburg"
+   ],
+   "koord": [
+    49.79,
+    9.95
+   ]
+  },
+  {
+   "jahr": 2025,
+   "zeit": "Pfingsten",
+   "orte": [
+    "Innsbruck"
+   ]
+  }
+ ],
+ "sperrwoerter": [
+  "Hallstatt"
+ ],
+ "orte_koord": {
+  "Innsbruck": [
+   47.27,
+   11.39
+  ],
+  "Würzburg": [
+   49.79,
+   9.95
+  ]
+ }
+}

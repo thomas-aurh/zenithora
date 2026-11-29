@@ -1,0 +1,490 @@
+{
+ "hinweis": "Vorlagen für neue Reisen. tage = so viele Tage vor der Abreise ist die Aufgabe fällig. wenn: nur bei passender Idee (land, nicht_land, anreise, arten, zeiten). Eine leere Bedingung gilt immer.",
+ "todos": [
+  {
+   "text": "Ferienwohnung buchen (für August am besten bis Jahresanfang)",
+   "tage": 120,
+   "tage_sommer": 220
+  },
+  {
+   "text": "Stornobedingungen der Unterkunft notieren",
+   "tage": 115,
+   "tage_sommer": 215
+  },
+  {
+   "text": "Ausweis der Tochter prüfen: Personalausweis oder Reisepass, gültig bis nach der Reise (Kinderreisepässe gibt es seit 2024 nicht mehr neu)",
+   "tage": 90,
+   "wenn": {
+    "nicht_land": [
+     "DE"
+    ]
+   }
+  },
+  {
+   "text": "Ausweise der Erwachsenen prüfen",
+   "tage": 90,
+   "wenn": {
+    "nicht_land": [
+     "DE"
+    ]
+   }
+  },
+  {
+   "text": "Krankenversicherung: Europäische Krankenversicherungskarte (Rückseite der Gesundheitskarte) dabei; Auslandsreise-Krankenversicherung mit Rücktransport prüfen",
+   "tage": 30,
+   "wenn": {
+    "nicht_land": [
+     "DE"
+    ]
+   }
+  },
+  {
+   "text": "Österreich: digitale Vignette kaufen, dazu je nach Strecke Streckenmaut (z. B. Brenner, Tauern, Karawanken, Felbertauern)",
+   "tage": 7,
+   "wenn": {
+    "anreise": [
+     "auto"
+    ],
+    "land": [
+     "AT",
+     "IT",
+     "SI"
+    ]
+   }
+  },
+  {
+   "text": "Schweiz: E-Vignette kaufen (gilt das Kalenderjahr), falls die Strecke durch die Schweiz führt",
+   "tage": 7,
+   "wenn": {
+    "anreise": [
+     "auto"
+    ],
+    "land": [
+     "CH",
+     "FR"
+    ]
+   }
+  },
+  {
+   "text": "Slowenien: E-Vignette kaufen",
+   "tage": 7,
+   "wenn": {
+    "anreise": [
+     "auto"
+    ],
+    "land": [
+     "SI"
+    ]
+   }
+  },
+  {
+   "text": "Tschechien: E-Vignette kaufen (nur für Autobahnen nötig)",
+   "tage": 7,
+   "wenn": {
+    "anreise": [
+     "auto"
+    ],
+    "land": [
+     "CZ"
+    ]
+   }
+  },
+  {
+   "text": "Italien: Autobahnmaut wird an der Mautstelle bezahlt, Karte bereithalten",
+   "tage": 7,
+   "wenn": {
+    "anreise": [
+     "auto"
+    ],
+    "land": [
+     "IT"
+    ]
+   }
+  },
+  {
+   "text": "Frankreich: Autobahnmaut (péage) einplanen, Karte bereithalten",
+   "tage": 7,
+   "wenn": {
+    "anreise": [
+     "auto"
+    ],
+    "land": [
+     "FR"
+    ]
+   }
+  },
+  {
+   "text": "Bahn: Sparpreise buchen, sobald es sie für den Reisetag gibt",
+   "tage": 90,
+   "wenn": {
+    "anreise": [
+     "bahn"
+    ]
+   }
+  },
+  {
+   "text": "Bahn: Fahrkarte für die Tochter klären (das Deutschland-Ticket gilt nur für eine Person)",
+   "tage": 30,
+   "wenn": {
+    "anreise": [
+     "bahn"
+    ]
+   }
+  },
+  {
+   "text": "Flug: Gepäck und Sitzplätze nebeneinander gleich mitbuchen",
+   "tage": 90,
+   "wenn": {
+    "anreise": [
+     "flug"
+    ]
+   }
+  },
+  {
+   "text": "Bergbahnen, Klammen und Hütten: Öffnungszeiten für die Reisetage nachsehen",
+   "tage": 21,
+   "wenn": {
+    "arten": [
+     "berg",
+     "natur"
+    ]
+   }
+  },
+  {
+   "text": "Therme: Altersregeln für Sauna und Bereiche mit Kind nachsehen",
+   "tage": 21,
+   "wenn": {
+    "arten": [
+     "wellness"
+    ]
+   }
+  },
+  {
+   "text": "Museen und Ausflüge: Öffnungstage, Feiertage und Tickets mit Zeitfenster prüfen",
+   "tage": 14,
+   "wenn": {
+    "arten": [
+     "stadt",
+     "erlebnis"
+    ]
+   }
+  },
+  {
+   "text": "Auto-Check: Reifen, Öl, Warnwesten, Verbandkasten, Kindersitz",
+   "tage": 7,
+   "wenn": {
+    "anreise": [
+     "auto"
+    ]
+   }
+  },
+  {
+   "text": "Ferienwohnung: Ankunftszeit und Schlüsselübergabe klären",
+   "tage": 7
+  },
+  {
+   "text": "Wetter ansehen und Packliste anpassen",
+   "tage": 4
+  },
+  {
+   "text": "Karten offline aufs Handy laden (Gipfel & Gasse), Tickets und Bestätigungen speichern",
+   "tage": 3
+  },
+  {
+   "text": "Zuhause: Post, Pflanzen, Heizung, Kühlschrank",
+   "tage": 2
+  },
+  {
+   "text": "Winter: Skikurs, Ski- oder Schlittenverleih für die Tochter früh reservieren, falls gewünscht",
+   "tage": 60,
+   "wenn": {
+    "zeiten": [
+     "weihnachten",
+     "fasching"
+    ]
+   }
+  },
+  {
+   "text": "Winterausrüstung fürs Auto: Winterreifen, Eiskratzer, Frostschutz; Regeln zu Winterreifen und Schneeketten im Zielland beim ADAC nachsehen",
+   "tage": 14,
+   "wenn": {
+    "anreise": [
+     "auto"
+    ],
+    "zeiten": [
+     "weihnachten",
+     "fasching",
+     "ostern"
+    ]
+   }
+  },
+  {
+   "text": "Feiertage (24.–26.12. und 1.1.): Einkauf und Öffnungszeiten vor Ort vorher klären",
+   "tage": 7,
+   "wenn": {
+    "zeiten": [
+     "weihnachten"
+    ]
+   }
+  },
+  {
+   "text": "Feiertage (Karfreitag, Ostermontag): Öffnungszeiten von Museen, Bahnen und Geschäften prüfen",
+   "tage": 14,
+   "wenn": {
+    "zeiten": [
+     "ostern"
+    ]
+   }
+  }
+ ],
+ "packen": [
+  {
+   "kat": "Dokumente",
+   "text": "Ausweise"
+  },
+  {
+   "kat": "Dokumente",
+   "text": "Gesundheitskarten"
+  },
+  {
+   "kat": "Dokumente",
+   "text": "Buchungsbestätigungen (auch offline)"
+  },
+  {
+   "kat": "Dokumente",
+   "text": "Führerschein und Fahrzeugschein",
+   "wenn": {
+    "anreise": [
+     "auto"
+    ]
+   }
+  },
+  {
+   "kat": "Dokumente",
+   "text": "Bahn- oder Flugtickets",
+   "wenn": {
+    "anreise": [
+     "bahn",
+     "flug",
+     "bus"
+    ]
+   }
+  },
+  {
+   "kat": "Dokumente",
+   "text": "Bankkarte und etwas Bargeld"
+  },
+  {
+   "kat": "Kind",
+   "text": "Kuscheltier"
+  },
+  {
+   "kat": "Kind",
+   "text": "Hörspiele und Kopfhörer für die Fahrt"
+  },
+  {
+   "kat": "Kind",
+   "text": "Malsachen und kleines Spiel"
+  },
+  {
+   "kat": "Kind",
+   "text": "Snacks und Trinkflasche für die Fahrt"
+  },
+  {
+   "kat": "Kind",
+   "text": "Becherlupe oder Fernglas zum Entdecken",
+   "wenn": {
+    "arten": [
+     "berg",
+     "natur",
+     "erlebnis"
+    ]
+   }
+  },
+  {
+   "kat": "Kind",
+   "text": "Kindersitz",
+   "wenn": {
+    "anreise": [
+     "auto"
+    ]
+   }
+  },
+  {
+   "kat": "Kleidung",
+   "text": "Regenjacken"
+  },
+  {
+   "kat": "Kleidung",
+   "text": "Pulli oder Fleece für kühle Abende"
+  },
+  {
+   "kat": "Kleidung",
+   "text": "Sonnenhut und Sonnenbrillen",
+   "wenn": {
+    "zeiten": [
+     "sommer",
+     "pfingsten",
+     "fasching",
+     "ostern"
+    ]
+   }
+  },
+  {
+   "kat": "Kleidung",
+   "text": "Mütze und Handschuhe",
+   "wenn": {
+    "zeiten": [
+     "allerheiligen",
+     "weihnachten",
+     "fasching",
+     "ostern"
+    ]
+   }
+  },
+  {
+   "kat": "Kleidung",
+   "text": "Wanderschuhe",
+   "wenn": {
+    "arten": [
+     "berg",
+     "natur"
+    ]
+   }
+  },
+  {
+   "kat": "Kleidung",
+   "text": "Bequeme Schuhe für die Stadt",
+   "wenn": {
+    "arten": [
+     "stadt"
+    ]
+   }
+  },
+  {
+   "kat": "Kleidung",
+   "text": "Badesachen",
+   "wenn": {
+    "arten": [
+     "see",
+     "wellness"
+    ]
+   }
+  },
+  {
+   "kat": "Kleidung",
+   "text": "Bademäntel und Badeschlappen",
+   "wenn": {
+    "arten": [
+     "wellness"
+    ]
+   }
+  },
+  {
+   "kat": "Kleidung",
+   "text": "Wechselkleidung für die Tochter im Tagesrucksack"
+  },
+  {
+   "kat": "Apotheke",
+   "text": "Sonnencreme"
+  },
+  {
+   "kat": "Apotheke",
+   "text": "Pflaster und Blasenpflaster"
+  },
+  {
+   "kat": "Apotheke",
+   "text": "Fieberthermometer"
+  },
+  {
+   "kat": "Apotheke",
+   "text": "Kindermedikamente (mit der Kinderärztin oder dem Kinderarzt besprochen)"
+  },
+  {
+   "kat": "Apotheke",
+   "text": "Zeckenzange und Mückenschutz",
+   "wenn": {
+    "arten": [
+     "berg",
+     "natur",
+     "see"
+    ]
+   }
+  },
+  {
+   "kat": "Unterwegs",
+   "text": "Tagesrucksack, auch einer für die Tochter"
+  },
+  {
+   "kat": "Unterwegs",
+   "text": "Brotzeitdosen und Trinkflaschen"
+  },
+  {
+   "kat": "Unterwegs",
+   "text": "Wanderstöcke",
+   "wenn": {
+    "arten": [
+     "berg"
+    ]
+   }
+  },
+  {
+   "kat": "Technik",
+   "text": "Ladekabel und Powerbank"
+  },
+  {
+   "kat": "Technik",
+   "text": "Kamera"
+  },
+  {
+   "kat": "Ferienwohnung",
+   "text": "Spülmaschinentabs, Spülmittel, Geschirrtücher"
+  },
+  {
+   "kat": "Ferienwohnung",
+   "text": "Kaffee, Tee, Grundgewürze"
+  },
+  {
+   "kat": "Ferienwohnung",
+   "text": "Gesellschaftsspiel für die Abende"
+  },
+  {
+   "kat": "Kleidung",
+   "text": "Schneehose, Winterstiefel, warme Socken und Skiunterwäsche",
+   "wenn": {
+    "zeiten": [
+     "weihnachten",
+     "fasching"
+    ]
+   }
+  },
+  {
+   "kat": "Unterwegs",
+   "text": "Schlitten oder Bob (oder vor Ort leihen)",
+   "wenn": {
+    "zeiten": [
+     "weihnachten",
+     "fasching"
+    ]
+   }
+  },
+  {
+   "kat": "Apotheke",
+   "text": "Lippenpflege und Kälteschutzcreme",
+   "wenn": {
+    "zeiten": [
+     "weihnachten",
+     "fasching"
+    ]
+   }
+  }
+ ],
+ "buchungsarten": [
+  "Unterkunft",
+  "Anreise",
+  "Maut und Vignette",
+  "Ausflug und Eintritt",
+  "Versicherung",
+  "Sonstiges"
+ ]
+}

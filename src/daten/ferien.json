@@ -1,0 +1,70 @@
+{
+  "stand": "2026-11-07",
+  "quelle": "Termine des Bayerischen Kultusministeriums (km.bayern.de, Ferien und Feiertage) und KMK-Übersicht; in der Session über die Websuche abgeglichen, weil km.bayern.de dort gesperrt war.",
+  "ferien": [
+    {
+      "id": "bub-2026",
+      "name": "Buß- und Bettag",
+      "von": "2026-11-18",
+      "bis": "2026-11-18"
+    },
+    {
+      "id": "weihnachten-2026",
+      "name": "Weihnachtsferien",
+      "von": "2026-12-24",
+      "bis": "2027-01-08",
+      "zeit": "weihnachten"
+    },
+    {
+      "id": "winter-2027",
+      "name": "Frühjahrsferien",
+      "von": "2027-02-08",
+      "bis": "2027-02-12",
+      "zeit": "fasching"
+    },
+    {
+      "id": "ostern-2027",
+      "name": "Osterferien",
+      "von": "2027-03-22",
+      "bis": "2027-04-02",
+      "zeit": "ostern"
+    },
+    {
+      "id": "pfingsten-2027",
+      "name": "Pfingstferien",
+      "von": "2027-05-18",
+      "bis": "2027-05-28",
+      "zeit": "pfingsten",
+      "hinweis": "Pfingstsonntag ist der 16. Mai. Höhere Bergbahnen und Hütten öffnen oft erst im Juni, Klammen meist ab Mai: vorher beim Betreiber nachsehen."
+    },
+    {
+      "id": "sommer-2027",
+      "name": "Sommerferien",
+      "von": "2027-08-02",
+      "bis": "2027-09-13",
+      "zeit": "sommer",
+      "hinweis": "Italien ist um Ferragosto (15. August) voll, Frankreich den ganzen August. In der Schweiz beginnt die Schule Mitte August, dann wird es dort ruhiger."
+    },
+    {
+      "id": "herbst-2027",
+      "name": "Herbstferien (Allerheiligen)",
+      "von": "2027-11-02",
+      "bis": "2027-11-05",
+      "zeit": "allerheiligen",
+      "hinweis": "Kurze Tage, viele Bergbahnen sind in Revision. Gut für Städte, Museen und Thermen."
+    },
+    {
+      "id": "bub-2027",
+      "name": "Buß- und Bettag",
+      "von": "2027-11-17",
+      "bis": "2027-11-17"
+    },
+    {
+      "id": "weihnachten-2027",
+      "name": "Weihnachtsferien",
+      "von": "2027-12-24",
+      "bis": "2028-01-07",
+      "zeit": "weihnachten"
+    }
+  ]
+}

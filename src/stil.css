@@ -1,0 +1,728 @@
+/* Layout: Himmelsband über die volle Breite (Logo, Name, Menü), darunter die Ansichten im Raster.
+   Farben aus dem Logo Sternkuppel: Petrol des Himmelsbogens, Gold des Zenitsterns, Alpengrün der Berge.
+   Nachts ein tiefer Nachthimmel statt Grau. Titel in Marcellus (klassische Versalien), Text in Atkinson Hyperlegible,
+   Zahlen und das Wegweiser-Schild in Barlow Condensed. */
+:root {
+  --bg: #f2f5f7;
+  --flaeche: #ffffff;
+  --text: #13222b;
+  --leise: #586a74;
+  --linie: #dbe3e8;
+  --see: #165a6e;
+  --see-hell: #e2eef2;
+  --wald: #3c6b52;
+  --schild: #e5b43c;
+  --schild-text: #1c1608;
+  --gut: #2c7a52;
+  --warn: #a8691a;
+  --schlecht: #b0443a;
+  --himmel-oben: #0e3b4b;
+  --himmel-unten: #071923;
+  --himmel-text: #f3f7f9;
+  --himmel-leise: #a9c3cd;
+  --schatten: 0 1px 2px rgba(19, 34, 43, .06), 0 6px 18px rgba(19, 34, 43, .06);
+  --schrift-titel: "Marcellus", "Cormorant SC", Georgia, serif;
+  --schrift-schild: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --schrift-text: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #08141c; --flaeche: #0f202a; --text: #e9f0f3; --leise: #93a8b2; --linie: #1f3440;
+    --see: #7cc6d6; --see-hell: #142e39; --wald: #8cc2a2; --schild: #f0c55c; --schild-text: #1c1608;
+    --gut: #74c69a; --warn: #e3ab55; --schlecht: #ec8579;
+    --himmel-oben: #0c3242; --himmel-unten: #050f15; --himmel-text: #f3f7f9; --himmel-leise: #9fbac4;
+    --schatten: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #08141c; --flaeche: #0f202a; --text: #e9f0f3; --leise: #93a8b2; --linie: #1f3440;
+  --see: #7cc6d6; --see-hell: #142e39; --wald: #8cc2a2; --schild: #f0c55c; --schild-text: #1c1608;
+  --gut: #74c69a; --warn: #e3ab55; --schlecht: #ec8579;
+  --himmel-oben: #0c3242; --himmel-unten: #050f15; --himmel-text: #f3f7f9; --himmel-leise: #9fbac4;
+  --schatten: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: var(--schrift-text); font-size: 15px; line-height: 1.5; }
+.rahmen { max-width: 1180px; margin: 0 auto; padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--see); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--see); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--schrift-titel); font-weight: 400; text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: 2.1rem; letter-spacing: .01em; }
+h2 { font-size: 1.6rem; letter-spacing: .02em; }
+h3 { font-size: 1.25rem; letter-spacing: .01em; }
+.leise { color: var(--leise); }
+.zahl { font-variant-numeric: tabular-nums; }
+
+/* Kopf */
+.kopf { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; }
+.kopf p { margin: 4px 0 0; max-width: 62ch; }
+.nav { display: flex; gap: 4px; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 999px; padding: 4px; }
+.nav button { border: 0; background: none; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+.nav button[aria-pressed="true"] { background: var(--see); color: var(--flaeche); }
+
+/* Filter */
+.filter { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+  padding: 12px 14px; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r); }
+.gruppe { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.gruppe > label:first-child, .gruppe .etikett { font-size: .75rem; text-transform: uppercase; letter-spacing: .07em; color: var(--leise); margin-right: 2px; }
+.chip { border: 1px solid var(--linie); background: var(--bg); border-radius: 999px; padding: 3px 11px; cursor: pointer; font-size: .9rem; }
+.chip[aria-pressed="true"] { background: var(--wald); border-color: var(--wald); color: var(--flaeche); }
+.filter input[type="range"] { width: 120px; accent-color: var(--see); }
+.filter select { background: var(--bg); border: 1px solid var(--linie); border-radius: var(--r); padding: 3px 6px; }
+.treffer { margin: 14px 0 10px; font-size: .9rem; color: var(--leise); }
+
+/* Karten */
+.raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
+.karte { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r); overflow: hidden; min-width: 0; display: flex; flex-direction: column; }
+.karte-inhalt { padding: 14px 16px 16px; display: grid; gap: 10px; }
+.karte-kopf { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; }
+.karte-kopf > div { min-width: 0; }
+.region { font-size: .82rem; color: var(--leise); }
+/* Wegweiser-Schild mit Fahrzeit */
+.schild { flex: 0 0 auto; background: var(--schild); color: var(--schild-text); font-family: var(--schrift-schild); font-weight: 600;
+  padding: 3px 14px 3px 10px; clip-path: polygon(0 0, 86% 0, 100% 50%, 86% 100%, 0 100%); line-height: 1.1; text-align: left; }
+.schild b { display: block; font-size: 1.2rem; }
+.schild span { font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; }
+.marken { display: flex; flex-wrap: wrap; gap: 6px; }
+.marke { font-size: .78rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--linie); color: var(--leise); }
+.marke.t1 { color: var(--gut); border-color: currentColor; }
+.marke.t2 { color: var(--warn); border-color: currentColor; }
+.marke.t3 { color: var(--schlecht); border-color: currentColor; }
+.stationen { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.stationen li { font-size: .92rem; }
+.stationen .n { display: block; font-family: var(--schrift-schild); font-weight: 600; font-size: 1.05rem; color: var(--see); }
+.highlights { margin: 0; padding-left: 1.1em; font-size: .92rem; }
+.highlights li + li { margin-top: 2px; }
+.passt { margin: 0; font-size: .92rem; }
+details { font-size: .88rem; }
+summary { cursor: pointer; color: var(--see); }
+details p { margin: 6px 0; }
+.quellen { margin: 4px 0 0; padding-left: 1.1em; }
+.quellen a { word-break: break-word; }
+
+/* Abstimmung */
+.stimme { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; border-top: 1px solid var(--linie); padding-top: 10px; }
+.stimme button { border: 1px solid var(--linie); background: var(--bg); border-radius: var(--r); padding: 4px 10px; cursor: pointer; font-size: .88rem; }
+.stimme button[aria-pressed="true"].dafuer { background: var(--gut); border-color: var(--gut); color: var(--flaeche); }
+.stimme button[aria-pressed="true"].dagegen { background: var(--schlecht); border-color: var(--schlecht); color: var(--flaeche); }
+.stimme button[aria-pressed="true"].stern { background: var(--schild); border-color: var(--schild); color: var(--schild-text); }
+.stimme button:disabled { opacity: .5; cursor: not-allowed; }
+.wer { font-size: .8rem; color: var(--leise); margin: 0; }
+
+/* Merkliste, Archiv, Einfälle */
+.abschnitt { margin-top: 24px; display: grid; gap: 14px; }
+.liste { display: grid; gap: 8px; }
+.zeile { display: grid; grid-template-columns: 3.2em minmax(0, 1fr) auto; gap: 12px; align-items: center;
+  background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r); padding: 10px 14px; }
+.zeile .punkte { font-family: var(--schrift-schild); font-size: 1.6rem; font-weight: 600; color: var(--see); text-align: center; }
+.zeile button { border: 1px solid var(--linie); background: var(--bg); border-radius: var(--r); padding: 3px 10px; cursor: pointer; }
+.archiv { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+.archiv div { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r); padding: 10px 12px; }
+.archiv b { font-family: var(--schrift-schild); font-size: 1.15rem; }
+.profil { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.profil ul { margin: 6px 0 0; padding-left: 1.1em; }
+form.einfall { display: grid; gap: 8px; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r); padding: 14px; }
+form.einfall input, form.einfall textarea { width: 100%; background: var(--bg); border: 1px solid var(--linie); border-radius: var(--r); padding: 6px 8px; }
+form.einfall button { justify-self: start; border: 0; background: var(--see); color: var(--flaeche); border-radius: var(--r); padding: 6px 14px; cursor: pointer; }
+.hinweis { font-size: .85rem; color: var(--leise); margin: 0; }
+.leer { padding: 24px; text-align: center; color: var(--leise); border: 1px dashed var(--linie); border-radius: var(--r); }
+@media (prefers-reduced-motion: no-preference) { .karte { transition: border-color .15s; } .karte:hover { border-color: var(--see); } }
+
+/* Navigation mit fünf Ansichten */
+
+.zaehler:empty { display: none; }
+.zaehler { font-size: .75rem; background: var(--schild); color: var(--schild-text); border-radius: 999px; padding: 0 6px; margin-left: 2px; }
+.nur-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.meldung { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 20;
+  background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: var(--r); max-width: min(90vw, 520px); font-size: .9rem; }
+button.haupt { border: 0; background: var(--see); color: var(--flaeche); border-radius: var(--r); padding: 6px 14px; cursor: pointer; }
+button.haupt:disabled { opacity: .5; cursor: not-allowed; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 6px; }
+.stimme button.planen { margin-left: 4px; border-color: var(--see); color: var(--see); }
+.rot { color: var(--schlecht); }
+button.link { border: 0; background: none; padding: 0; color: var(--see); text-decoration: underline; cursor: pointer; font: inherit; }
+
+/* Reisen */
+.abschnitt-kopf { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+.reisen { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.reise-kachel { display: grid; gap: 4px; justify-items: start; text-align: left; background: var(--flaeche); border: 1px solid var(--linie);
+  border-radius: var(--r); padding: 14px; cursor: pointer; }
+.reise-kachel:hover { border-color: var(--see); }
+.reise-kachel b { font-family: var(--schrift-schild); font-size: 1.3rem; font-weight: 600; }
+.status { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; color: var(--leise); }
+.status.s-favorit { color: var(--warn); }
+.status.s-gebucht { color: var(--gut); }
+.zurueck { border: 0; background: none; color: var(--see); cursor: pointer; padding: 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--linie); }
+.tabs button { border: 0; background: none; padding: 8px 12px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tabs button[aria-pressed="true"] { border-bottom-color: var(--see); color: var(--see); font-weight: 700; }
+.ueberblick { display: grid; gap: 16px; }
+.kennzahlen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.kennzahlen > div { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r); padding: 12px 14px; display: grid; gap: 4px; }
+.kennzahlen b { font-family: var(--schrift-schild); font-size: 1.6rem; font-weight: 600; }
+.etikett { font-size: .75rem; text-transform: uppercase; letter-spacing: .07em; color: var(--leise); }
+.balken { height: 6px; background: var(--linie); border-radius: 999px; overflow: hidden; }
+.balken span { display: block; height: 100%; background: var(--gut); }
+.balken.warn span { background: var(--schlecht); }
+.naechste-todos { margin: 0; padding-left: 1.1em; }
+.felder { display: grid; gap: 6px; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r); padding: 14px; }
+.felder label { font-size: .85rem; color: var(--leise); }
+.felder input, .felder select, .felder textarea, form.neu input, form.neu select { width: 100%; background: var(--bg); border: 1px solid var(--linie); border-radius: var(--r); padding: 6px 8px; }
+.felder button { justify-self: start; }
+.zwei { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 8px; }
+.zwei > div { display: grid; gap: 4px; }
+.frage { background: var(--flaeche); border: 1px solid var(--schlecht); border-radius: var(--r); padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button.gefahr { border: 0; background: var(--schlecht); color: var(--flaeche); border-radius: var(--r); padding: 4px 12px; cursor: pointer; }
+button.leise-knopf { border: 0; background: none; color: var(--leise); text-decoration: underline; cursor: pointer; padding: 0; }
+ul.haken { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+ul.haken li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r); padding: 7px 10px; }
+ul.haken li > label { flex: 1 1 14em; min-width: 0; cursor: pointer; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+ul.haken li.fertig > label { color: var(--leise); text-decoration: line-through; }
+ul.haken li.fertig > label .marke, ul.haken li.fertig > label a { text-decoration: none; }
+ul.haken input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--gut); flex: 0 0 auto; }
+.frist { font-size: .85rem; }
+.betrag { font-size: .9rem; }
+.wer-wahl { background: var(--bg); border: 1px solid var(--linie); border-radius: var(--r); padding: 2px 4px; font-size: .85rem; }
+.weg { border: 0; background: none; color: var(--leise); font-size: 1.2rem; line-height: 1; cursor: pointer; padding: 0 4px; }
+.weg:hover { color: var(--schlecht); }
+form.neu { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+form.neu input:first-of-type { flex: 1 1 14em; width: auto; }
+form.neu input[type="date"], form.neu select { flex: 0 1 auto; width: auto; }
+form.neu button { border: 0; background: var(--see); color: var(--flaeche); border-radius: var(--r); padding: 6px 14px; cursor: pointer; }
+.neu-buchung { margin-top: 12px; }
+
+/* Tagesplan */
+.tage { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+.tag { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r); padding: 12px 14px; display: grid; gap: 6px; min-width: 0; }
+.tag-kopf { display: flex; justify-content: space-between; gap: 8px; font-size: .85rem; }
+.tag-datum { font-family: var(--schrift-schild); font-weight: 600; color: var(--see); font-size: 1rem; }
+.tag dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; font-size: .9rem; }
+.tag dt { color: var(--leise); font-size: .8rem; padding-top: 2px; }
+.tag dd { margin: 0; }
+
+/* Karte */
+.karte-rahmen { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r); overflow-x: auto; }
+.karte-rahmen svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.ring { fill: none; stroke: var(--linie); stroke-width: 1.5; stroke-dasharray: 6 6; }
+.ring-text { fill: var(--leise); font-size: 13px; paint-order: stroke; stroke: var(--flaeche); stroke-width: 4px; font-family: var(--schrift-text); }
+.orient { fill: var(--linie); }
+.orient-text { fill: var(--leise); font-size: 14px; font-style: italic; font-family: var(--schrift-text); }
+.besucht rect { fill: var(--leise); }
+.besucht text { fill: var(--leise); font-size: 13px; font-family: var(--schrift-text); }
+.idee { cursor: pointer; }
+.idee circle { fill: var(--see); stroke: var(--flaeche); stroke-width: 2; }
+.idee-text { fill: var(--text); font-size: 15px; font-family: var(--schrift-schild); font-weight: 600; paint-order: stroke; stroke: var(--flaeche); stroke-width: 4px; }
+.idee.gemerkt circle { fill: var(--schild); }
+.idee.geplant circle { fill: var(--gut); }
+.idee.gewaehlt circle { stroke: var(--text); stroke-width: 3; }
+.idee:focus-visible { outline: none; }
+.idee:focus-visible circle { stroke: var(--text); stroke-width: 3; }
+.heim circle { fill: var(--schlecht); stroke: var(--flaeche); stroke-width: 2; }
+.heim-text { fill: var(--schlecht); font-size: 16px; font-weight: 700; font-family: var(--schrift-schild); paint-order: stroke; stroke: var(--flaeche); stroke-width: 4px; }
+.legende { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; color: var(--leise); }
+.legende i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.l-idee { background: var(--see); } .l-gemerkt { background: var(--schild); } .l-geplant { background: var(--gut); } .l-heim { background: var(--schlecht); }
+.l-besucht { background: var(--leise); border-radius: 0 !important; transform: rotate(45deg) scale(.8); }
+.karte-info { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r); padding: 10px 14px; }
+.zeile .knoepfe button { border: 1px solid var(--linie); background: var(--bg); border-radius: var(--r); padding: 3px 10px; cursor: pointer; }
+@media (max-width: 520px) { .zeile { grid-template-columns: 2.6em minmax(0, 1fr); } .zeile .knoepfe { grid-column: 2; } }
+
+/* ---------- Überarbeitung 07.11.: Knöpfe, Kopf, Navigation, Filter, Motive, Ferien ---------- */
+:root { --motiv-himmel: #e4eef2; --motiv-fern: #a3c2c4; --motiv-nah: #4f7f69; --motiv-wasser: #7fb5c3; --motiv-akzent: #e5b43c; --motiv-stadt-fern: #d9cdbb; --motiv-stadt-nah: #a58c6c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --motiv-himmel: #10293a; --motiv-fern: #234253; --motiv-nah: #3d6e5b; --motiv-wasser: #1d4f61; --motiv-akzent: #f0c55c; --motiv-stadt-fern: #3d3a35; --motiv-stadt-nah: #6a5a46; } }
+:root[data-theme="dark"] { --motiv-himmel: #10293a; --motiv-fern: #234253; --motiv-nah: #3d6e5b; --motiv-wasser: #1d4f61; --motiv-akzent: #f0c55c; --motiv-stadt-fern: #3d3a35; --motiv-stadt-nah: #6a5a46; }
+
+/* Ein Knopfstil für alles, was keinen eigenen hat */
+button { border: 1px solid var(--linie); background: var(--flaeche); color: var(--text); border-radius: var(--r); padding: 5px 12px; cursor: pointer; font: inherit; font-size: .9rem; line-height: 1.3; }
+button:hover:not(:disabled) { border-color: var(--see); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.knopf-haupt, button.haupt { border-color: var(--see); background: var(--see); color: var(--flaeche); font-weight: 700; }
+button.knopf-haupt:hover:not(:disabled), button.haupt:hover:not(:disabled) { filter: brightness(1.08); }
+.zeile .knoepfe button, .karte-info button, .stimme button { background: var(--bg); }
+
+/* Kopf mit Logo */
+.marke-name { display: flex; gap: 12px; align-items: center; }
+.marke-name p { margin: 0; }
+.logo { width: 46px; height: 46px; display: block; }
+.logo-sonne { fill: var(--schild); }
+.logo-stern { fill: var(--schild); stroke: var(--flaeche); stroke-width: 1.2; stroke-linejoin: round; paint-order: stroke; }
+.logo-berg { fill: var(--wald); }
+.logo-schnee { fill: var(--flaeche); }
+.logo-bogen, .logo-rahmen { fill: none; stroke: var(--see); stroke-width: 3; stroke-linecap: round; }
+.logo-linie { fill: none; stroke: var(--see); stroke-width: 2.5; stroke-linecap: round; }
+.logo-pfad1, .logo-pfad2, .logo-pfad3 { fill: none; stroke-width: 3.5; stroke-linecap: round; }
+.logo-pfad1 { stroke: var(--see); } .logo-pfad2 { stroke: var(--wald); } .logo-pfad3 { stroke: var(--warn); }
+.logo-z { fill: none; stroke: var(--see); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.marke-name h1 { letter-spacing: .04em; }
+
+/* Navigation: oben mit Symbol und Wort, am Handy als Leiste unten */
+.nav { flex-wrap: nowrap; }
+.nav button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 6px 12px; border-radius: 999px; }
+.nav button:hover:not(:disabled) { background: var(--see-hell); }
+.nav button[aria-pressed="true"], .nav button[aria-pressed="true"]:hover { background: var(--see); color: var(--flaeche); }
+.ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+@media (max-width: 720px) {
+  .rahmen { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; border-radius: 0; border: 0; border-top: 1px solid var(--linie);
+    padding: 4px max(4px, env(safe-area-inset-left, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-right, 0px));
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; background: var(--flaeche); }
+  .nav button { flex-direction: column; gap: 2px; padding: 6px 2px; border-radius: var(--r); font-size: .7rem; position: relative; }
+  .nav button[aria-pressed="true"], .nav button[aria-pressed="true"]:hover { background: var(--see-hell); color: var(--see); font-weight: 700; }
+  .ico { width: 22px; height: 22px; }
+  .nav .zaehler { position: absolute; top: 2px; right: 18%; margin: 0; }
+  .meldung { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .logo { width: 38px; height: 38px; }
+  h1 { font-size: 1.7rem; }
+}
+
+/* Filter zum Einklappen */
+.filter-klappe { margin-top: 18px; }
+.filter-klappe > summary { list-style: none; display: inline-flex; gap: 8px; align-items: center; cursor: pointer; color: var(--text);
+  border: 1px solid var(--linie); background: var(--flaeche); border-radius: 999px; padding: 5px 14px; font-weight: 700; }
+.filter-klappe > summary::-webkit-details-marker { display: none; }
+.filter-klappe > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: -3px 0 0 2px; }
+.filter-klappe[open] > summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.filter-zahl:empty { display: none; }
+.filter-zahl { font-size: .75rem; font-weight: 700; background: var(--schild); color: var(--schild-text); border-radius: 999px; padding: 1px 8px; }
+
+/* Motive im Kopf der Ideenkarten */
+.motiv { height: 72px; background: var(--motiv-himmel); flex: 0 0 auto; }
+.motiv svg { display: block; width: 100%; height: 100%; }
+.m-fern { fill: var(--motiv-fern); }
+.m-nah { fill: var(--motiv-nah); }
+.m-schnee { fill: var(--flaeche); }
+.m-wasser { fill: var(--motiv-wasser); }
+.m-linie { fill: none; stroke: var(--flaeche); stroke-width: 2; stroke-linecap: round; opacity: .8; }
+.m-boot { fill: var(--flaeche); }
+.m-dampf { fill: none; stroke: var(--motiv-fern); stroke-width: 3; stroke-linecap: round; }
+.m-sonne, .m-fahne { fill: var(--motiv-akzent); }
+.motiv-stadt .m-fern { fill: var(--motiv-stadt-fern); }
+.motiv-stadt .m-nah { fill: var(--motiv-stadt-nah); }
+.motiv-see { background: linear-gradient(var(--motiv-himmel) 60%, var(--motiv-wasser) 60%); }
+details.mehr { border-top: 1px solid var(--linie); padding-top: 8px; }
+details.mehr[open] { display: grid; gap: 8px; }
+details.mehr > p, details.mehr > ul { margin: 0; }
+
+/* Ferien: Jahresband und Termine */
+.band-rahmen { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r); overflow-x: auto; padding: 12px 14px; }
+.band { min-width: 720px; }
+.band-flaeche { position: relative; margin-left: 64px; display: grid; gap: 8px; }
+.band-monate { position: relative; height: 20px; border-bottom: 1px solid var(--linie); }
+.monat { position: absolute; top: 0; font-size: .75rem; color: var(--leise); padding-left: 4px; border-left: 1px solid var(--linie); height: 20px; overflow: hidden; white-space: nowrap; }
+.monat.jahr { color: var(--text); font-weight: 700; border-left-color: var(--leise); }
+.band-spur { position: relative; height: 40px; }
+.spur-name { position: absolute; left: -64px; top: 8px; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--leise); }
+.spur-leer { position: absolute; left: 4px; top: 8px; font-size: .8rem; color: var(--leise); }
+.block { position: absolute; top: 4px; height: 14px; min-width: 6px; padding: 0; border-radius: 4px; border: 0; white-space: nowrap; background: var(--linie); }
+.block span { position: absolute; top: 16px; left: 0; font-size: .75rem; color: var(--leise); line-height: 1.2; pointer-events: none; }
+.block.reisezeit { background: var(--see); }
+.block.reisezeit span { color: var(--see); font-weight: 700; }
+.block.reise { background: var(--gut); }
+.block.reise span { color: var(--gut); font-weight: 700; }
+.block.reise.s-idee, .block.reise.s-favorit { background: var(--schild); }
+.block.reise.s-idee span, .block.reise.s-favorit span { color: var(--warn); }
+.block:hover, .block:focus-visible { filter: brightness(1.1); outline-offset: 1px; }
+.termin-klein { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; padding: 6px 14px; color: var(--leise); font-size: .9rem;
+  border-bottom: 1px dashed var(--linie); }
+.termin-klein b { color: var(--text); font-weight: 400; }
+.termin-klein.gewaehlt { background: var(--see-hell); border-radius: var(--r); }
+.heute { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--schlecht); transform: translateX(-1px); pointer-events: none; }
+.l-reisezeit { background: var(--see); } .l-ferien { background: var(--linie); }
+.termine { display: grid; gap: 8px; }
+.termin-zeile { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) auto; gap: 8px 16px; align-items: start; background: var(--flaeche);
+  border: 1px solid var(--linie); border-radius: var(--r); padding: 12px 14px; }
+.termin-zeile.reisezeit { border-left: 4px solid var(--see); }
+.termin-zeile.gewaehlt { border-color: var(--see); box-shadow: inset 0 0 0 1px var(--see); }
+.termin-datum { display: grid; }
+.termin-datum b { font-family: var(--schrift-schild); font-size: 1.35rem; font-weight: 600; }
+.termin-datum span { font-size: .8rem; color: var(--leise); }
+.termin-text { display: grid; gap: 4px; min-width: 0; }
+.termin-text h3 { font-size: 1.2rem; }
+.termin-text p { margin: 0; }
+@media (max-width: 600px) { .termin-zeile { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Zenithora: Himmelsband und eleganter Feinschliff ---------- */
+.himmel { position: relative; overflow: hidden; color: var(--himmel-text);
+  background:
+    radial-gradient(1.2px 1.2px at 12% 30%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(1px 1px at 28% 70%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(1.4px 1.4px at 47% 22%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1px 1px at 63% 64%, rgba(255,255,255,.45), transparent 60%),
+    radial-gradient(1.2px 1.2px at 79% 26%, rgba(255,255,255,.65), transparent 60%),
+    radial-gradient(1px 1px at 91% 58%, rgba(255,255,255,.5), transparent 60%),
+    linear-gradient(160deg, var(--himmel-oben), var(--himmel-unten)); }
+.himmel::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--schild) 30%, var(--schild) 70%, transparent); opacity: .7; }
+.himmel-innen { max-width: 1180px; margin: 0 auto; padding-block: 18px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; }
+.himmel .marke-name { gap: 14px; }
+.himmel .logo { width: 58px; height: 58px; filter: drop-shadow(0 0 10px rgba(240, 197, 92, .25)); }
+.himmel .logo-bogen, .himmel .logo-linie { stroke: #8fd0de; }
+.himmel .logo-berg { fill: #7fbf98; }
+.himmel .logo-stern { fill: #f2c75e; stroke: var(--himmel-oben); }
+.himmel h1 { font-family: var(--schrift-titel); font-weight: 400; font-size: 2rem; letter-spacing: .22em; text-transform: uppercase; color: var(--himmel-text); }
+.himmel .nav { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(6px); }
+.himmel .nav button { color: var(--himmel-leise); }
+.himmel .nav button:hover:not(:disabled) { background: rgba(255,255,255,.1); color: var(--himmel-text); }
+.himmel .nav button[aria-pressed="true"], .himmel .nav button[aria-pressed="true"]:hover { background: var(--himmel-text); color: var(--himmel-oben); }
+.himmel .zaehler { background: var(--schild); color: var(--schild-text); }
+.rahmen { padding-block: 22px 56px; }
+.kopf { display: none; }
+
+/* Karten und Flächen: weichere Ecken, leichter Schatten statt harter Linie */
+.karte, .reise-kachel, .kennzahlen > div, .felder, .filter, .band-rahmen, .karte-rahmen, .termin-zeile, .tag, .karte-info, form.einfall, .zeile, .archiv div, ul.haken li {
+  border-color: var(--linie); box-shadow: var(--schatten); }
+.karte { border-radius: 14px; }
+.karte:hover { border-color: color-mix(in srgb, var(--see) 40%, var(--linie)); }
+.karte h3 { font-size: 1.35rem; }
+.motiv { height: 78px; }
+.passt { color: var(--text); }
+.region, .hinweis { color: var(--leise); }
+.chip[aria-pressed="true"] { background: var(--see); border-color: var(--see); color: var(--flaeche); }
+.stimme button[aria-pressed="true"].stern { box-shadow: 0 0 0 3px color-mix(in srgb, var(--schild) 30%, transparent); }
+button.knopf-haupt, button.haupt, form.neu button, form.einfall button { border-radius: 999px; letter-spacing: .02em; }
+.filter-klappe > summary { box-shadow: var(--schatten); }
+.tabs button[aria-pressed="true"] { border-bottom-color: var(--schild); color: var(--text); }
+.termin-zeile.reisezeit { border-left-color: var(--schild); }
+.block.reisezeit { background: var(--see); }
+h2 { color: var(--text); }
+
+@media (max-width: 720px) {
+  .himmel-innen { padding-block: 14px; }
+  .himmel .logo { width: 44px; height: 44px; }
+  .himmel h1 { font-size: 1.5rem; letter-spacing: .18em; }
+  .himmel .nav { background: var(--flaeche); border: 0; border-top: 1px solid var(--linie); backdrop-filter: none; box-shadow: 0 -4px 16px rgba(0,0,0,.08); }
+  .himmel .nav button { color: var(--leise); }
+  .himmel .nav button:hover:not(:disabled) { background: var(--see-hell); color: var(--see); }
+  .himmel .nav button[aria-pressed="true"], .himmel .nav button[aria-pressed="true"]:hover { background: var(--see-hell); color: var(--see); }
+}
+
+/* ---------- Karte (Leaflet) ---------- */
+:root { --k-meer: #b9d7e4; --k-land: #f2eee3; --k-wasser: #a3cbdb; --k-fluss: #6fa9c2; --k-grenze: #8c6f8e; --k-saum: rgba(255,255,255,.55);
+  --k-namen: #6d6458; --k-meername: #3f7d98; --k-halo: #f2eee3; --k-relief-deck: .5;
+  --k-ab: #e8925a; --k-ab-rand: #b5562a; --k-fs: #f2b866; --k-fs-rand: #b9843c; --k-hs: #fbf3d0; --k-hs-rand: #b9ab8a;
+  --k-gleis: #3d424a; --k-gleis-innen: #ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --k-meer: #081a24; --k-land: #1b2d35; --k-wasser: #133a4c; --k-fluss: #3f7f9b;
+  --k-grenze: #b49ab6; --k-saum: rgba(0,0,0,.3); --k-namen: #a3b4bb; --k-meername: #6fa9c2; --k-halo: #1b2d35; --k-relief-deck: .7;
+  --k-ab: #c9794a; --k-ab-rand: #5e2f17; --k-fs: #b98f4e; --k-fs-rand: #4d3a1d; --k-hs: #7d8a86; --k-hs-rand: #2a3a40;
+  --k-gleis: #d5dae0; --k-gleis-innen: #23323a; } }
+:root[data-theme="dark"] { --k-meer: #081a24; --k-land: #1b2d35; --k-wasser: #133a4c; --k-fluss: #3f7f9b;
+  --k-grenze: #b49ab6; --k-saum: rgba(0,0,0,.3); --k-namen: #a3b4bb; --k-meername: #6fa9c2; --k-halo: #1b2d35; --k-relief-deck: .7;
+  --k-ab: #c9794a; --k-ab-rand: #5e2f17; --k-fs: #b98f4e; --k-fs-rand: #4d3a1d; --k-hs: #7d8a86; --k-hs-rand: #2a3a40;
+  --k-gleis: #d5dae0; --k-gleis-innen: #23323a; }
+.lkarte.waehlen { cursor: crosshair; }
+@media (max-width: 720px) { .lkarte { --k-breite: calc(100vw - 16px); height: max(440px, calc(100dvh - 150px)); } }
+.karte-leiste { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.karte-leiste .hinweis { margin: 0; flex: 1 1 320px; }
+.lkarte { --k-breite: calc(100vw - 32px); width: var(--k-breite); margin-inline: calc((100% - var(--k-breite)) / 2);
+  height: max(520px, calc(100dvh - 110px)); border-radius: 14px; border: 1px solid var(--linie); box-shadow: var(--schatten); background: var(--k-meer); z-index: 0; }
+.lkarte.waehlen, .lkarte.waehlen .leaflet-interactive { cursor: crosshair; }
+.lkarte .leaflet-control-zoom a { background: var(--flaeche); color: var(--text); border-color: var(--linie); }
+.lkarte .leaflet-control-scale-line { background: color-mix(in srgb, var(--flaeche) 80%, transparent); color: var(--text); border-color: var(--leise); }
+.k-land { fill: var(--k-land); }
+.k-relief { mix-blend-mode: hard-light; opacity: var(--k-relief-deck); }
+.k-relief-bild { filter: contrast(1.2);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent);
+  mask-composite: intersect; }
+.k-meer { fill: var(--k-meer); fill-rule: evenodd; }
+.k-wasser { fill: var(--k-wasser); stroke: var(--k-fluss); }
+.k-fluss { stroke: var(--k-fluss); fill: none; stroke-opacity: .9; }
+.k-fluss-klein { display: none; }
+.lkarte.nah .k-fluss-klein { display: inline; }
+.k-grenze-saum { stroke: var(--k-saum); fill: none; }
+.k-grenze { stroke: var(--k-grenze); fill: none; stroke-opacity: .85; }
+.k-ring { stroke: var(--see); stroke-opacity: .5; stroke-dasharray: 6 6; fill: none; }
+.k-ring-text span, .k-land-name span, .k-meer-name span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none; }
+.k-ring-text span { font: 600 11px/1 var(--schrift-text); color: var(--see); background: var(--k-halo); padding: 1px 5px; border-radius: 6px; opacity: .9; }
+.k-land-name span { font: 500 13px/1 var(--schrift-titel, serif); letter-spacing: .32em; color: var(--k-namen); opacity: .7;
+  text-shadow: 0 0 4px var(--k-halo), 0 0 3px var(--k-halo), 0 0 2px var(--k-halo); }
+.k-meer-name span { font: italic 14px/1 var(--schrift-titel, serif); letter-spacing: .12em; color: var(--k-meername); opacity: .85; }
+.lkarte.weit .k-land-name span { font-size: 11px; letter-spacing: .2em; }
+.k-stadt-punkt i { position: absolute; left: 0; top: 0; width: 7px; height: 7px; box-sizing: border-box; background: var(--k-halo); border: 1.5px solid var(--k-namen); border-radius: 1px; }
+.k-stadt { position: absolute; left: 10px; top: -4px; white-space: nowrap; font: 12.5px/1 var(--schrift-text); color: var(--k-namen);
+  text-shadow: 0 0 3px var(--k-halo), 0 0 3px var(--k-halo), 0 0 2px var(--k-halo); }
+.k-stadt.k-weg { visibility: hidden; }
+.k-nadel { color: var(--see); filter: drop-shadow(0 1.5px 1.5px rgba(0,0,0,.35)); cursor: pointer; }
+.k-nadel svg { display: block; overflow: visible; }
+.k-nadel path { fill: currentColor; stroke: #fff; stroke-width: 1.6; }
+.k-nadel circle { fill: #fff; }
+.k-nadel.gemerkt { color: var(--schild); }
+.k-nadel.geplant { color: var(--gut); }
+.k-nadel.schon-da { color: var(--leise); opacity: .7; }
+.k-nadel.gewaehlt path { stroke: var(--text); stroke-width: 2; }
+.k-heim-punkt i { display: block; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: var(--schlecht); border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--schlecht), 0 1px 3px rgba(0,0,0,.4); }
+.k-besucht { background: none; border: 0; }
+.k-besucht i { display: block; width: 8px; height: 8px; margin: 2px; background: var(--leise); transform: rotate(45deg); border: 1.5px solid var(--k-halo); border-radius: 1px; opacity: .8; }
+.leaflet-tooltip.k-text { background: none; border: 0; box-shadow: none; padding: 0; color: var(--text); font: 600 13.5px/1.1 var(--schrift-schild);
+  text-shadow: 0 0 3px var(--k-halo), 0 0 3px var(--k-halo), 0 0 2px var(--k-halo), 0 0 1px var(--k-halo); white-space: nowrap; }
+.leaflet-tooltip.k-text::before { display: none; }
+.leaflet-tooltip.k-text-klein { font: 12px/1.1 var(--schrift-text); background: var(--flaeche); color: var(--text); padding: 3px 7px; border-radius: 6px; box-shadow: var(--schatten); text-shadow: none; }
+.leaflet-tooltip.k-text-heim { color: var(--schlecht); font-size: 14.5px; }
+.leaflet-tooltip.k-text-idee.p5 { font-size: 15px; }
+.leaflet-tooltip.k-text-idee.k-weg { visibility: hidden; }
+.leaflet-tooltip.k-text-idee.k-weg.k-zeigen, .leaflet-tooltip.k-text-idee.p5 { visibility: visible; z-index: 10; }
+.lkarte.weit .k-stadt, .lkarte.weit .k-stadt-punkt { display: none; }
+.lkarte.weit .k-nadel svg { transform: scale(.72); transform-origin: 50% 100%; }
+.lkarte.weit .leaflet-tooltip.k-text-idee { font-size: 12.5px; }
+a.knopf-link { display: inline-block; border: 1px solid var(--linie); background: var(--bg); color: var(--text); border-radius: var(--r); padding: 5px 12px; font-size: .9rem; text-decoration: none; }
+a.knopf-link:hover { border-color: var(--see); }
+.hinweis.klein { font-size: .8rem; }
+
+/* ---------- Rückblick, Profil, Archiv ---------- */
+.rueckblick h3 { margin-top: 6px; }
+.rb-sterne { display: grid; gap: 6px; }
+.rb-person { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.rb-person > span:first-child { min-width: 7em; }
+.stern-wahl { border: 0; background: none; padding: 0 2px; font-size: 1.5rem; line-height: 1; color: var(--linie); }
+.stern-wahl[aria-pressed="true"] { color: var(--schild); }
+.stern-wahl:hover:not(:disabled) { color: var(--schild); border: 0; }
+.rb-schnitt { color: var(--warn); font-weight: 700; }
+.archiv div { position: relative; padding-right: 30px; }
+.archiv .weg { position: absolute; top: 6px; right: 6px; }
+.schon-da { margin: 0; font-size: .85rem; color: var(--warn); font-weight: 700; }
+.profil-form textarea { font-size: .92rem; }
+
+/* Verknüpfung mit Gipfel & Gasse */
+a.knopf-link.gug { border-color: var(--wald); color: var(--wald); font-weight: 700; }
+a.knopf-link.gug::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%); vertical-align: 0; }
+.vor-ort { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; background: var(--flaeche);
+  border: 1px solid var(--linie); border-left: 4px solid var(--wald); border-radius: var(--r); padding: 12px 14px; box-shadow: var(--schatten); }
+.vor-ort > div { flex: 1 1 22em; min-width: 0; }
+.vor-ort p { margin: 2px 0 0; }
+
+/* Vorschläge von Claude je Ferien */
+.termin-knoepfe { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+@media (max-width: 600px) { .termin-knoepfe { flex-direction: row; flex-wrap: wrap; } }
+.funke { color: var(--schild); margin-right: 6px; }
+button.vorschlag-knopf { border: 1px solid color-mix(in srgb, var(--schild) 60%, var(--linie)); background: color-mix(in srgb, var(--schild) 10%, var(--flaeche));
+  border-radius: 999px; padding: 6px 14px; font-weight: 600; color: var(--text); }
+button.vorschlag-knopf[aria-expanded="true"] { background: color-mix(in srgb, var(--schild) 22%, var(--flaeche)); }
+.termin-klein button.vorschlag-knopf { padding: 2px 10px; font-size: .85rem; margin-left: auto; }
+.vorschlag-bereich { margin: -2px 0 6px; padding: 14px 16px; border-radius: 14px; border: 1px dashed color-mix(in srgb, var(--schild) 55%, var(--linie));
+  background: color-mix(in srgb, var(--schild) 5%, var(--bg)); display: grid; gap: 10px; }
+.vorschlag-form { display: grid; gap: 6px; }
+.vorschlaege { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; }
+.vorschlag { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 14px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; box-shadow: var(--schatten); }
+.vorschlag.gemerkt { border-color: var(--gut); }
+.vorschlag p { margin: 0; }
+.vorschlag-kopf { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
+.vorschlag-kopf h4 { margin: 0; font: 400 1.15rem/1.2 var(--schrift-titel); }
+.vorschlag-arten { display: flex; gap: 4px; flex-wrap: wrap; }
+.vorschlag .knoepfe { margin-top: 4px; }
+
+/* Straßen, Schalter, Vollbild */
+.l-ab, .l-fs, .l-hs { border-radius: 2px !important; height: 5px !important; width: 18px !important; vertical-align: 2px !important; }
+.l-ab { background: var(--k-ab); box-shadow: 0 0 0 1px var(--k-ab-rand); }
+.l-fs { background: var(--k-fs); box-shadow: 0 0 0 1px var(--k-fs-rand); }
+.l-hs { background: var(--k-hs); box-shadow: 0 0 0 1px var(--k-hs-rand); }
+.karte-schalter { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Leaflet setzt position: relative als Inline-Stil, daher !important */
+.lkarte.vollbild { position: fixed !important; inset: 0; width: auto; height: auto; margin: 0; border-radius: 0; border: 0; z-index: 2000; }
+body.karte-voll { overflow: hidden; }
+.k-voll-knopf { width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border-radius: 6px; cursor: pointer;
+  background: var(--flaeche); color: var(--text); border: 2px solid rgba(0,0,0,.2); }
+.k-voll-knopf svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Online-Karte: Kartenbilder aus dem Netz ersetzen die eingebaute Grundkarte, Nadeln und Beschriftungen bleiben */
+.karte-bilder { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lkarte.kacheln { background: #e8e4dc; }
+.lkarte.kacheln .leaflet-kLand-pane, .lkarte.kacheln .leaflet-kRelief-pane, .lkarte.kacheln .leaflet-kStrassen-pane,
+.lkarte.kacheln .k-meer, .lkarte.kacheln .k-wasser, .lkarte.kacheln .k-fluss, .lkarte.kacheln .k-grenze, .lkarte.kacheln .k-grenze-saum,
+.lkarte.kacheln .k-land-name, .lkarte.kacheln .k-meer-name, .lkarte.kacheln .k-stadt-punkt { display: none; }
+.lkarte.kacheln .leaflet-control-attribution { background: color-mix(in srgb, var(--flaeche) 85%, transparent); color: var(--text); font-size: 11px; }
+
+/* Buchungshinweis je Ferien */
+.termin-text p.buchen { font-size: .9rem; color: var(--leise); }
+.termin-text p.buchen::before { content: "◷ "; }
+.termin-text p.buchen.bald { color: var(--schlecht); font-weight: 700; }
+.termin-text p.buchen.ok { color: var(--gut); }
+.termin-text p.buchen.ok::before { content: "✓ "; }
+
+/* Jahresbudget, Packliste als Text, Buchung bearbeiten */
+.jahresbudget { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 0 0 14px; }
+.jahresbudget > div { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r); padding: 12px 14px; display: grid; gap: 4px; }
+.pack-text { display: grid; gap: 6px; margin: 12px 0; }
+.pack-text textarea { width: 100%; font: .9rem/1.45 ui-monospace, Menlo, Consolas, monospace; background: var(--bg); color: var(--text);
+  border: 1px solid var(--linie); border-radius: var(--r); padding: 8px 10px; }
+.buchungen .bearbeiten { font-size: .82rem; }
+form.neu-buchung.bearbeiten { border: 2px solid var(--see); }
+.tag .knopf-link.klein { font-size: .82rem; padding: 3px 10px; justify-self: start; margin-top: 6px; display: inline-block; }
+
+/* Ansicht für Kinder */
+.kind-kopf { font-size: 1.15rem; color: var(--text); }
+.raster.kind { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.kind-karte { background: var(--flaeche); border: 2px solid var(--linie); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.kind-karte.an { border-color: var(--schild); }
+.kind-karte .motiv { height: 120px; }
+.kind-inhalt { padding: 12px 16px 16px; display: grid; gap: 8px; }
+.kind-inhalt h3 { font-size: 1.45rem; }
+.kind-inhalt ul { margin: 0; padding-left: 1.1em; font-size: 1.05rem; line-height: 1.4; }
+.kind-stern { justify-self: start; font-size: 1.2rem; font-weight: 700; padding: 10px 18px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--schild); background: var(--bg); color: var(--text); min-height: 48px; }
+.kind-stern span { color: var(--schild); font-size: 1.4rem; }
+.kind-stern[aria-pressed="true"] { background: var(--schild); color: var(--schild-text); }
+.kind-stern[aria-pressed="true"] span { color: var(--schild-text); }
+
+/* Klima je Monat */
+table.klima { border-collapse: collapse; font-size: .88rem; margin: 6px 0 2px; }
+table.klima caption { text-align: left; font-weight: 700; padding-bottom: 4px; }
+table.klima th, table.klima td { padding: 2px 10px 2px 0; text-align: left; border-bottom: 1px solid var(--linie); }
+table.klima td { text-align: right; }
+
+/* Karte fenstergroß: Schalter und Info liegen auf der Karte */
+.karte-flaeche { position: relative; }
+.karte-oben { position: absolute; top: 10px; left: 56px; right: 64px; z-index: 1000; display: flex; flex-wrap: wrap; gap: 6px 12px; pointer-events: none; }
+.karte-oben > * { pointer-events: auto; }
+.karte-oben .karte-schalter, .karte-oben .karte-bilder { display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  background: color-mix(in srgb, var(--flaeche) 88%, transparent); border: 1px solid var(--linie); border-radius: 999px; padding: 4px 6px; box-shadow: var(--schatten); }
+.karte-oben .karte-bilder[hidden], .karte-oben .chip[hidden] { display: none; }
+.karte-info-feld { position: absolute; left: 12px; bottom: 34px; z-index: 1000; max-width: min(560px, calc(100% - 24px));
+  background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; padding: 10px 14px; box-shadow: var(--schatten); }
+.karte-info-feld[hidden] { display: none; }
+.karte-info-feld .karte-info { margin: 0; }
+body.karte-voll .karte-oben { position: fixed; z-index: 2001; }
+body.karte-voll .karte-info-feld { position: fixed; z-index: 2001; }
+.lkarte { --k-breite: calc(100vw - 24px); height: max(520px, calc(100dvh - 152px)); }
+#ansicht-karte > .hinweis:first-of-type { margin-top: 10px; }
+.anreise-naechst .klein { font-size: .8rem; }
+
+/* Bahnhöfe und Flughäfen */
+.k-bahn svg, .k-flug svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.k-bahn rect { fill: var(--k-bahn, #7a2f3a); stroke: var(--flaeche); stroke-width: 1.4; }
+.k-bahn path { fill: none; stroke: #fff; stroke-width: 1.3; stroke-linecap: round; }
+.k-flug circle { fill: var(--k-flug, #3d4f9a); stroke: var(--flaeche); stroke-width: 1.4; }
+.k-flug path { fill: #fff; }
+.lkarte.weit .k-flug svg { transform: scale(.8); }
+.legende .l-bahn { background: var(--k-bahn, #7a2f3a); border-radius: 3px; }
+.legende .l-flug { background: var(--k-flug, #3d4f9a); border-radius: 50%; }
+@media (max-width: 720px) {
+  .lkarte { --k-breite: calc(100vw - 16px); height: max(440px, calc(100dvh - 150px)); }
+  .karte-oben { left: 52px; right: 52px; }
+  .karte-oben .chip { font-size: .8rem; padding: 2px 8px; }
+  .karte-info-feld { bottom: 28px; left: 8px; max-width: calc(100% - 16px); }
+}
+
+/* Karte noch größer: kaum Rand, Höhe misst karteHoehe() bis zum Fensterrand */
+body.sicht-karte .rahmen { padding-top: 6px; }
+body.sicht-karte #ansicht-karte { margin-top: 0; }
+.lkarte { --k-breite: calc(100vw - 12px); border-radius: 10px; }
+@media (max-width: 720px) { .lkarte { --k-breite: calc(100vw - 8px); } }
+.l-gleis { background: repeating-linear-gradient(90deg, var(--k-gleis) 0 4px, var(--k-gleis-innen) 4px 8px); border-radius: 2px !important; height: 5px !important; box-shadow: 0 0 0 1px var(--k-gleis); }
+
+/* Karte deutlich größer (29.11.): auf der Kartenseite wird das Himmelsband zu einer schmalen Leiste, die Karte nutzt
+   die volle Breite ohne Rand; karteHoehe() misst danach neu bis zum Fensterrand */
+body.sicht-karte .himmel-innen { max-width: none; padding-block: 4px; gap: 6px 16px; }
+body.sicht-karte .himmel .marke-name { gap: 8px; }
+body.sicht-karte .himmel .logo { width: 28px; height: 28px; }
+body.sicht-karte .himmel h1 { font-size: 1.05rem; letter-spacing: .18em; }
+body.sicht-karte .himmel .nav button { padding: 3px 10px; }
+body.sicht-karte .rahmen { max-width: none; padding-top: 0; padding-left: 0; padding-right: 0; }
+body.sicht-karte .lkarte { --k-breite: 100%; border-radius: 0; border-left: 0; border-right: 0; }
+body.sicht-karte #ansicht-karte > :not(.karte-flaeche):not(#wohnort-banner) { padding-inline: 16px; }
+@media (max-width: 720px) {
+  body.sicht-karte .himmel-innen { padding-block: 3px; }
+  body.sicht-karte .himmel .logo { width: 24px; height: 24px; }
+  body.sicht-karte .himmel h1 { font-size: .95rem; }
+  body.sicht-karte .himmel .nav button { padding: 6px 10px; }
+}
+
+/* ---------- Karte, Zusatzfunktionen (29.11.) ---------- */
+/* Seitenleiste mit Suche, Filtern und Ideenliste; auf breiten Fenstern links neben der Karte, schmal als Overlay */
+.karte-seite { position: absolute; z-index: 1001; left: 10px; top: 56px; bottom: 30px; width: 300px; display: flex; flex-direction: column; gap: 8px;
+  background: color-mix(in srgb, var(--flaeche) 96%, transparent); border: 1px solid var(--linie); border-radius: 12px; box-shadow: var(--schatten);
+  padding: 10px; overflow-y: auto; overscroll-behavior: contain; }
+.karte-seite[hidden] { display: none; }
+.seite-kopf { display: flex; gap: 6px; align-items: center; position: sticky; top: -10px; background: inherit; padding-block: 2px; z-index: 1; }
+.seite-kopf input { flex: 1; min-width: 0; padding: 7px 10px; border: 1px solid var(--linie); border-radius: 999px; background: var(--bg); color: var(--text); }
+.seite-filter summary { cursor: pointer; font-weight: 700; padding: 2px 0; }
+.seite-gruppe { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 6px 0; }
+.seite-gruppe .etikett { width: 100%; font-size: .8rem; color: var(--leise); }
+.seite-gruppe input[type="range"] { width: 100%; }
+.seite-zahl { margin: 0; }
+.seite-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.seite-eintrag { width: 100%; text-align: left; display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center;
+  background: none; border: 1px solid transparent; border-radius: 8px; padding: 5px 7px; cursor: pointer; color: var(--text); }
+.seite-eintrag:not(:has(.seite-punkt)) { grid-template-columns: 1fr; }
+.seite-eintrag:hover { background: var(--see-hell); }
+.seite-eintrag.an { border-color: var(--see); background: var(--see-hell); }
+.seite-eintrag b { font-weight: 600; }
+.seite-eintrag .leise { grid-column: -2; font-size: .8rem; line-height: 1.3; }
+.seite-punkt { grid-row: span 2; width: 10px; height: 10px; border-radius: 50%; background: var(--see); }
+.seite-punkt.gemerkt { background: var(--schild); }
+.seite-punkt.geplant { background: var(--gut); }
+.seite-punkt.schon-da { background: var(--leise); opacity: .7; }
+.seite-titel { font-size: 1.15rem; margin: 2px 0; }
+.seite-jahr { margin: 8px 0 2px; font: 700 .95rem/1.2 var(--schrift-text); display: flex; align-items: center; gap: 6px; }
+.seite-jahr i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.karte-flaeche.mit-liste .leaflet-top.leaflet-left, .karte-flaeche.mit-liste .leaflet-bottom.leaflet-left { left: 316px; }
+.karte-flaeche.mit-liste .karte-oben { left: 372px; }
+.karte-flaeche.mit-liste .karte-info-feld { left: 322px; max-width: min(560px, calc(100% - 334px)); }
+body.karte-voll .karte-seite, body.karte-voll .karte-klima-legende { position: fixed; z-index: 2001; }
+@media (max-width: 899px) {
+  .karte-seite { left: 8px; right: 8px; width: auto; top: 96px; bottom: 28px; }
+  .karte-flaeche.mit-liste .leaflet-top.leaflet-left, .karte-flaeche.mit-liste .leaflet-bottom.leaflet-left { left: 0; }
+  .karte-flaeche.mit-liste .karte-oben { left: 52px; }
+  .karte-flaeche.mit-liste .karte-info-feld { left: 8px; max-width: calc(100% - 16px); }
+}
+
+/* Klima-Wahl in der Schalterleiste, Legende */
+.karte-klima-wahl { display: inline-flex; align-items: center; padding: 0 4px 0 8px; }
+.karte-klima-wahl select { border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; padding: 2px 0; }
+.karte-klima-wahl[aria-pressed="true"] select option { color: var(--text); background: var(--flaeche); }
+.karte-klima-wahl[hidden] { display: none; }
+.karte-klima-legende { position: absolute; z-index: 1000; right: 12px; bottom: 34px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; max-width: 330px;
+  background: var(--flaeche); border: 1px solid var(--linie); border-radius: 10px; padding: 8px 10px; box-shadow: var(--schatten); font-size: .8rem; }
+.karte-klima-legende[hidden] { display: none; }
+.karte-klima-legende b { width: 100%; }
+.karte-klima-legende i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+.k-nadel.klima path { fill: currentColor; }
+.k-nadel.klima.gemerkt circle, .k-nadel.klima.geplant circle { fill: var(--schild); }
+
+/* Fahrzeit-Ringe */
+.k-ring-fahrt { stroke: var(--gut); stroke-dasharray: 2 5; stroke-width: 2; }
+
+/* Anfahrt und Tagesplan */
+.k-route { stroke: var(--schlecht); stroke-opacity: .8; fill: none; }
+.k-route-tage { stroke: var(--see); stroke-opacity: .9; fill: none; }
+.k-route-text span { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none;
+  font: 700 12px/1 var(--schrift-text); color: var(--schlecht); background: var(--flaeche); padding: 3px 7px; border-radius: 999px; box-shadow: var(--schatten); }
+.k-tag { display: grid; place-items: center; background: var(--see); color: var(--flaeche); border: 2px solid var(--flaeche); border-radius: 999px;
+  font: 700 11px/1 var(--schrift-text); box-shadow: 0 1px 3px rgba(0,0,0,.4); cursor: default; }
+.l-route { background: none !important; border-top: 3px dashed var(--schlecht); border-radius: 0 !important; height: 0 !important; width: 18px !important; vertical-align: 3px !important; }
+.l-tag { background: var(--see); }
+.l-vs { background: var(--schild); border-radius: 3px !important; transform: rotate(45deg) scale(.85); }
+
+/* Vorschläge von Claude */
+.k-vs { display: grid; place-items: center; border-radius: 50%; background: var(--flaeche); border: 2px dashed var(--schild); color: var(--schild); font-size: 13px; line-height: 1;
+  box-shadow: 0 1px 3px rgba(0,0,0,.35); cursor: pointer; }
+.k-vs.gemerkt { border-style: solid; }
+.k-vs.gewaehlt { background: var(--schild); color: var(--schild-text); border-style: solid; transform: scale(1.2); }
+.leaflet-tooltip.k-text-vs { background: none; border: 0; box-shadow: none; padding: 0; color: var(--text); font: italic 600 12px/1.1 var(--schrift-text);
+  text-shadow: 0 0 3px var(--k-halo), 0 0 3px var(--k-halo), 0 0 2px var(--k-halo); opacity: 0; }
+.leaflet-tooltip.k-text-vs::before { display: none; }
+.lkarte.nah .leaflet-tooltip.k-text-vs { opacity: 1; }
+
+/* Rückblick */
+.lkarte.rueckblick .k-nadel { opacity: .3; }
+.lkarte.rueckblick .leaflet-tooltip.k-text-idee { opacity: .35; }
+.k-rueck { cursor: pointer; }
+.k-rueck i { display: block; width: 14px; height: 14px; box-sizing: border-box; transform: rotate(45deg); border: 2px solid var(--flaeche); box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.k-rueck .k-stadt { position: absolute; left: 18px; top: -2px; white-space: nowrap; font: 700 12px/1.1 var(--schrift-text); color: var(--text);
+  text-shadow: 0 0 3px var(--k-halo), 0 0 3px var(--k-halo), 0 0 2px var(--k-halo); }
+.k-rueck .k-stadt.k-weg { visibility: hidden; }
+
+/* Suchtreffer */
+.k-such i { display: block; width: 26px; height: 26px; box-sizing: border-box; border-radius: 50%; border: 3px solid var(--schlecht);
+  background: color-mix(in srgb, var(--schlecht) 18%, transparent); animation: k-such-puls 1.6s ease-out 2; }
+@keyframes k-such-puls { 0% { transform: scale(.6); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .k-such i { animation: none; } }
+.lkarte.weit .k-rueck .k-stadt { display: block; }
+.karte-info-feld .karte-info > p { margin: 0; width: 100%; }
+.karte-info-feld .karte-info { row-gap: 6px; }

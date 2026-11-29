@@ -1,0 +1,39 @@
+# Prüfung bei jedem Pull Request und auf main: Daten, Bau, Syntax, Datenschutz (Sperrliste aus dem Geheimnis
+# ZT_SPERRLISTE, steht nie im Repo) und Klicktest mit den neutralen Beispielinhalten.
+name: Prüfung
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Abhängigkeiten
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium-headless-shell
+      - name: Daten, Bau, Syntax, Datenschutz
+        env:
+          ZT_SPERRLISTE: ${{ secrets.ZT_SPERRLISTE }}
+        run: sh pruefen.sh
+      - name: Klicktest (Beispielinhalte)
+        run: npm run klicktest
+      - name: Bildschirmfotos bei Fehler
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: klicktest-bilder
+          path: test/out/*.png
+          retention-days: 7
