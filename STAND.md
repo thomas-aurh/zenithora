@@ -4,9 +4,9 @@ Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es
 
 ## Offen
 
-- **Umzug in Arbeit (29.11.2026):** Code ohne Familieninhalte ist hier. Es folgen: Supabase-Projekt und Schema,
-  Speicherart Supabase mit Anmeldung (E-Mail-Code) und Offline-Abgleich, Web-App auf GitHub Pages (installierbar),
-  Android-App (Capacitor), Wach-Abruf für das kostenlose Supabase-Projekt.
+- **Abgleich zwischen zwei Geräten prüfen:** Web-App, APK, Supabase und Inhalte laufen seit 29.11.2026; die erste
+  Anmeldung per Link am PC hat geklappt (Auth-Protokoll 29.11., 19:30). Offen: Handy anmelden, Haken auf einem Gerät
+  setzen und auf dem anderen sehen.
 - **Zweite Person:** Zugang per Einladung; dafür braucht es einen eigenen E-Mail-Versand (SMTP) im Supabase-Projekt.
 - **Später:** Vereinigung mit Gipfel & Gasse (Tourenplaner, gleiche Technik).
 
@@ -17,3 +17,5 @@ Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es
 - **Ohne Claude in der App** (29.11.): Tagesplan und Vorschläge von Claude erscheinen nur, wo eine Claude-Schnittstelle
   da ist; neue Ideen kommen über das Einspeisen in Supabase.
 - **PC als installierbare Web-App statt .exe**, **Android über Capacitor** wie Gipfel & Gasse.
+- **gmail.com = googlemail.com** (29.11.): Ist die eingegebene Schreibweise nicht freigeschaltet, fordert die App den
+  Code für die andere an. Ein Konto gibt es je Person nur unter einer der beiden.
