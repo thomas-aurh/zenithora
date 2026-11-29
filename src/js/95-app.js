@@ -44,7 +44,9 @@ render = function () {
 function anmFehler(e) {
   var m = (e && (e.message || e.error_description)) || '';
   if (/rate|too many|security purposes/i.test(m)) return 'Zu viele Versuche. Bitte ein paar Minuten warten.';
-  if (/signups not allowed|not found|user/i.test(m) && anm.schritt === 'mail') return 'Diese E-Mail ist nicht freigeschaltet.';
+  if (/signups not allowed|not found|user/i.test(m) && anm.schritt === 'mail') {
+    return 'Für „' + anm.mail + '“ gibt es kein Konto. Bitte die Adresse auf Tippfehler prüfen; ein Konto legt an, wer Zenithora betreut.';
+  }
   if (/expired|invalid|token/i.test(m)) return 'Der Code stimmt nicht oder ist abgelaufen.';
   if (/fetch|network/i.test(m)) return 'Keine Verbindung. Für die Anmeldung braucht es Netz.';
   return 'Das hat nicht geklappt: ' + m;
@@ -71,7 +73,7 @@ function anmCodeAnfordern(mail) {
 }
 SENDEN.push(function (form) {
   if (form.dataset.anmMail) {
-    anm.mail = $('anm-mail').value.trim().toLowerCase(); anm.laeuft = true; anm.fehler = '';
+    anm.mail = $('anm-mail').value.replace(/[\s​-‍⁠﻿]/g, '').toLowerCase(); anm.laeuft = true; anm.fehler = '';
     document.activeElement && document.activeElement.blur && document.activeElement.blur();
     render();
     var andere = anmAndereSchreibweise(anm.mail);
