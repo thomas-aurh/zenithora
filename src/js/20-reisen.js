@@ -394,6 +394,16 @@ function speichereDatei(name, text, typ, meldung) {
     return S.downloads.save({ filename: name, data: text }).then(function () { melde(meldung); },
       function (e) { if (!(e && /cancel|declin|abort/i.test(String(e.code || e.message)))) melde('Die Datei wurde nicht gespeichert.'); });
   }
+  // Android-App: ein Download-Link geht in der WebView nicht; Datei im Cache ablegen und über „Teilen“ anbieten
+  // (Kalender, Drive, Mail …). Plugins @capacitor/filesystem und @capacitor/share.
+  var cap = window.Capacitor, pl = cap && cap.Plugins;
+  if (pl && pl.Filesystem && pl.Share && cap.isNativePlatform && cap.isNativePlatform()) {
+    return pl.Filesystem.writeFile({ path: name, data: text, directory: 'CACHE', encoding: 'utf8' }).then(function (r) {
+      return pl.Share.share({ title: name, url: r.uri, dialogTitle: name });
+    }).then(function () { melde(meldung.replace('gespeichert', 'geteilt')); }, function (e) {
+      if (!(e && /cancel|abbr/i.test(String(e.message || e)))) melde('Die Datei wurde nicht geteilt.');
+    });
+  }
   try {
     var url = URL.createObjectURL(new Blob([text], { type: typ }));
     var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();

@@ -1,0 +1,8 @@
+{
+  "appId": "io.github.thomasaurh.zenithora",
+  "appName": "Zenithora",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}

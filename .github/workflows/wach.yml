@@ -1,0 +1,28 @@
+# Hält das kostenlose Supabase-Projekt wach: Es wird nach etwa einer Woche ohne Anfragen pausiert, eine Reise-App
+# ruht aber oft wochenlang. Alle 3 Tage eine Anfrage ohne Anmeldung an die Funktion lebenszeichen() (liefert nur die
+# Uhrzeit, keine Daten). Adresse und öffentlicher Schlüssel stehen in src/daten/dienst.json.
+name: Wach-Abruf
+
+on:
+  schedule:
+    - cron: "17 5 */3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  abruf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Supabase anfragen
+        run: |
+          if [ ! -f src/daten/dienst.json ]; then echo "noch kein Supabase-Projekt eingetragen"; exit 0; fi
+          url=$(jq -r .url src/daten/dienst.json); key=$(jq -r .anonKey src/daten/dienst.json)
+          for n in 1 2 3; do
+            if curl -fsS -X POST "$url/rest/v1/rpc/lebenszeichen" -H "apikey: $key" -H "Authorization: Bearer $key" -H "Content-Type: application/json" -d '{}'; then echo; echo "wach"; exit 0; fi
+            sleep 20
+          done
+          echo "::error::Supabase antwortet nicht (pausiert?). Im Supabase-Dashboard das Projekt fortsetzen."
+          exit 1

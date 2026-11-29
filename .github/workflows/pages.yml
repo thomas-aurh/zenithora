@@ -1,0 +1,51 @@
+# Web-App als Seite: nach jedem Merge auf main gebaut und unter https://thomas-aurh.github.io/zenithora/
+# veröffentlicht (GitHub Pages, Quelle „GitHub Actions“). Ohne Inhalte: die kommen nach der Anmeldung aus Supabase.
+# Am PC in Edge oder Chrome „als App installieren“.
+name: Web-Seite
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prüfen und bauen (ohne Inhalte)
+        env:
+          ZT_SPERRLISTE: ${{ secrets.ZT_SPERRLISTE }}
+        run: sh pruefen.sh
+      - name: Seite zusammenstellen
+        run: |
+          mkdir -p _site/symbole
+          cp dist/Zenithora.html _site/index.html
+          cp src/web/manifest.json src/web/sw.js _site/
+          cp src/web/symbole/symbol-192.png src/web/symbole/symbol-512.png src/web/symbole/symbol-maskierbar-512.png _site/symbole/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  veroeffentlichen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.seite.outputs.page_url }}
+    steps:
+      - id: seite
+        uses: actions/deploy-pages@v4
