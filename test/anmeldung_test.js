@@ -38,6 +38,28 @@ const pruefe = (bed, text) => { console.log((bed ? 'ok  ' : 'FEHLER  ') + text);
   await p.waitForFunction(() => document.querySelector('#anmeldung .rot'));
   await p.waitForTimeout(300);
   pruefe(gesendet && gesendet.token_hash === 'abc123hash' && gesendet.type === 'magiclink' && !gesendet.token, 'eingefügter Link: Token-Hash wird geprüft (' + JSON.stringify(gesendet) + ')');
+  // gmail.com und googlemail.com sind dasselbe Postfach: Ist nur die andere Schreibweise freigeschaltet, versucht die App sie
+  const angefragt = [];
+  await p.unroute(/supabase\.co\/auth\/v1\/otp/);
+  await p.route(/supabase\.co\/auth\/v1\/otp/, (r) => {
+    const mail = r.request().postDataJSON().email; angefragt.push(mail);
+    if (mail === 'beispiel@googlemail.com') return r.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
+    r.fulfill({ status: 422, contentType: 'application/json', body: JSON.stringify({ code: 422, error_code: 'otp_disabled', msg: 'Signups not allowed for otp' }) });
+  });
+  await p.click('[data-anm-zurueck]');
+  await p.fill('#anm-mail', 'Beispiel@GMail.com ');
+  await p.click('form[data-anm-mail] button[type=submit]');
+  await p.waitForSelector('#anm-code');
+  pruefe((await p.textContent('#anmeldung')).includes('beispiel@googlemail.com') && angefragt.join() === 'beispiel@gmail.com,beispiel@googlemail.com',
+    'gmail.com nicht freigeschaltet: googlemail.com versucht (' + angefragt.join() + ')');
+  // ist keine der beiden Schreibweisen freigeschaltet, bleibt die verständliche Meldung
+  angefragt.length = 0;
+  await p.click('[data-anm-zurueck]');
+  await p.fill('#anm-mail', 'fremd@googlemail.com');
+  await p.click('form[data-anm-mail] button[type=submit]');
+  await p.waitForSelector('#anmeldung .rot');
+  pruefe((await p.textContent('#anmeldung .rot')).includes('nicht freigeschaltet') && angefragt.join() === 'fremd@googlemail.com,fremd@gmail.com',
+    'beide nicht freigeschaltet: Meldung (' + angefragt.join() + ')');
   await p.screenshot({ path: path.join(__dirname, 'out', 'anmeldung.png') }).catch(() => {});
   pruefe(fehler.length === 0, 'keine Fehler in der Konsole' + (fehler.length ? ': ' + fehler.join(' | ') : ''));
   await b.close();

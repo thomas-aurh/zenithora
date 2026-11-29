@@ -60,15 +60,29 @@ function anmPruefung(eingabe, mail) {
   }
   return { email: mail, token: t.replace(/\s/g, ''), type: 'email' };
 }
+// gmail.com und googlemail.com sind dasselbe Postfach, für Supabase aber zwei Adressen: die andere Schreibweise
+function anmAndereSchreibweise(mail) {
+  var m = /^(.+)@(gmail|googlemail)\.com$/.exec(mail);
+  return m ? m[1] + '@' + (m[2] === 'gmail' ? 'googlemail' : 'gmail') + '.com' : null;
+}
+function anmUnbekannt(e) { return /signups not allowed|not found/i.test((e && (e.message || e.error_description)) || ''); }
+function anmCodeAnfordern(mail) {
+  return SB.client.auth.signInWithOtp({ email: mail, options: { shouldCreateUser: false } });
+}
 SENDEN.push(function (form) {
   if (form.dataset.anmMail) {
     anm.mail = $('anm-mail').value.trim().toLowerCase(); anm.laeuft = true; anm.fehler = '';
-    try { localStorage.setItem('zt:anmeldung:mail', anm.mail); } catch (e) {}
     document.activeElement && document.activeElement.blur && document.activeElement.blur();
     render();
-    SB.client.auth.signInWithOtp({ email: anm.mail, options: { shouldCreateUser: false } }).then(function (r) {
+    var andere = anmAndereSchreibweise(anm.mail);
+    anmCodeAnfordern(anm.mail).then(function (r) {
+      if (!r.error || !andere || !anmUnbekannt(r.error)) return r;
+      // nur wenn die andere Schreibweise klappt, gilt sie; sonst bleibt die Meldung zur eingegebenen Adresse
+      return anmCodeAnfordern(andere).then(function (r2) { if (!r2.error) anm.mail = andere; return r2.error && anmUnbekannt(r2.error) ? r : r2; });
+    }).then(function (r) {
       anm.laeuft = false;
       if (r.error) anm.fehler = anmFehler(r.error); else anm.schritt = 'code';
+      try { localStorage.setItem('zt:anmeldung:mail', anm.mail); } catch (e) {}
       render(); var c = $('anm-code'); if (c) c.focus();
     });
     return true;
