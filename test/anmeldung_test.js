@@ -47,7 +47,7 @@ const pruefe = (bed, text) => { console.log((bed ? 'ok  ' : 'FEHLER  ') + text);
     r.fulfill({ status: 422, contentType: 'application/json', body: JSON.stringify({ code: 422, error_code: 'otp_disabled', msg: 'Signups not allowed for otp' }) });
   });
   await p.click('[data-anm-zurueck]');
-  await p.fill('#anm-mail', 'Beispiel@GMail.com ');
+  await p.fill('#anm-mail', ' Beispiel@GMail.com​ ');
   await p.click('form[data-anm-mail] button[type=submit]');
   await p.waitForSelector('#anm-code');
   pruefe((await p.textContent('#anmeldung')).includes('beispiel@googlemail.com') && angefragt.join() === 'beispiel@gmail.com,beispiel@googlemail.com',
@@ -58,8 +58,9 @@ const pruefe = (bed, text) => { console.log((bed ? 'ok  ' : 'FEHLER  ') + text);
   await p.fill('#anm-mail', 'fremd@googlemail.com');
   await p.click('form[data-anm-mail] button[type=submit]');
   await p.waitForSelector('#anmeldung .rot');
-  pruefe((await p.textContent('#anmeldung .rot')).includes('nicht freigeschaltet') && angefragt.join() === 'fremd@googlemail.com,fremd@gmail.com',
-    'beide nicht freigeschaltet: Meldung (' + angefragt.join() + ')');
+  const meldung = await p.textContent('#anmeldung .rot');
+  pruefe(meldung.includes('„fremd@googlemail.com“') && meldung.includes('kein Konto') && angefragt.join() === 'fremd@googlemail.com,fremd@gmail.com',
+    'beide nicht freigeschaltet: Meldung nennt die Adresse (' + meldung + ' | ' + angefragt.join() + ')');
   await p.screenshot({ path: path.join(__dirname, 'out', 'anmeldung.png') }).catch(() => {});
   pruefe(fehler.length === 0, 'keine Fehler in der Konsole' + (fehler.length ? ': ' + fehler.join(' | ') : ''));
   await b.close();
