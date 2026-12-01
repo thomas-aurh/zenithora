@@ -81,14 +81,14 @@ ANSICHT.ferien = function () {
       '<div class="termin-text"><h3>' + esc(f.name) + (laeuft ? ' <span class="status s-gebucht">läuft</span>' : '') + '</h3>' +
       (f.reise_ab ? '<p class="leise">Ihr fahrt ab ' + wochentag(f.reise_ab) + ' ' + datumLang(f.reise_ab) + '.</p>' : '') +
       (f.hinweis ? '<p>' + esc(f.hinweis) + '</p>' : '') + buchHinweis(f) +
-      (anzahl ? '' : '<p class="leise">Noch keine Ideen für diese Ferien. Claude kann Ziele vorschlagen, oder ihr legt die Reise direkt an.</p>') + '</div>' +
+      (anzahl ? '' : '<p class="leise">Noch keine Ideen für diese Ferien. ' + (S.sample ? 'Claude kann Ziele vorschlagen, oder ihr legt die Reise direkt an.' : 'Ihr könnt die Reise direkt anlegen.') + '</p>') + '</div>' +
       '<div class="termin-knoepfe">' + (anzahl ? '<button type="button" class="knopf-haupt" data-zeit-ideen="' + f.zeit + '">' + anzahl + ' Ideen ansehen</button>' : '') +
       ferienReiseKnopf(f) + vorschlagKnopf(f) + '</div>' +
       '</article>' + vorschlagBereich(f);
   }).join('');
   $('ansicht-ferien').innerHTML =
     '<h2>Ferien</h2>' +
-    '<p class="hinweis">Die bayerischen Schulferien der nächsten Monate, darunter eure Reisen. Ein Block führt zum Termin, eine Reise öffnet sie. Bei jedem Termin schlägt Claude auf Wunsch neue Ziele vor. Der Buchungshinweis ist eine Faustregel für Ferienwohnungen, keine Auskunft der Vermieter.</p>' +
+    '<p class="hinweis">Die bayerischen Schulferien der nächsten Monate, darunter eure Reisen. Ein Block führt zum Termin, eine Reise öffnet sie. ' + (S.sample ? 'Bei jedem Termin schlägt Claude auf Wunsch neue Ziele vor. ' : '') + 'Der Buchungshinweis ist eine Faustregel für Ferienwohnungen, keine Auskunft der Vermieter.</p>' +
     jahresband() +
     '<div class="legende"><span><i class="l-reisezeit"></i>Reisezeit (Ferien ab drei Tagen)</span><span><i class="l-ferien"></i>andere Ferien und freie Tage</span>' +
     '<span><i class="l-geplant"></i>eure Reisen</span></div>' +
