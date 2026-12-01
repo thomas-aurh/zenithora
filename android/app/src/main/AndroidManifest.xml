@@ -38,6 +38,14 @@
                 <data android:scheme="zenithora" android:host="einfall" />
             </intent-filter>
 
+            <!-- Rückblick aus Gipfel & Gasse nach der Reise: zenithora://rueckblick/<nutzlast> (97-uebergabe.js) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="zenithora" android:host="rueckblick" />
+            </intent-filter>
+
         </activity>
 
         <provider

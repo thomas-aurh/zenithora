@@ -438,7 +438,7 @@ function tabRueckblick(id, r) {
   var nochmal = ['ja', 'vielleicht', 'nein'].map(function (k) {
     return '<button type="button" class="chip" data-rb-nochmal="' + k + '" aria-pressed="' + (rb.nochmal === k) + '"' + dis + '>' + { ja: 'Ja, gern wieder', vielleicht: 'Vielleicht', nein: 'Eher nicht' }[k] + '</button>';
   }).join('');
-  return (vorbei ? '' : '<p class="hinweis">Der Rückblick ist für nach der Reise gedacht. Ausfüllen geht trotzdem jederzeit.</p>') +
+  return blockUnterwegs(id, r) + (vorbei ? '' : '<p class="hinweis">Der Rückblick ist für nach der Reise gedacht. Ausfüllen geht trotzdem jederzeit.</p>') +
     '<div class="felder rueckblick">' +
     '<h3>Wie war es?</h3><div class="rb-sterne">' + sterne + '</div>' +
     '<h3>Nochmal hin?</h3><div class="gruppe">' + nochmal + '</div>' +

@@ -491,6 +491,21 @@ const pruefe = (bed, text) => { if (!bed) { FEHLER++; console.log('FEHLER  ' + t
   pruefe(ef.includes('Testklamm') && ef.includes('aus Gipfel & Gasse') && await za.locator('#einfaelle a[href*="mlat=47.51235"]').count() === 1 && await za.isHidden('.einfall-frage'), 'Einfall gemerkt, mit Kartenlink');
   await za.evaluate((u) => window.__appLinks.forEach((cb) => cb({ url: u })), 'zenithora://einfall/' + Buffer.from('kaputt').toString('base64url'));
   pruefe(!(await za.locator('.einfall-frage').count()), 'Kaputter Einfall-Link: keine Rückfrage');
+  // Rückblick aus Gipfel & Gasse nach der Reise
+  const rueck = (o) => 'zenithora://rueckblick/' + Buffer.from(JSON.stringify(Object.assign({ v: 1, quelle: 'gipfelundgasse', reise: rn.id }, o)), 'utf8').toString('base64url');
+  await za.click('[data-sicht="ideen"]');
+  await za.evaluate((u) => window.__appLinks.forEach((cb) => cb({ url: u })), rueck({ touren: 4, km: 38.64, hm: 2140, stunden: 14.5, fotos: 57, eintraege: 9, gipfel: ['Testgipfel', '<i>Zweiter</i>'],
+    tage: [{ tag: '2027-08-15', tour: 'Klammrunde', km: 8.2, hm: 420 }, { tag: 'kaputt', tour: 'weg' }] }));
+  await za.waitForSelector('[data-rueckblick-neu="ja"]');
+  pruefe(await za.isVisible('#ansicht-reisen') && await za.getAttribute('[data-reise-tab="rueckblick"]', 'aria-pressed') === 'true', 'Rückblick-Link öffnet die Reise im Reiter Rückblick');
+  await za.click('[data-rueckblick-neu="ja"]');
+  const uw = await za.textContent('.unterwegs');
+  pruefe(uw.includes('4 Touren') && uw.includes('38,6 km') && uw.includes('2.140 Hm') && uw.includes('57 Fotos') && uw.includes('Testgipfel') && uw.includes('<i>Zweiter</i>') &&
+    await za.locator('.unterwegs i').count() === 0 && await za.locator('.unterwegs-tage li').count() === 1 && uw.includes('Klammrunde'), 'Rückblick aus Gipfel & Gasse übernommen und angezeigt');
+  await za.evaluate((u) => window.__appLinks.forEach((cb) => cb({ url: u })), rueck({ touren: 5, km: 45 }));
+  await za.click('[data-rueckblick-neu="ja"]');
+  const uw2 = await za.textContent('.unterwegs');
+  pruefe(uw2.includes('5 Touren') && uw2.includes('45 km') && !uw2.includes('Testgipfel') && !uw2.includes('57 Fotos'), 'Neue Meldung ersetzt den alten Stand');
   await za.close();
   const zb = await b.newPage({ viewport: { width: 1280, height: 900 } });
   zb.on('pageerror', (e) => fehler.push(e.message));

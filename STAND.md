@@ -19,10 +19,11 @@ Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es
 - **Reise-Alltag nur im Klicktest geprüft** (01.12.): Wetterbericht mit echtem Open-Meteo-Abruf, Datei einlesen am
   Handy (Dateiauswahl in der Android-App) und Anrufen über tel:-Links noch nicht auf dem Gerät ausprobiert.
 - **Zusammenspiel mit Gipfel & Gasse nur im Klicktest geprüft** (01.12.): Reise übergeben, Merkliste als Reiseziele,
-  Tour im Ablauf und Einfall empfangen am Pixel ausprobieren; braucht den Bau von Gipfel & Gasse mit Übergabe.
+  Tour im Ablauf, Einfall und Rückblick empfangen am Pixel ausprobieren; braucht den Bau von Gipfel & Gasse mit
+  Übergabe.
 - **Nächste Funktionen** (Vorschlag 01.12., nicht entschieden): Dokumente und Tickets an Buchungen hängen (braucht
-  Supabase Storage mit Regeln je Familie). Zurück aus Gipfel & Gasse nach der Reise: Touren, km, Höhenmeter, Gipfel und
-  Tagebuch-Heft im Rückblick. Später: Push-Erinnerungen, Kostenaufteilung, Teilen per Link (bräuchte Lesen ohne Konto).
+  Supabase Storage mit Regeln je Familie). Später: Push-Erinnerungen, Kostenaufteilung, Teilen per Link (bräuchte
+  Lesen ohne Konto).
 - **Später:** Vereinigung mit Gipfel & Gasse (gemeinsames Konto für Touren und Tagebuch).
 
 ## Entscheidungen
@@ -60,7 +61,8 @@ Läufe auf grün prüfen; Inhalte kommen aus dem privaten Repo (siehe README).
 
 - **01.12.** Zusammenspiel mit Gipfel & Gasse: Reise übergeben (Ziel, Unterkunft, Zeitraum für Reiseziele und
   Tagebuch), Merkliste als Reiseziele-Liste, Link einer Tour an einem Termin im Ablauf, Einfälle aus Gipfel & Gasse
-  empfangen (Rückfrage, mit Koordinate).
+  empfangen (Rückfrage, mit Koordinate); nach der Reise kommen Touren, km, Höhenmeter, Gipfel, Fotos und Tage aus
+  Gipfel & Gasse in den Reiter Rückblick (`zenithora://rueckblick/…`, neue Meldung ersetzt den alten Stand).
 - **01.12.** Info-Feld der Karte lässt sich nach unten wegziehen; Links zu Gipfel & Gasse öffnen am Handy die App
   (gipfelundgasse://ort/…, im Android-Browser per intent-Link), ohne App die Web-Seite (#9, dazu gipfel-und-gasse
   #132). Thomas am 01.12. am Handy: beides funktioniert.

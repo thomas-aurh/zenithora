@@ -97,18 +97,87 @@ KLICK.push(function (t) {
   return false;
 });
 
-// Empfang: im Browser über den Anker, in der App über den geöffneten Link (Plugin App)
-function einfallAnker() {
-  if (!/^#einfall-/.test(location.hash)) return;
+/* ---------- Rückblick aus Gipfel & Gasse (nach der Reise) ---------- */
+function zahl(x, max) { var n = Number(x); return isFinite(n) && n >= 0 && n <= max ? Math.round(n * 10) / 10 : null; }
+function rueckblickPruefen(n) {
+  if (!n || n.v !== 1 || !/^[A-Za-z0-9_-]{1,40}$/.test(String(n.reise || ''))) return null;
+  var iso = /^\d{4}-\d{2}-\d{2}$/;
+  return {
+    reise: n.reise, titel: kurz(n.titel, 120), von: iso.test(n.von || '') ? n.von : null, bis: iso.test(n.bis || '') ? n.bis : null,
+    touren: zahl(n.touren, 500), km: zahl(n.km, 20000), hm: zahl(n.hm, 500000), stunden: zahl(n.stunden, 5000),
+    fotos: zahl(n.fotos, 100000), eintraege: zahl(n.eintraege, 10000),
+    gipfel: Array.isArray(n.gipfel) ? n.gipfel.filter(function (g) { return typeof g === 'string' && g.trim(); }).slice(0, 30).map(function (g) { return kurz(g, 80); }) : [],
+    tage: Array.isArray(n.tage) ? n.tage.filter(function (t) { return t && iso.test(t.tag || ''); }).slice(0, 40).map(function (t) {
+      return { tag: t.tag, tour: kurz(t.tour, 120), km: zahl(t.km, 2000), hm: zahl(t.hm, 20000) };
+    }) : []
+  };
+}
+function rueckblickAusLink(n) {
+  var rb = rueckblickPruefen(n);
+  if (!rb) { melde('Der Link enthält keinen lesbaren Rückblick.'); return; }
+  zustand.rueckblickNeu = rb;
+  if (zustand.sicht === 'reisen' && zustand.reise === rb.reise && zustand.reiseTab === 'rueckblick') render(); else rueckblickOeffnen();
+  setTimeout(function () { if (zustand.rueckblickNeu === rb && !REISEN[rb.reise]) { zustand.rueckblickNeu = null; melde('Die Reise aus Gipfel & Gasse gibt es in Zenithora nicht (mehr).'); } }, 8000);
+}
+// Reise öffnen, sobald sie geladen ist (nach der Anmeldung kommen die Reisen erst etwas später)
+function rueckblickOeffnen() {
+  var rb = zustand.rueckblickNeu; if (!rb || !REISEN[rb.reise]) return;
+  if (zustand.sicht === 'reisen' && zustand.reise === rb.reise && zustand.reiseTab === 'rueckblick') return;
+  var andere = zustand.reise !== rb.reise;
+  zustand.sicht = 'reisen'; zustand.reise = rb.reise; zustand.reiseTab = 'rueckblick'; zustand.loeschFrage = false;
+  if (andere) { LISTEN = null; merkAnsicht(); abonniereReise(); } else merkAnsicht();
+  render(); window.scrollTo(0, 0);
+}
+var reisenGrund = ANSICHT.reisen;
+ANSICHT.reisen = function () { if (zustand.rueckblickNeu) rueckblickOeffnen(); reisenGrund(); };
+function zahlText(n, nach) { return String(n).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.') + nach; }
+function unterwegsText(u) {
+  return [u.touren != null ? u.touren + (u.touren === 1 ? ' Tour' : ' Touren') : '', u.km != null ? zahlText(u.km, ' km') : '', u.hm != null ? zahlText(Math.round(u.hm), ' Hm') : '',
+    u.stunden != null ? stunden(u.stunden).replace(' Std.', ' Std. unterwegs') : '', u.fotos ? u.fotos + ' Fotos' : '', u.eintraege ? u.eintraege + ' Tagebuch-Einträge' : ''].filter(Boolean).join(' · ');
+}
+// Im Reiter Rückblick: Rückfrage für einen neuen Stand, darunter der übernommene Stand
+function blockUnterwegs(id, r) {
+  var neu = zustand.rueckblickNeu && zustand.rueckblickNeu.reise === id ? zustand.rueckblickNeu : null, u = r.unterwegs;
+  var frage = neu ? '<div class="frage einfall-frage"><span>Rückblick aus Gipfel &amp; Gasse übernehmen: <b>' + esc(unterwegsText(neu) || 'ohne Zahlen') + '</b></span>' +
+    '<button type="button" class="knopf-haupt" data-rueckblick-neu="ja"' + (S.schreiben ? '' : ' disabled') + '>Ja, übernehmen</button> <button type="button" data-rueckblick-neu="nein">Nein</button></div>' : '';
+  if (!u) return frage + (neu ? '' : '<p class="hinweis">Mit Gipfel &amp; Gasse unterwegs gewesen? Dort an der Reise im Reisetagebuch „↩ An Zenithora melden“ tippen: Touren, Kilometer, Höhenmeter und Gipfel stehen dann hier.</p>');
+  return frage + '<div class="unterwegs"><h3>Unterwegs mit Gipfel &amp; Gasse</h3><p class="zahl">' + esc(unterwegsText(u)) + '</p>' +
+    (u.gipfel && u.gipfel.length ? '<p>Gipfel: ' + u.gipfel.map(esc).join(', ') + '</p>' : '') +
+    (u.tage && u.tage.length ? '<ul class="unterwegs-tage">' + u.tage.map(function (t) {
+      return '<li><span class="zahl leise">' + wochentag(t.tag) + ' ' + datum(t.tag) + '</span> ' + esc(t.tour || 'Tour') + (t.km != null ? ' <span class="zahl leise">' + zahlText(t.km, ' km') + (t.hm != null ? ', ' + zahlText(Math.round(t.hm), ' Hm') : '') + '</span>' : '') + '</li>';
+    }).join('') + '</ul>' : '') +
+    '<p class="hinweis klein">Gemeldet am ' + esc(datumLang(String(u.am || '').slice(0, 10))) + '. Fotos und Tagebuch bleiben in Gipfel &amp; Gasse.</p></div>';
+}
+KLICK.push(function (t) {
+  if (!t.dataset.rueckblickNeu) return false;
+  var rb = zustand.rueckblickNeu; zustand.rueckblickNeu = null;
+  if (t.dataset.rueckblickNeu === 'ja' && rb && S.schreiben && zustand.reise === rb.reise) {
+    var u = Object.assign({}, rb, { am: new Date().toISOString() }); delete u.reise;
+    kopfAendern({ unterwegs: u });
+    melde('Rückblick aus Gipfel & Gasse übernommen.');
+  }
+  render(); return true;
+});
+
+/* ---------- Empfang: im Browser über den Anker, in der App über den geöffneten Link (Plugin App) ---------- */
+function uebergabeAusLink(text) {
+  var m = /^(?:zenithora:\/\/(einfall|rueckblick)\/|#(einfall|rueckblick)-)([A-Za-z0-9_-]{1,8000})$/.exec(String(text || ''));
+  if (!m) return false;
+  if ((m[1] || m[2]) === 'einfall') return einfallAusLink('#einfall-' + m[3]);
+  rueckblickAusLink(b64urlLesen(m[3]));
+  return true;
+}
+function uebergabeAnker() {
+  if (!/^#(einfall|rueckblick)-/.test(location.hash)) return;
   var h = location.hash;
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-  einfallAusLink(h);
+  uebergabeAusLink(h);
 }
-window.addEventListener('hashchange', einfallAnker);
-einfallAnker();
+window.addEventListener('hashchange', uebergabeAnker);
+uebergabeAnker();
 (function () {
   var app = CAP && ((CAP.Plugins && CAP.Plugins.App) || (CAP.registerPlugin && CAP.registerPlugin('App')));
   if (!IN_APP || !app) return;
-  app.addListener('appUrlOpen', function (e) { einfallAusLink(e && e.url); });
-  if (app.getLaunchUrl) app.getLaunchUrl().then(function (r) { if (r && r.url) einfallAusLink(r.url); }, function () {});
+  app.addListener('appUrlOpen', function (e) { uebergabeAusLink(e && e.url); });
+  if (app.getLaunchUrl) app.getLaunchUrl().then(function (r) { if (r && r.url) uebergabeAusLink(r.url); }, function () {});
 })();

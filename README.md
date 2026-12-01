@@ -10,7 +10,8 @@ Ideen und eine Sicherung aller eigenen Daten als Datei zum Speichern und Einlese
 
 Mit dem Tourenplaner [Gipfel & Gasse](https://github.com/thomas-aurh/gipfel-und-gasse): Orte, Touren, eine ganze Reise
 (Ziel, Unterkunft, Zeitraum) und die Merkliste gehen per Link dorthin, am Handy direkt in die App; umgekehrt kommen Orte
-von dort als Einfall zurück. Format in `src/js/97-uebergabe.js`.
+von dort als Einfall zurück und nach der Reise Touren, Kilometer, Höhenmeter und Gipfel in den Rückblick. Format in
+`src/js/97-uebergabe.js`.
 
 Läuft als Web-App (am PC installierbar) und als Android-App. Die Daten einer Familie liegen in einer eigenen
 Supabase-Datenbank hinter einer Anmeldung und werden zwischen den Geräten abgeglichen; ohne Netz arbeitet die App mit
