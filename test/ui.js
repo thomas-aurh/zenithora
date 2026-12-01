@@ -321,6 +321,81 @@ const pruefe = (bed, text) => { if (!bed) { FEHLER++; console.log('FEHLER  ' + t
   pruefe((await t.evaluate(() => window.__planPrompt)).includes('"koord"'), 'Tagesplan-Prompt fragt nach der Koordinate');
   await t.close();
 
+  // Reise-Alltag (1.12.2026): Suche, Countdown, Wetter, Unterkunft, Notfall, Ablauf, Sicherung
+  const a = await b.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  a.on('pageerror', (e) => fehler.push(e.message));
+  a.on('console', (m) => m.type() === 'error' && !ohneNetz(m.text()) && fehler.push(m.text()));
+  const isoTag = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const tage = [...Array(16)].map((_, n) => { const d = new Date(); d.setDate(d.getDate() + n); return isoTag(d); });
+  let wetterAbrufe = 0;
+  await a.route(/api\.open-meteo\.com/, (r) => {
+    wetterAbrufe++;
+    r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ daily: {
+      time: tage, weather_code: tage.map((_, n) => (n % 2 ? 61 : 0)), temperature_2m_max: tage.map(() => 21.4), temperature_2m_min: tage.map(() => 9.6), precipitation_probability_max: tage.map(() => 30) } }) });
+  });
+  await a.goto(datei);
+  await a.fill('#f-suche', 'klamm');
+  const nKlamm = await a.locator('.karte').count();
+  pruefe(nKlamm >= 1 && nKlamm < 8 && (await a.textContent('#treffer')).startsWith(nKlamm + ' von 8'), 'Suche filtert die Ideen (' + nKlamm + ' mit „klamm“)');
+  await a.fill('#f-suche', 'slowenien');
+  pruefe(await a.isVisible('#idee-so-bohinj-soca'), 'Suche findet über den Ländernamen');
+  await a.fill('#f-suche', 'xyzunbekannt');
+  pruefe((await a.textContent('#raster')).includes('der Suche'), 'Suche ohne Treffer: Hinweis');
+  await a.click('#filter-weg');
+  pruefe(await a.inputValue('#f-suche') === '' && await a.locator('.karte').count() === 8, 'Filter zurücksetzen leert die Suche');
+
+  await a.click('[data-planen="so-bohinj-soca"]');
+  pruefe(/noch \d+ Tage/.test(await a.textContent('#ansicht-reisen p.leise.zahl')), 'Countdown bis zur Abreise');
+  pruefe((await a.textContent('#ansicht-reisen')).includes('Wetterbericht') && (await a.textContent('#ansicht-reisen')).includes('Kommt ab') && wetterAbrufe === 0, 'Wetter: nur Hinweis, solange die Reise weit weg ist');
+  await a.fill('#r-von', tage[2]); await a.press('#r-von', 'Tab');
+  await a.fill('#r-bis', tage[6]); await a.press('#r-bis', 'Tab');
+  await a.click('[data-reise-tab="ueberblick"]');
+  await a.waitForSelector('ul.wetter li', { timeout: 5000 });
+  const wt = await a.textContent('ul.wetter');
+  pruefe(await a.locator('ul.wetter li').count() === 5 && wt.includes('21° / 10°') && wt.includes('leichter Regen') && wt.includes('Regen 30 %'), 'Wetterbericht für die fünf Reisetage');
+  pruefe((await a.textContent('#ansicht-reisen p.leise.zahl')).includes('noch 2 Tage'), 'Countdown nach Datumsänderung');
+  await a.fill('#u-name', 'FeWo Seeblick'); await a.press('#u-name', 'Tab');
+  await a.fill('#u-adresse', 'Stara Fužina 1, Bohinj'); await a.press('#u-adresse', 'Tab');
+  await a.fill('#u-telefon', '+386 1 234 567'); await a.press('#u-telefon', 'Tab');
+  await a.fill('#u-ein', '15:00');
+  pruefe(await a.locator('.unterkunft a[href^="https://www.openstreetmap.org/search?query="]').count() === 1 && await a.locator('.unterkunft a[href="tel:+3861234567"]').count() === 1, 'Unterkunft: Adresse als Kartenlink, Telefon zum Anrufen');
+  pruefe((await a.textContent('details.notfall')).includes('Slowenien') && await a.locator('details.notfall a[href="tel:113"]').count() === 1 && (await a.textContent('details.notfall')).includes('Krankenversicherungskarte'), 'Notfallnummern für Slowenien');
+
+  await a.locator('details.notfall summary').click();
+  await a.screenshot({ path: path.join(out, 'alltag.png'), fullPage: true });
+  await a.click('[data-reise-tab="ablauf"]');
+  pruefe(await a.inputValue('#a-tag') === tage[2], 'Ablauf: Tag mit der Abreise vorbelegt');
+  await a.fill('#a-zeit', '15:00'); await a.fill('#a-was', 'Check-in Ferienwohnung'); await a.fill('#a-wo', 'Schlüsselbox'); await a.click('.neu-ablauf button[type="submit"]');
+  await a.fill('#a-zeit', '07:30'); await a.fill('#a-was', 'Abfahrt zu Hause'); await a.click('.neu-ablauf button[type="submit"]');
+  pruefe((await a.locator('ul.ablauf .ablauf-zeit').allTextContents()).join(',') === '07:30,15:00', 'Ablauf nach Uhrzeit sortiert');
+  await a.click('[data-reise-tab="ueberblick"]');
+  pruefe(await a.inputValue('#u-name') === 'FeWo Seeblick' && await a.inputValue('#u-ein') === '15:00', 'Unterkunft gespeichert');
+  const [dA] = await Promise.all([a.waitForEvent('download'), a.click('[data-ics]')]);
+  const icsA = fs.readFileSync(await dA.path(), 'utf8');
+  pruefe(icsA.includes('DTSTART:' + tage[2].replace(/-/g, '') + 'T073000') && icsA.includes('SUMMARY:Abfahrt zu Hause') && icsA.includes('TRIGGER:-PT1H'), 'Kalender: Ablauf mit Uhrzeit und Erinnerung');
+
+  await a.click('[data-sicht="familie"]');
+  const [dS] = await Promise.all([a.waitForEvent('download'), a.click('[data-sicherung="speichern"]')]);
+  const sicherDatei = await dS.path(), sich = JSON.parse(fs.readFileSync(sicherDatei, 'utf8'));
+  const rid = Object.keys(sich.dokumente.reisen || {})[0];
+  pruefe(sich.format === 'zenithora-sicherung' && dS.suggestedFilename().startsWith('zenithora-sicherung-') && rid && sich.dokumente.reisen[rid].unterkunft.name === 'FeWo Seeblick' &&
+    Object.keys(sich.dokumente['reisen/' + rid + '/listen'].ablauf.items).length === 2, 'Sicherung enthält Reise, Unterkunft und Ablauf');
+  await a.click('[data-sicht="reisen"]'); await a.click('[data-reise-loeschen="fragen"]'); await a.click('[data-reise-loeschen="ja"]');
+  await a.click('[data-sicht="familie"]');
+  await a.setInputFiles('#sicherung-datei', sicherDatei);
+  await a.waitForSelector('[data-sicherung="ja"]');
+  await a.click('[data-sicherung="ja"]');
+  await a.click('[data-sicht="reisen"]');
+  pruefe(await a.locator('.reise-kachel').count() === 1, 'Sicherung eingelesen: gelöschte Reise ist wieder da');
+  await a.click('.reise-kachel'); await a.click('[data-reise-tab="ablauf"]');
+  pruefe(await a.locator('ul.ablauf li').count() === 2, 'Sicherung eingelesen: Ablauf ist wieder da');
+  await a.click('[data-sicht="familie"]');
+  const falsch = path.join(out, 'keine-sicherung.json'); fs.writeFileSync(falsch, '{"x":1}');
+  await a.setInputFiles('#sicherung-datei', falsch);
+  await a.waitForSelector('#ansicht-familie p.rot');
+  pruefe((await a.textContent('#ansicht-familie')).includes('keine Sicherung aus Zenithora'), 'Fremde Datei wird abgelehnt');
+  await a.close();
+
   pruefe(fehler.length === 0, 'keine Fehler in der Konsole' + (fehler.length ? ': ' + fehler.join(' | ') : ''));
   await b.close();
 })().catch((e) => { console.error(e.message); process.exit(1); });

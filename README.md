@@ -4,6 +4,10 @@ Familienurlaube planen: die nächsten Schulferien, eine geprüfte Sammlung von U
 zum Abstimmen (Eltern stimmen ab, das Kind vergibt Sterne), für jede gewählte Idee eine Reise mit To-dos, Packliste,
 Buchungen und Budget, dazu eine große Karte mit Ideen, Anfahrt, Klima je Monat und Rückblick.
 
+Für die Reise selbst: Countdown, Unterkunft mit Adresse und Check-in, ein Ablauf mit Uhrzeiten (kommt mit in den
+Kalender), Wetterbericht für die Reisetage (Open-Meteo, ab 16 Tage vorher), Notrufnummern je Land, Suche über die
+Ideen und eine Sicherung aller eigenen Daten als Datei zum Speichern und Einlesen.
+
 Läuft als Web-App (am PC installierbar) und als Android-App. Die Daten einer Familie liegen in einer eigenen
 Supabase-Datenbank hinter einer Anmeldung und werden zwischen den Geräten abgeglichen; ohne Netz arbeitet die App mit
 der letzten Kopie weiter.
@@ -36,7 +40,7 @@ Ergebnis: `dist/Zenithora.html`, eine einzige Datei (Leaflet eingebettet, läuft
 |---|---|
 | `src/seite.html`, `src/stil.css` | Seite und Stil |
 | `src/js/00-kern.js` | Daten, Inhalte, Zustand, Speicher (`abo`, `setze`, `aendere`, `weg`) |
-| `src/js/10-ideen.js` … `30-plan.js` | Ideen, Ferien, Vorschläge, Reisen, Tagesplan |
+| `src/js/10-ideen.js` … `30-plan.js` | Ideen, Ferien, Vorschläge, Reisen, Reise-Alltag (`25-alltag.js`), Tagesplan |
 | `src/js/40-karte.js`, `45-karte-mehr.js` | Karte (Leaflet) und Zusatzfunktionen |
 | `src/js/90-start.js` | Familie, Bedienung, Start |
 | `src/daten/` | öffentliche Daten: Ferientermine (Bayern), Kartendaten, Bahnhöfe und Flughäfen, große Städte |
@@ -51,3 +55,4 @@ Ergebnis: `dist/Zenithora.html`, eine einzige Datei (Leaflet eingebettet, läuft
 - Bahnhöfe: Trainline stations (ODbL); Flughäfen: OurAirports (gemeinfrei).
 - Online-Karte zur Laufzeit: OpenStreetMap-Kacheln (© OpenStreetMap-Mitwirkende), OpenTopoMap (CC-BY-SA).
 - Ferientermine: Bayerisches Kultusministerium, KMK.
+- Wetterbericht zur Laufzeit: Open-Meteo.com (CC BY 4.0). Notrufnummern (`src/daten/notfall.json`): Quellen in der Datei.

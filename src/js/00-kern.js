@@ -43,7 +43,7 @@ var WOCHENTAG = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 
 var zustand = {
   sicht: 'ideen', zeit: null, arten: {}, anreise: null, maxFahrt: 8, sort: 'passend',
-  reise: null, reiseTab: 'ueberblick', loeschFrage: false, gepacktAus: false, karteWahl: null, ferienWahl: null, besuchteZeigen: false, wohnortWaehlen: false, karteRinge: false, karteStrassen: true, karteVoll: false, karteBild: null, vorschlagOffen: null, buchungBearbeiten: null, packText: false, kind: false
+  reise: null, reiseTab: 'ueberblick', loeschFrage: false, gepacktAus: false, karteWahl: null, ferienWahl: null, besuchteZeigen: false, wohnortWaehlen: false, karteRinge: false, karteStrassen: true, karteVoll: false, karteBild: null, vorschlagOffen: null, buchungBearbeiten: null, packText: false, kind: false, suche: '', sicherung: null
 };
 try {
   var gemerkt = JSON.parse(localStorage.getItem('zenithora.ansicht') || localStorage.getItem('urlaubskompass.ansicht') || 'null');
