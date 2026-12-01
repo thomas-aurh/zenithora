@@ -62,7 +62,8 @@ Läufe auf grün prüfen; Inhalte kommen aus dem privaten Repo (siehe README).
 - **01.12.** Zusammenspiel mit Gipfel & Gasse: Reise übergeben (Ziel, Unterkunft, Zeitraum für Reiseziele und
   Tagebuch), Merkliste als Reiseziele-Liste, Link einer Tour an einem Termin im Ablauf, Einfälle aus Gipfel & Gasse
   empfangen (Rückfrage, mit Koordinate); nach der Reise kommen Touren, km, Höhenmeter, Gipfel, Fotos und Tage aus
-  Gipfel & Gasse in den Reiter Rückblick (`zenithora://rueckblick/…`, neue Meldung ersetzt den alten Stand).
+  Gipfel & Gasse in den Reiter Rückblick (`zenithora://rueckblick/…`, neue Meldung ersetzt den alten Stand). #11,
+  dazu gipfel-und-gasse #134 (Bau 339); Kreuzprobe beider Seiten grün.
 - **01.12.** Info-Feld der Karte lässt sich nach unten wegziehen; Links zu Gipfel & Gasse öffnen am Handy die App
   (gipfelundgasse://ort/…, im Android-Browser per intent-Link), ohne App die Web-Seite (#9, dazu gipfel-und-gasse
   #132). Thomas am 01.12. am Handy: beides funktioniert.
