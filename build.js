@@ -30,6 +30,7 @@ const daten = {
   strassen: json('src/daten/strassen.json'),
   bahn: gibt('src/daten/bahn.json') ? json('src/daten/bahn.json') : null,
   verkehr: gibt('src/daten/verkehr.json') ? json('src/daten/verkehr.json') : null,
+  notfall: json('src/daten/notfall.json'),
   inhalte: inhalteAus(ordner),
 };
 // Code: alle Module aus src/js in Namensreihenfolge, zusammen in einer Funktion

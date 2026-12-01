@@ -1,0 +1,23 @@
+{
+  "hinweis": "Notrufnummern ändern sich selten, aber vor der Reise kurz prüfen. 112 erreicht in der ganzen EU, in der Schweiz und in Liechtenstein den Notruf, kostenlos und auch ohne Guthaben.",
+  "ehic": "Europäische Krankenversicherungskarte (Rückseite der Gesundheitskarte) mitnehmen; sie gilt in der EU, der Schweiz und Liechtenstein, aber nicht für einen Rücktransport. Eine Auslandsreise-Krankenversicherung deckt das.",
+  "quellen": [
+    { "titel": "Your Europe: Notrufnummer 112", "url": "https://europa.eu/youreurope/citizens/travel/safety/emergency/index_de.htm" },
+    { "titel": "oesterreich.gv.at: Notrufnummern", "url": "https://www.oesterreich.gv.at/de/themen/notfaelle_unfaelle_und_kriminalitaet/notrufnummern" },
+    { "titel": "France.fr: Im Notfall in Frankreich", "url": "https://www.france.fr/de/artikel/im-notfall-wen-muss-man-kontaktieren/" },
+    { "titel": "Italia.it: Nützliche Notrufnummern", "url": "https://www.italia.it/de/italien/reiseinformationen/nuetzliche-notrufnummern-und-hilfe" },
+    { "titel": "Deutscher Alpenverein: Notruf und Rettung in den Alpen", "url": "https://www.alpenverein.de/artikel/notruf-und-rettung-in-den-alpen_3802c636-0bd1-4f83-a33a-e9b266bd51d8" }
+  ],
+  "laender": {
+    "DE": [["112", "Rettung und Feuerwehr"], ["110", "Polizei"], ["116117", "Ärztlicher Bereitschaftsdienst"]],
+    "AT": [["112", "Euro-Notruf"], ["144", "Rettung"], ["133", "Polizei"], ["122", "Feuerwehr"], ["140", "Bergrettung"], ["1450", "Gesundheitsberatung"]],
+    "CH": [["112", "Euro-Notruf"], ["144", "Sanität"], ["117", "Polizei"], ["118", "Feuerwehr"]],
+    "LI": [["112", "Euro-Notruf"], ["144", "Sanität"], ["117", "Polizei"], ["118", "Feuerwehr"]],
+    "IT": [["112", "Einheitlicher Notruf"]],
+    "FR": [["112", "Euro-Notruf"], ["15", "Rettung (SAMU)"], ["17", "Polizei"], ["18", "Feuerwehr"]],
+    "SI": [["112", "Rettung und Feuerwehr"], ["113", "Polizei"]],
+    "HR": [["112", "Euro-Notruf"], ["194", "Rettung"], ["192", "Polizei"], ["193", "Feuerwehr"]],
+    "CZ": [["112", "Euro-Notruf"], ["155", "Rettung"], ["158", "Polizei"]],
+    "ES": [["112", "Euro-Notruf"]]
+  }
+}

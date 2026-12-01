@@ -16,12 +16,19 @@ Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es
   Earth; OSM-Abruf mit `werkzeuge/strassen-bauen.js osm` steht aus). Auswahl der Bahnhöfe hat Thomas nicht
   durchgesehen. `test/ui.js` legt Reisen in den Weihnachtsferien 2026 und im Sommer 2027 an: nach dem 8.1.2027 auf
   spätere Termine umstellen.
+- **Reise-Alltag nur im Klicktest geprüft** (01.12.): Wetterbericht mit echtem Open-Meteo-Abruf, Datei einlesen am
+  Handy (Dateiauswahl in der Android-App) und Anrufen über tel:-Links noch nicht auf dem Gerät ausprobiert.
+- **Nächste Funktionen** (Vorschlag 01.12., nicht entschieden): Dokumente und Tickets an Buchungen hängen und
+  Reisetagebuch mit Fotos; beides braucht einen Speicher (Supabase Storage) mit Regeln je Familie. Später:
+  Push-Erinnerungen, Kostenaufteilung, Teilen per Link (bräuchte Lesen ohne Konto).
 - **Später:** Vereinigung mit Gipfel & Gasse (Tourenplaner, gleiche Technik).
 
 ## Entscheidungen
 
 - **Öffentliches Repo ohne Familieninhalte** (29.11.): Ideen, Profil, Vorlagen und Klima je Idee liegen in Supabase,
   nicht hier. Sperrliste nur als Geheimnis bzw. lokale Datei.
+- **Wetter von Open-Meteo** (01.12.): frei, ohne Schlüssel, Abruf nur für Reisen, die in höchstens 16 Tagen beginnen
+  oder laufen, für den Ort der Idee. Verworfen: Wetter im Service Worker vorhalten (Vorhersage veraltet schnell).
 - **Ohne Claude in der App** (29.11.): Tagesplan und Vorschläge von Claude erscheinen nur, wo eine Claude-Schnittstelle
   da ist; neue Ideen kommen über das Einspeisen in Supabase.
 - **PC als installierbare Web-App statt .exe**, **Android über Capacitor** wie Gipfel & Gasse.
@@ -42,6 +49,9 @@ Läufe auf grün prüfen; Inhalte kommen aus dem privaten Repo (siehe README).
 
 ## Erledigt
 
+- **01.12.** Reise-Alltag: Countdown, Unterkunft, Ablauf mit Uhrzeiten (auch im Kalender), Wetterbericht für die
+  Reisetage, Notrufnummern je Land, Suche über die Ideen, Sicherung als Datei. Falsche Hinweistexte zur Merkliste und
+  zu Claude korrigiert (#7).
 - **29.11.** Umzug aus dem Artifact: Code ohne Familieninhalte (#1), Supabase-Abgleich, Web-App und Android (#2),
   Anmeldung mit gmail/googlemail (#3), Fehlermeldung mit Adresse (#4), Anmeldelink öffnet die App (#5). Supabase-Konto,
   Inhalte und die eine Reise aus dem Artifact geladen; eigenes SMTP und Weiterleitung eingerichtet.

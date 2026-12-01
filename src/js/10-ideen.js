@@ -25,7 +25,8 @@ function renderFilter() {
   $('f-fahrt').value = zustand.maxFahrt;
   $('f-fahrt-wert').textContent = zustand.maxFahrt >= 8 ? 'egal' : 'bis ' + stunden(zustand.maxFahrt);
   $('f-sort').value = zustand.sort;
-  var n = (zustand.zeit ? 1 : 0) + Object.keys(zustand.arten).length + (zustand.anreise ? 1 : 0) + (zustand.maxFahrt < 8 ? 1 : 0);
+  if ($('f-suche').value !== zustand.suche) $('f-suche').value = zustand.suche;
+  var n = (zustand.suche.trim() ? 1 : 0) + (zustand.zeit ? 1 : 0) + Object.keys(zustand.arten).length + (zustand.anreise ? 1 : 0) + (zustand.maxFahrt < 8 ? 1 : 0);
   $('filter-zahl').textContent = n ? n + ' aktiv' : '';
   $('filter-weg').hidden = !n;
 }
@@ -64,7 +65,7 @@ function passt(i) {
   var fz = fahrt(i).h;
   if (zustand.maxFahrt < 8 && fz != null && fz > zustand.maxFahrt) return false;
   if (!zustand.besuchteZeigen && besuchtTreffer(i)) return false;
-  return true;
+  return passtSuche(i);
 }
 // Was euch gefallen hat: aus den Rückblicken je Art ein Wert (Nochmal ja +1, vielleicht +0,3, nein −1)
 function artVorlieben() {
@@ -181,6 +182,7 @@ function kinderAnsicht() {
   $('raster').innerHTML = liste.map(kinderKarte).join('');
 }
 ANSICHT.ideen = function () {
+  document.querySelector('.suche').hidden = zustand.kind;
   if (zustand.kind) { kinderAnsicht(); return; }
   $('filter-klappe').hidden = false;
   $('raster').className = 'raster';
@@ -191,7 +193,7 @@ ANSICHT.ideen = function () {
     (besucht ? ' · <button type="button" class="link" data-besuchte="1">' + (zustand.besuchteZeigen ? 'schon Besuchte wieder ausblenden' : besucht + ' schon besucht, ausgeblendet: zeigen') + '</button>' : '') +
     ' · <button type="button" class="link" data-kind="an">Ansicht für Kinder</button>';
   $('raster').innerHTML = liste.length ? liste.map(karte).join('')
-    : '<div class="leer">Keine Idee passt zu diesen Filtern. Lockert die Fahrzeit oder nehmt eine Art heraus.</div>';
+    : '<div class="leer">Keine Idee passt zu diesen Filtern' + (zustand.suche.trim() ? ' und der Suche „' + esc(zustand.suche.trim()) + '“' : '') + '. Lockert die Fahrzeit, nehmt eine Art heraus oder sucht anders.</div>';
 };
 
 ANSICHT.merkliste = function () {
@@ -223,7 +225,7 @@ ANSICHT.merkliste = function () {
 };
 
 function zeigeIdee(id) {
-  zustand.sicht = 'ideen'; zustand.kind = false; zustand.zeit = null; zustand.arten = {}; zustand.anreise = null; zustand.maxFahrt = 8;
+  zustand.sicht = 'ideen'; zustand.kind = false; zustand.suche = ''; zustand.zeit = null; zustand.arten = {}; zustand.anreise = null; zustand.maxFahrt = 8;
   render();
   var k = $('idee-' + id); if (k) k.scrollIntoView({ block: 'start' });
 }
@@ -234,7 +236,7 @@ KLICK.push(function (t) {
   if (t.dataset.zeit) { zustand.zeit = zustand.zeit === t.dataset.zeit ? null : t.dataset.zeit; render(); return true; }
   if (t.dataset.kind) { zustand.kind = t.dataset.kind === 'an'; render(); window.scrollTo(0, 0); return true; }
   if (t.dataset.besuchte) { zustand.besuchteZeigen = !zustand.besuchteZeigen; render(); return true; }
-  if (t.id === 'filter-weg') { zustand.zeit = null; zustand.arten = {}; zustand.anreise = null; zustand.maxFahrt = 8; render(); return true; }
+  if (t.id === 'filter-weg') { zustand.suche = ''; zustand.zeit = null; zustand.arten = {}; zustand.anreise = null; zustand.maxFahrt = 8; render(); return true; }
   if (t.dataset.art) { if (zustand.arten[t.dataset.art]) delete zustand.arten[t.dataset.art]; else zustand.arten[t.dataset.art] = true; render(); return true; }
   if (t.dataset.anreise) { zustand.anreise = zustand.anreise === t.dataset.anreise ? null : t.dataset.anreise; render(); return true; }
   return false;

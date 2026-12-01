@@ -54,7 +54,7 @@ function neueReise(ideeId, ferienId) {
   melde(idee ? 'Reise angelegt, mit To-dos und Packliste für dieses Ziel.' : f ? 'Reise für die ' + f.name + ' angelegt. Ziel und Namen im Überblick eintragen.' : 'Leere Reise angelegt.');
 }
 function loescheReise(id) {
-  ['todos', 'packen', 'buchungen', 'plan'].forEach(function (l) { weg(listenPfad(id), l); });
+  ['todos', 'packen', 'buchungen', 'plan', 'ablauf'].forEach(function (l) { weg(listenPfad(id), l); });
   weg('reisen', id);
   delete REISEN[id];
   zustand.reise = null; zustand.loeschFrage = false; LISTEN = null; merkAnsicht();
@@ -94,9 +94,9 @@ function balken(teil, ganz, warn) {
 }
 function lage(r) {
   if (!r.von) return '';
-  var h = heuteIso();
-  if (r.von <= h && (!r.bis || h <= r.bis)) return ' · läuft gerade';
-  if (r.bis && r.bis < h) return ' · vorbei';
+  var c = countdown(r);
+  if (c) return ' · ' + c;
+  if (r.bis && r.bis < heuteIso()) return ' · vorbei';
   return '';
 }
 
@@ -140,13 +140,13 @@ function jahresbudget(ids) {
       '<span class="leise">' + ['gebucht' + (x.budget ? ' von geplant' : ''), x.offen ? 'davon offen ' + euro(x.offen) : '', x.ohneBudget && x.budget ? x.ohneBudget + ' ohne Budget' : ''].filter(Boolean).join(' · ') + '</span></div>';
   }).join('') + '</div>';
 }
-var TABS = { ueberblick: 'Überblick', todos: 'To-dos', packen: 'Packliste', buchungen: 'Buchungen', plan: 'Tagesplan', rueckblick: 'Rückblick' };
+var TABS = { ueberblick: 'Überblick', ablauf: 'Ablauf', todos: 'To-dos', packen: 'Packliste', buchungen: 'Buchungen', plan: 'Tagesplan', rueckblick: 'Rückblick' };
 function reiseDetail(id, r) {
   var tabs = Object.keys(TABS).map(function (k) {
     return '<button type="button" data-reise-tab="' + k + '" aria-pressed="' + (zustand.reiseTab === k) + '">' + TABS[k] + '</button>';
   }).join('');
   var inhalt = !LISTEN ? '<div class="leer">Lade die Reise …</div>' : ({
-    ueberblick: tabUeberblick, todos: tabTodos, packen: tabPacken, buchungen: tabBuchungen, plan: tabPlan, rueckblick: tabRueckblick
+    ueberblick: tabUeberblick, ablauf: tabAblauf, todos: tabTodos, packen: tabPacken, buchungen: tabBuchungen, plan: tabPlan, rueckblick: tabRueckblick
   }[zustand.reiseTab] || tabUeberblick)(id, r);
   return '<div class="abschnitt-kopf"><button type="button" class="zurueck" data-reise-oeffnen="">← Alle Reisen</button>' +
     '<span class="status s-' + esc(r.status) + '">' + esc(STATUS[r.status] || r.status) + '</span></div>' +
@@ -174,6 +174,7 @@ function tabUeberblick(id, r) {
     (offen.length ? '<h3>Als Nächstes</h3><ul class="naechste-todos">' + offen.slice(0, 4).map(function (t) {
       return '<li><span class="zahl ' + (t.frist && t.frist < heute ? 'rot' : 'leise') + '">' + (t.frist ? datum(t.frist) : '–') + '</span> ' + esc(t.text) + '</li>';
     }).join('') + '</ul>' : '') +
+    blockWetter(r) + blockUnterkunft(r) +
     '<form class="felder" data-reise-kopf="1">' +
     '<label for="r-titel">Name der Reise</label><input id="r-titel" value="' + esc(r.titel) + '" maxlength="80"' + dis + '>' +
     '<div class="zwei"><div><label for="r-von">Von</label><input id="r-von" type="date" value="' + esc(r.von) + '"' + dis + '></div>' +
@@ -186,10 +187,11 @@ function tabUeberblick(id, r) {
     '</form>' +
     (idee && idee.koord ? '<div class="vor-ort"><div><b>Touren vor Ort planen</b><p class="hinweis">Gipfel &amp; Gasse öffnet die Karte am Ziel: Wanderwege, Hütten und Einkehr, Wasserfälle, Wetter, Route mit Gehzeit und Kinderwagen-Check; mit der Android-App auch offline und mit Ansagen.</p></div>' +
       '<a class="knopf-link gug" href="' + gugLink(idee.koord, r.titel) + '" target="_blank" rel="noopener">In Gipfel &amp; Gasse öffnen</a></div>' : '') +
+    blockNotfall(r) +
     '<div class="knoepfe">' +
     '<button type="button" class="knopf-haupt" data-ics="1">In den Kalender</button>' +
     (idee ? '<button type="button" data-zeige="' + esc(idee.id) + '">Idee „' + esc(kurztitel(idee.titel)) + '“ ansehen</button>' : '') +
-    '</div><p class="hinweis">„In den Kalender“ speichert eine Kalenderdatei mit der Reise, allen offenen To-dos mit Frist (Erinnerung am Vortag um 9 Uhr) und den Storno-Fristen der Buchungen. Öffnen fügt sie in euren Kalender ein.</p>' +
+    '</div><p class="hinweis">„In den Kalender“ speichert eine Kalenderdatei mit der Reise, allen offenen To-dos mit Frist (Erinnerung am Vortag um 9 Uhr), die Termine aus dem Ablauf und die Storno-Fristen der Buchungen. Öffnen fügt sie in euren Kalender ein.</p>' +
     (S.schreiben ? (zustand.loeschFrage
       ? '<div class="frage">Reise mit allen Listen löschen? <button type="button" class="gefahr" data-reise-loeschen="ja">Ja, löschen</button> <button type="button" data-reise-loeschen="nein">Abbrechen</button></div>'
       : '<p><button type="button" class="leise-knopf" data-reise-loeschen="fragen">Reise löschen</button></p>') : '') +
@@ -352,7 +354,7 @@ AENDERUNG.push(function (el, ev) {
 });
 SENDEN.push(function (form) {
   var liste = form.dataset.neu;
-  if (!liste || !zustand.reise) return false;
+  if (!liste || !zustand.reise || liste === 'ablauf') return false;
   var id = neueId('n');
   if (liste === 'todos') itemAendern('todos', id, { text: $('n-todo').value.trim(), frist: $('n-todo-frist').value, erledigt: false });
   if (liste === 'packen') itemAendern('packen', id, { text: $('n-pack').value.trim(), kat: $('n-pack-kat').value, wer: '', gepackt: false });
@@ -385,6 +387,14 @@ function icsReise(id, r) {
   }
   if (r.von) termin(id + '-reise', r.von, r.bis || r.von, r.titel, 'Reise aus Zenithora', false);
   items('todos').forEach(function (t) { if (!t.erledigt && t.frist) termin(id + '-todo-' + t.id, t.frist, null, 'To-do: ' + t.text, r.titel, true); });
+  items('ablauf').forEach(function (a) {
+    if (!a.tag) return;
+    if (!a.zeit) { termin(id + '-ablauf-' + a.id, a.tag, null, a.was, [a.wo, r.titel].filter(Boolean).join(', '), false); return; }
+    var beginn = icsTag(a.tag) + 'T' + a.zeit.replace(':', '') + '00';
+    ev.push(['BEGIN:VEVENT', 'UID:' + id + '-ablauf-' + a.id + '@zenithora', 'DTSTAMP:' + jetzt, 'DTSTART:' + beginn, 'DURATION:PT1H',
+      'SUMMARY:' + icsText(a.was), 'DESCRIPTION:' + icsText([a.wo, r.titel].filter(Boolean).join(', ')), 'BEGIN:VALARM', 'ACTION:DISPLAY',
+      'DESCRIPTION:' + icsText(a.was), 'TRIGGER:-PT1H', 'END:VALARM', 'END:VEVENT'].map(icsFalten).join('\r\n'));
+  });
   items('buchungen').forEach(function (b) { if (b.storno_bis) termin(id + '-storno-' + b.id, b.storno_bis, null, 'Letzter Tag kostenlos stornieren: ' + b.titel, r.titel + (b.nummer ? ', Nr. ' + b.nummer : ''), true); });
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Zenithora//DE', 'CALSCALE:GREGORIAN'].concat(ev, ['END:VCALENDAR']).join('\r\n') + '\r\n';
 }

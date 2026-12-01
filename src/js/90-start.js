@@ -43,6 +43,7 @@ ANSICHT.familie = function () {
     (S.schreiben && PROFIL_EIGEN ? (zustand.profilFrage
       ? '<div class="frage">Alle Änderungen am Profil verwerfen und den Stand aus dem Repo nehmen? <button type="button" class="gefahr" data-profil-zurueck="ja">Ja, zurücksetzen</button> <button type="button" data-profil-zurueck="nein">Abbrechen</button></div>'
       : '<p><button type="button" class="leise-knopf" data-profil-zurueck="fragen">Profil auf den Grundstand zurücksetzen</button></p>') : '') +
+    blockSicherung() +
     '<p class="hinweis">Ferientermine: ' + esc(F.quelle) + '</p>';
 };
 KLICK.push(function (t) {
@@ -81,7 +82,7 @@ function tippt() {
   var a = document.activeElement;
   if (!a || !a.closest || !a.closest('.rahmen')) return false;
   if (a.tagName === 'TEXTAREA') return true;
-  return a.tagName === 'INPUT' && /^(text|number|date|url|search|)$/.test(a.type || '');
+  return a.tagName === 'INPUT' && /^(text|number|date|url|search|tel|time|)$/.test(a.type || '');
 }
 function render() {
   if (tippt()) { spaeter = true; return; }
