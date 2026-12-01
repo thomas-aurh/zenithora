@@ -187,6 +187,7 @@ function tabUeberblick(id, r) {
     '</form>' +
     (idee && idee.koord ? '<div class="vor-ort"><div><b>Touren vor Ort planen</b><p class="hinweis">Gipfel &amp; Gasse öffnet die Karte am Ziel: Wanderwege, Hütten und Einkehr, Wasserfälle, Wetter, Route mit Gehzeit und Kinderwagen-Check; mit der Android-App auch offline und mit Ansagen.</p></div>' +
       '<a class="knopf-link gug" href="' + gugLink(idee.koord, r.titel) + '" target="_blank" rel="noopener">In Gipfel &amp; Gasse öffnen</a></div>' : '') +
+    blockGugReise(id, r) +
     blockNotfall(r) +
     '<div class="knoepfe">' +
     '<button type="button" class="knopf-haupt" data-ics="1">In den Kalender</button>' +
@@ -437,7 +438,7 @@ function tabRueckblick(id, r) {
   var nochmal = ['ja', 'vielleicht', 'nein'].map(function (k) {
     return '<button type="button" class="chip" data-rb-nochmal="' + k + '" aria-pressed="' + (rb.nochmal === k) + '"' + dis + '>' + { ja: 'Ja, gern wieder', vielleicht: 'Vielleicht', nein: 'Eher nicht' }[k] + '</button>';
   }).join('');
-  return (vorbei ? '' : '<p class="hinweis">Der Rückblick ist für nach der Reise gedacht. Ausfüllen geht trotzdem jederzeit.</p>') +
+  return blockUnterwegs(id, r) + (vorbei ? '' : '<p class="hinweis">Der Rückblick ist für nach der Reise gedacht. Ausfüllen geht trotzdem jederzeit.</p>') +
     '<div class="felder rueckblick">' +
     '<h3>Wie war es?</h3><div class="rb-sterne">' + sterne + '</div>' +
     '<h3>Nochmal hin?</h3><div class="gruppe">' + nochmal + '</div>' +

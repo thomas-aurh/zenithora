@@ -216,7 +216,9 @@ ANSICHT.merkliste = function () {
   }).join('') : '<div class="leer">Noch nichts gemerkt. Bei den Ideen auf „Dafür“ oder „Kinderstern“ tippen, dann steht die Idee hier.</div>';
   var ef = Object.keys(EINFAELLE).map(function (k) { return EINFAELLE[k]; }).sort(function (a, b) { return String(b.am).localeCompare(String(a.am)); });
   $('einfaelle').innerHTML = ef.map(function (e) {
-    var link = /^https:\/\//.test(e.link || '') ? ' · <a href="' + esc(e.link) + '" target="_blank" rel="noopener">Link</a>' : '';
+    var link = (/^https:\/\//.test(e.link || '') ? ' · <a href="' + esc(e.link) + '" target="_blank" rel="noopener">Link</a>' : '') +
+      (e.koord ? ' · <a href="' + osmLink(e.koord, 13) + '" target="_blank" rel="noopener">Karte</a> · <a class="gug" href="' + gugLink(e.koord, e.titel) + '" target="_blank" rel="noopener">Gipfel &amp; Gasse</a>' : '') +
+      (e.quelle === 'gipfelundgasse' ? ' · <span class="marke">aus Gipfel &amp; Gasse</span>' : '');
     return '<div class="zeile"><span class="punkte">' + (e.claude ? '<span class="funke" title="Vorschlag von Claude">✦</span>' : '·') + '</span><div><b>' + esc(e.titel) + '</b>' +
       (e.claude ? ' <span class="marke">von Claude, ungeprüft</span>' : '') + '<div class="leise">' + esc(e.notiz || '') + link +
       '</div></div><span class="leise zahl">' + esc(e.am ? datum(String(e.am).slice(0, 10)) : '') + '</span></div>';
