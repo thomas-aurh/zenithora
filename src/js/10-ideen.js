@@ -198,8 +198,8 @@ ANSICHT.merkliste = function () {
   var liste = IDEEN.map(function (i) { return { i: i, b: bilanz(i.id) }; })
     .filter(function (x) { return x.b.dafuer.length || x.b.sterne.length; })
     .sort(function (a, b) { return b.b.punkte - a.b.punkte; });
-  $('merk-hinweis').textContent = S.art === 'db'
-    ? 'Alle, die diese Seite öffnen, sehen dieselben Stimmen. Dafür zählt 2 Punkte, Lieber nicht minus 2, ein Kinderstern 1.'
+  $('merk-hinweis').textContent = (S.art === 'db' || S.art === 'supabase')
+    ? 'Alle in der Familie sehen dieselben Stimmen. Dafür zählt 2 Punkte, Lieber nicht minus 2, ein Kinderstern 1.'
     : 'Die Stimmen liegen nur in diesem Browser. Auf claude.ai geöffnet seht ihr beide dieselben Stimmen.';
   $('merkliste').innerHTML = liste.length ? liste.map(function (x) {
     var wer = x.b.dafuer.map(name).join(', ');
