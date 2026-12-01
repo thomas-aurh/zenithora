@@ -133,7 +133,7 @@ ANSICHT.reisen = function () { if (zustand.rueckblickNeu) rueckblickOeffnen(); r
 function zahlText(n, nach) { return String(n).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.') + nach; }
 function unterwegsText(u) {
   return [u.touren != null ? u.touren + (u.touren === 1 ? ' Tour' : ' Touren') : '', u.km != null ? zahlText(u.km, ' km') : '', u.hm != null ? zahlText(Math.round(u.hm), ' Hm') : '',
-    u.stunden != null ? stunden(u.stunden).replace(' Std.', ' Std. unterwegs') : '', u.fotos ? u.fotos + ' Fotos' : '', u.eintraege ? u.eintraege + ' Tagebuch-Einträge' : ''].filter(Boolean).join(' · ');
+    u.stunden != null ? stunden(u.stunden).replace(' Std.', ' Std. unterwegs') : '', u.fotos ? u.fotos + (u.fotos === 1 ? ' Foto' : ' Fotos') : '', u.eintraege ? u.eintraege + (u.eintraege === 1 ? ' Tagebuch-Eintrag' : ' Tagebuch-Einträge') : ''].filter(Boolean).join(' · ');
 }
 // Im Reiter Rückblick: Rückfrage für einen neuen Stand, darunter der übernommene Stand
 function blockUnterwegs(id, r) {
