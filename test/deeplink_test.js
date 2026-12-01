@@ -16,7 +16,11 @@ const jwt = b64({ alg: 'HS256', typ: 'JWT' }) + '.' + b64({ sub: 'u1', aud: 'aut
   p.on('pageerror', (e) => fehler.push(e.message));
   await p.addInitScript(() => {
     window.Capacitor = { isNativePlatform: () => true, Plugins: { App: {
-      addListener: (name, cb) => { if (name === 'appUrlOpen') window.__linkOeffnen = cb; return Promise.resolve({ remove() {} }); },
+      // wie Capacitor: alle Empfänger bekommen den Link (Anmeldung und Übergabe aus Gipfel & Gasse)
+      addListener: (name, cb) => {
+        if (name === 'appUrlOpen') { (window.__linkEmpfaenger = window.__linkEmpfaenger || []).push(cb); window.__linkOeffnen = (e) => window.__linkEmpfaenger.forEach((f) => f(e)); }
+        return Promise.resolve({ remove() {} });
+      },
       getLaunchUrl: () => Promise.resolve(null)
     } } };
   });
