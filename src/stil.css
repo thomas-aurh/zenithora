@@ -767,3 +767,8 @@ details.notfall > summary { cursor: pointer; font-weight: 700; }
 .karte-info-feld.zieht { transition: none; }
 .karte-info-feld::before { content: ""; display: block; width: 38px; height: 4px; border-radius: 2px; background: var(--linie); margin: -4px auto 8px; }
 @media (prefers-reduced-motion: reduce) { .karte-info-feld { transition: none; } }
+
+/* Zusammenspiel mit Gipfel & Gasse */
+.einfall-frage { border-color: var(--see); margin-bottom: 14px; }
+.merk-gug { align-items: center; margin-top: 10px; }
+.gug-reise .knopf-haupt { white-space: nowrap; }

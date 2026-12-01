@@ -187,6 +187,7 @@ function tabUeberblick(id, r) {
     '</form>' +
     (idee && idee.koord ? '<div class="vor-ort"><div><b>Touren vor Ort planen</b><p class="hinweis">Gipfel &amp; Gasse öffnet die Karte am Ziel: Wanderwege, Hütten und Einkehr, Wasserfälle, Wetter, Route mit Gehzeit und Kinderwagen-Check; mit der Android-App auch offline und mit Ansagen.</p></div>' +
       '<a class="knopf-link gug" href="' + gugLink(idee.koord, r.titel) + '" target="_blank" rel="noopener">In Gipfel &amp; Gasse öffnen</a></div>' : '') +
+    blockGugReise(id, r) +
     blockNotfall(r) +
     '<div class="knoepfe">' +
     '<button type="button" class="knopf-haupt" data-ics="1">In den Kalender</button>' +

@@ -444,6 +444,63 @@ const pruefe = (bed, text) => { if (!bed) { FEHLER++; console.log('FEHLER  ' + t
   pruefe(iv.startsWith('intent://ort/46.28000_13.88000~Bohinj') && iv.includes('#Intent;scheme=gipfelundgasse;package=io.github.thomasaurh.gipfelundgasse;S.browser_fallback_url=https%3A%2F%2Fthomas-aurh.github.io%2Fgipfel-und-gasse%2F') && iv.endsWith(';end'),'Browser auf Android: intent-Link mit Web-Seite als Ersatz');
   await gb.close();
 
+  // Zusammenspiel mit Gipfel & Gasse (1.12.2026): Reise übergeben, Merkliste als Reiseziele, Tour im Ablauf, Einfall empfangen
+  const nutzlast = (u, vor) => { const i = u.indexOf(vor); return i < 0 ? null : JSON.parse(Buffer.from(u.slice(i + vor.length), 'base64url').toString('utf8')); };
+  const za = await b.newPage({ viewport: { width: 400, height: 860 } });
+  za.on('pageerror', (e) => fehler.push(e.message));
+  await za.addInitScript(() => {
+    window.__geoeffnet = []; window.__fenster = []; window.__appLinks = [];
+    window.ztOeffne = (u) => window.__geoeffnet.push(u);
+    window.open = (u) => { window.__fenster.push(u); return null; };
+    window.Capacitor = { isNativePlatform: () => true, Plugins: { App: {
+      addListener: (n, cb) => { if (n === 'appUrlOpen') window.__appLinks.push(cb); return Promise.resolve({ remove() {} }); },
+      getLaunchUrl: () => Promise.resolve(null) } } };
+  });
+  await za.goto(datei);
+  await za.click('[data-stimme="dafuer"][data-id="so-bohinj-soca"]');
+  await za.click('[data-planen="so-bohinj-soca"]');
+  await za.fill('#u-name', 'FeWo Test'); await za.press('#u-name', 'Tab');
+  await za.fill('#u-adresse', 'Teststraße 1, Testdorf'); await za.press('#u-adresse', 'Tab');
+  await za.click('[data-gug-reise]');
+  const ru = await za.evaluate(() => window.__geoeffnet[window.__geoeffnet.length - 1]);
+  const rn = nutzlast(ru, 'gipfelundgasse://anker/reise-');
+  pruefe(rn && rn.v === 1 && rn.quelle === 'zenithora' && rn.titel.includes('Bohinj') && rn.von === '2027-08-14' && rn.ziele.length === 1 && rn.ziele[0].lat === 46.28 &&
+    rn.unterkunft.name === 'FeWo Test' && rn.unterkunft.adresse === 'Teststraße 1, Testdorf' && /^[A-Za-z0-9_-]+$/.test(rn.id), 'Reise an Gipfel & Gasse: App-Link mit Ziel, Zeitraum und Unterkunft');
+  await za.waitForTimeout(1700);
+  pruefe(String(await za.evaluate(() => window.__fenster[window.__fenster.length - 1])).startsWith('https://thomas-aurh.github.io/gipfel-und-gasse/#reise-'), 'Reise: ohne App die Web-Seite von Gipfel & Gasse');
+
+  await za.click('[data-reise-tab="ablauf"]');
+  await za.fill('#a-was', 'Klammrunde'); await za.fill('#a-zeit', '10:00');
+  await za.fill('#a-link', 'https://thomas-aurh.github.io/gipfel-und-gasse/#tour-wandern-46.29000_13.89000~46.30000_13.90000');
+  await za.click('.neu-ablauf button[type="submit"]');
+  await za.click('ul.ablauf a.gug');
+  pruefe((await za.evaluate(() => window.__geoeffnet[window.__geoeffnet.length - 1])) === 'gipfelundgasse://anker/tour-wandern-46.29000_13.89000~46.30000_13.90000' &&
+    (await za.textContent('ul.ablauf')).includes('Tour in Gipfel & Gasse'), 'Ablauf: Tour aus Gipfel & Gasse öffnet die App');
+
+  await za.click('[data-sicht="merkliste"]');
+  await za.click('[data-gug-ziele]');
+  const zn = nutzlast(await za.evaluate(() => window.__geoeffnet[window.__geoeffnet.length - 1]), 'gipfelundgasse://anker/ziele-');
+  pruefe(zn && zn.id === 'merkliste' && zn.liste === 'Zenithora – Merkliste' && zn.ziele.length === 1 && zn.ziele[0].name.includes('Bohinj'), 'Merkliste als Reiseziele an Gipfel & Gasse');
+
+  const einfall = Buffer.from(JSON.stringify({ v: 1, quelle: 'gipfelundgasse', titel: 'Testklamm <b>', lat: 47.512345678, lon: 11.2, notiz: 'Wasserfall', link: 'https://example.org/x' }), 'utf8').toString('base64url');
+  await za.evaluate((u) => window.__appLinks.forEach((cb) => cb({ url: u })), 'zenithora://einfall/' + einfall);
+  await za.waitForSelector('.einfall-frage');
+  pruefe((await za.textContent('.einfall-frage')).includes('Testklamm <b>') && await za.locator('.einfall-frage b b').count() === 0, 'Einfall aus Gipfel & Gasse: Rückfrage, Text nicht als HTML');
+  await za.click('[data-einfall-neu="ja"]');
+  const ef = await za.textContent('#einfaelle');
+  pruefe(ef.includes('Testklamm') && ef.includes('aus Gipfel & Gasse') && await za.locator('#einfaelle a[href*="mlat=47.51235"]').count() === 1 && await za.isHidden('.einfall-frage'), 'Einfall gemerkt, mit Kartenlink');
+  await za.evaluate((u) => window.__appLinks.forEach((cb) => cb({ url: u })), 'zenithora://einfall/' + Buffer.from('kaputt').toString('base64url'));
+  pruefe(!(await za.locator('.einfall-frage').count()), 'Kaputter Einfall-Link: keine Rückfrage');
+  await za.close();
+  const zb = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  zb.on('pageerror', (e) => fehler.push(e.message));
+  await zb.goto(datei + '#einfall-' + einfall);
+  await zb.waitForSelector('.einfall-frage');
+  pruefe(await zb.isVisible('#ansicht-merkliste') && !(await zb.evaluate(() => location.hash)), 'Einfall im Browser über den Anker, Anker danach weg');
+  await zb.click('[data-einfall-neu="nein"]');
+  pruefe(!(await zb.textContent('#einfaelle')).includes('Testklamm'), 'Einfall abgelehnt: nichts gemerkt');
+  await zb.close();
+
   pruefe(fehler.length === 0, 'keine Fehler in der Konsole' + (fehler.length ? ': ' + fehler.join(' | ') : ''));
   await b.close();
 })().catch((e) => { console.error(e.message); process.exit(1); });

@@ -33,12 +33,18 @@ var U_FELD = { 'u-name': 'name', 'u-telefon': 'telefon', 'u-adresse': 'adresse',
 function ablaufSortiert() {
   return items('ablauf').sort(function (a, b) { return (String(a.tag || '9') + (a.zeit || '99')).localeCompare(String(b.tag || '9') + (b.zeit || '99')); });
 }
+// Link an einem Termin: eine Tour aus Gipfel & Gasse öffnet dort die App (96-gug-app.js), sonst ein normaler Link
+function ablaufLink(l) {
+  if (!/^https:\/\/[^\s]{1,290}$/.test(l || '')) return '';
+  var gug = l.indexOf(GUG) === 0;
+  return ' <a class="knopf-link' + (gug ? ' gug' : '') + ' klein" href="' + esc(l) + '" target="_blank" rel="noopener">' + (gug ? (l.indexOf('#tour-') > 0 ? 'Tour in Gipfel &amp; Gasse' : 'In Gipfel &amp; Gasse') : 'Link') + '</a>';
+}
 function tabAblauf(id, r) {
   var a = ablaufSortiert(), tage = [];
   a.forEach(function (x) { if (tage.indexOf(x.tag || '') < 0) tage.push(x.tag || ''); });
   var liste = tage.map(function (tag) {
     return '<h3>' + (tag ? wochentag(tag) + ' ' + datumLang(tag) : 'Ohne Tag') + '</h3><ul class="haken ablauf">' + a.filter(function (x) { return (x.tag || '') === tag; }).map(function (x) {
-      return '<li><span class="zahl ablauf-zeit">' + esc(x.zeit || '–') + '</span><span class="ablauf-was"><b>' + esc(x.was) + '</b>' + (x.wo ? ' <span class="leise">' + esc(x.wo) + '</span>' : '') + '</span>' +
+      return '<li><span class="zahl ablauf-zeit">' + esc(x.zeit || '–') + '</span><span class="ablauf-was"><b>' + esc(x.was) + '</b>' + (x.wo ? ' <span class="leise">' + esc(x.wo) + '</span>' : '') + ablaufLink(x.link) + '</span>' +
         (S.schreiben ? '<button type="button" class="weg" data-weg="ablauf" data-item="' + esc(x.id) + '" aria-label="Entfernen">×</button>' : '') + '</li>';
     }).join('') + '</ul>';
   }).join('');
@@ -49,6 +55,7 @@ function tabAblauf(id, r) {
       '<div><label for="a-zeit">Uhrzeit</label><input id="a-zeit" type="time"></div></div>' +
       '<label for="a-was">Was</label><input id="a-was" maxlength="120" required placeholder="z. B. Abfahrt zu Hause, Zug nach Ljubljana">' +
       '<label for="a-wo">Wo oder Nummer (optional)</label><input id="a-wo" maxlength="120" placeholder="z. B. Gleis 11, Platz 45">' +
+      '<label for="a-link">Link (optional, z. B. eine Tour aus Gipfel &amp; Gasse: dort „Link teilen“)</label><input id="a-link" type="url" maxlength="300" placeholder="https://">' +
       '<button type="submit" class="haupt">Termin hinzufügen</button></form>' : '');
 }
 
@@ -221,6 +228,6 @@ AENDERUNG.push(function (el, ev) {
 SENDEN.push(function (form) {
   if (form.dataset.neu !== 'ablauf' || !zustand.reise) return false;
   var was = $('a-was').value.trim(); if (!was) return true;
-  itemAendern('ablauf', neueId('a'), { tag: $('a-tag').value, zeit: $('a-zeit').value, was: was, wo: $('a-wo').value.trim() });
+  itemAendern('ablauf', neueId('a'), { tag: $('a-tag').value, zeit: $('a-zeit').value, was: was, wo: $('a-wo').value.trim(), link: /^https:\/\//.test($('a-link').value.trim()) ? $('a-link').value.trim() : '' });
   return true;
 });
