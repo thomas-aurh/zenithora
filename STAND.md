@@ -18,6 +18,9 @@ Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es
   spätere Termine umstellen.
 - **Reise-Alltag nur im Klicktest geprüft** (01.12.): Wetterbericht mit echtem Open-Meteo-Abruf, Datei einlesen am
   Handy (Dateiauswahl in der Android-App) und Anrufen über tel:-Links noch nicht auf dem Gerät ausprobiert.
+- **Gipfel & Gasse direkt öffnen und Info-Feld wegziehen nur im Klicktest geprüft** (01.12.): am Pixel ausprobieren,
+  ob ein Link aus Zenithora die App Gipfel & Gasse am Ort öffnet (braucht deren Bau mit Ort-Link, gipfel-und-gasse #132)
+  und ob das Info-Feld der Karte sich gut wegziehen lässt.
 - **Nächste Funktionen** (Vorschlag 01.12., nicht entschieden): Dokumente und Tickets an Buchungen hängen und
   Reisetagebuch mit Fotos; beides braucht einen Speicher (Supabase Storage) mit Regeln je Familie. Später:
   Push-Erinnerungen, Kostenaufteilung, Teilen per Link (bräuchte Lesen ohne Konto).
@@ -27,6 +30,9 @@ Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es
 
 - **Öffentliches Repo ohne Familieninhalte** (29.11.): Ideen, Profil, Vorlagen und Klima je Idee liegen in Supabase,
   nicht hier. Sperrliste nur als Geheimnis bzw. lokale Datei.
+- **Gipfel & Gasse per eigenem Link-Schema** (01.12.): `gipfelundgasse://ort/…` statt App-Links auf die https-Adresse;
+  die bräuchten eine Datei unter thomas-aurh.github.io/.well-known (eigenes Repo). Ob die App da ist, merkt Zenithora
+  daran, ob es in den Hintergrund geht; sonst nach 1,5 s die Web-Seite.
 - **Wetter von Open-Meteo** (01.12.): frei, ohne Schlüssel, Abruf nur für Reisen, die in höchstens 16 Tagen beginnen
   oder laufen, für den Ort der Idee. Verworfen: Wetter im Service Worker vorhalten (Vorhersage veraltet schnell).
 - **Ohne Claude in der App** (29.11.): Tagesplan und Vorschläge von Claude erscheinen nur, wo eine Claude-Schnittstelle
@@ -49,6 +55,8 @@ Läufe auf grün prüfen; Inhalte kommen aus dem privaten Repo (siehe README).
 
 ## Erledigt
 
+- **01.12.** Info-Feld der Karte lässt sich nach unten wegziehen; Links zu Gipfel & Gasse öffnen am Handy die App
+  (gipfelundgasse://ort/…, im Android-Browser per intent-Link), ohne App die Web-Seite.
 - **01.12.** Reise-Alltag: Countdown, Unterkunft, Ablauf mit Uhrzeiten (auch im Kalender), Wetterbericht für die
   Reisetage, Notrufnummern je Land, Suche über die Ideen, Sicherung als Datei. Falsche Hinweistexte zur Merkliste und
   zu Claude korrigiert (#7).
