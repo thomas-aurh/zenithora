@@ -396,6 +396,54 @@ const pruefe = (bed, text) => { if (!bed) { FEHLER++; console.log('FEHLER  ' + t
   pruefe((await a.textContent('#ansicht-familie')).includes('keine Sicherung aus Zenithora'), 'Fremde Datei wird abgelehnt');
   await a.close();
 
+  // Info-Feld der Karte nach unten wegziehen (Handy, 1.12.2026)
+  const w = await b.newPage({ viewport: { width: 400, height: 860 } });
+  w.on('pageerror', (e) => fehler.push(e.message));
+  await w.route(/tile\.(openstreetmap|opentopomap)\.org/, (r) => r.abort());
+  await w.goto(datei);
+  await w.click('[data-sicht="karte"]');
+  await w.waitForSelector('#lkarte .k-nadel', { state: 'attached' });
+  await w.locator('#lkarte .k-nadel').first().click({ force: true });
+  await w.waitForSelector('#karte-info:not([hidden])');
+  const zieh = async (weit) => {
+    const k = await w.locator('#karte-info .karte-info b').first().boundingBox();
+    await w.mouse.move(k.x + 5, k.y + 5); await w.mouse.down();
+    for (let n = 1; n <= 6; n++) { await w.mouse.move(k.x + 5, k.y + 5 + weit * n / 6); await w.waitForTimeout(40); }
+    await w.mouse.up();
+  };
+  await zieh(25);
+  pruefe(await w.isVisible('#karte-info') && (await w.getAttribute('#karte-info', 'style') || '').indexOf('translate') < 0, 'Info-Feld: kurz gezogen federt zurück');
+  await zieh(160);
+  pruefe(await w.isHidden('#karte-info'), 'Info-Feld: nach unten gezogen schließt es');
+  await w.close();
+
+  // Gipfel & Gasse direkt in der App öffnen (Android-App nachgebildet, 1.12.2026)
+  const ga = await b.newPage({ viewport: { width: 400, height: 860 } });
+  ga.on('pageerror', (e) => fehler.push(e.message));
+  await ga.addInitScript(() => {
+    window.__geoeffnet = []; window.__fenster = [];
+    window.ztOeffne = (u) => window.__geoeffnet.push(u);
+    window.open = (u) => { window.__fenster.push(u); return null; };
+    window.Capacitor = { isNativePlatform: () => true, Plugins: { App: { addListener: () => Promise.resolve({ remove() {} }), getLaunchUrl: () => Promise.resolve(null) } } };
+  });
+  await ga.goto(datei);
+  await ga.click('[data-planen="so-bohinj-soca"]');
+  await ga.click('.vor-ort a.gug');
+  pruefe((await ga.evaluate(() => window.__geoeffnet[0])) === 'gipfelundgasse://ort/46.28000_13.88000~Bohinj%20%2B%20So%C4%8Da-Tal%20(Kobarid)', 'App: Link geht an die App Gipfel & Gasse');
+  await ga.waitForTimeout(1700);
+  pruefe(String(await ga.evaluate(() => window.__fenster[0])).startsWith('https://thomas-aurh.github.io/gipfel-und-gasse/#ort-46.28000_13.88000'), 'App fehlt: nach kurzer Zeit die Web-Seite');
+  await ga.close();
+  const gb = await b.newPage({ viewport: { width: 400, height: 860 }, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36' });
+  gb.on('pageerror', (e) => fehler.push(e.message));
+  await gb.addInitScript(() => { window.__geoeffnet = []; window.ztOeffne = (u) => window.__geoeffnet.push(u); });
+  await gb.goto(datei);
+  await gb.click('[data-planen="so-bohinj-soca"]');
+  await gb.click('.vor-ort a.gug');
+  const intent = await gb.evaluate(() => window.__geoeffnet[0]);
+  const iv = String(intent || '');
+  pruefe(iv.startsWith('intent://ort/46.28000_13.88000~Bohinj') && iv.includes('#Intent;scheme=gipfelundgasse;package=io.github.thomasaurh.gipfelundgasse;S.browser_fallback_url=https%3A%2F%2Fthomas-aurh.github.io%2Fgipfel-und-gasse%2F') && iv.endsWith(';end'),'Browser auf Android: intent-Link mit Web-Seite als Ersatz');
+  await gb.close();
+
   pruefe(fehler.length === 0, 'keine Fehler in der Konsole' + (fehler.length ? ': ' + fehler.join(' | ') : ''));
   await b.close();
 })().catch((e) => { console.error(e.message); process.exit(1); });

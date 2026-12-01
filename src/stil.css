@@ -761,3 +761,9 @@ details.notfall { background: var(--flaeche); border: 1px solid var(--linie); bo
 details.notfall > summary { cursor: pointer; font-weight: 700; }
 .notfall-liste { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 4px; }
 .notfall-liste a { font-weight: 700; display: inline-block; min-width: 4.5em; }
+
+/* Info-Feld der Karte wegziehen: Griff oben, folgt dem Finger, federt sonst zurück */
+.karte-info-feld { touch-action: none; transition: transform .2s ease, opacity .2s ease; }
+.karte-info-feld.zieht { transition: none; }
+.karte-info-feld::before { content: ""; display: block; width: 38px; height: 4px; border-radius: 2px; background: var(--linie); margin: -4px auto 8px; }
+@media (prefers-reduced-motion: reduce) { .karte-info-feld { transition: none; } }

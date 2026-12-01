@@ -286,6 +286,7 @@ function kartenbildSetzen() {
   else { LK.map.removeControl(LK.namensnennung); LK.map.setMaxZoom(9); if (LK.grenzen) { LK.map.setMaxBounds(LK.grenzen); LK.minZoom(); } }
   $('lkarte').classList.toggle('kacheln', !!art);
 }
+function karteInfoSchliessen() { zustand.karteWahl = null; zustand.karteVorschlag = null; kartePunkte(); infoZeigen(); seiteZeigen(); }
 function infoZeigen() {
   var f = $('karte-info'), w = zustand.karteWahl && IDEE[zustand.karteWahl], v = !w && vorschlagGewaehlt();
   if (zustand.wohnortWaehlen) { w = null; v = null; } // beim Wählen des Wohnorts frei für den Klick auf die Karte
@@ -481,7 +482,7 @@ KLICK.push(function (t) {
   if (t.dataset.kartenbild) { zustand.karteBild = t.dataset.kartenbild; kartenbildSetzen(); render(); return true; }
   if (t.dataset.strassen) { zustand.karteStrassen = !zustand.karteStrassen; render(); return true; }
   if (t.dataset.verkehr) { zustand.karteVerkehr = zustand.karteVerkehr === false; render(); return true; }
-  if (t.dataset.karteInfoZu) { zustand.karteWahl = null; zustand.karteVorschlag = null; kartePunkte(); infoZeigen(); seiteZeigen(); return true; }
+  if (t.dataset.karteInfoZu) { karteInfoSchliessen(); return true; }
   if (t.dataset.vollbild) { zustand.karteVoll = !zustand.karteVoll; render(); return true; }
   return false;
 });
