@@ -11,9 +11,10 @@ Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es
   Start nach dem Update lädt jedes Gerät einmal alles neu.
 - **Anhänge an Buchungen: Speicher steht, App-Code fehlt.** Der Bucket `anhaenge` (privat, PDF und Bilder bis 10 MB,
   Pfad `<familie_id>/<reise_id>/<buchung_id>/<datei>`, nur die eigene Familie) wurde am 04.12. um 16:06 UTC über die
-  Management-API angelegt (Migration `anhaenge_speicher`, Zeit laut Log), laut Thomas aus seiner Cloud-Session. Das
-  SQL steht jetzt in `supabase/aenderungen/2026-12-04-anhaenge-speicher.sql` und `schema.sql`; einen Branch der
-  Cloud-Session gibt es nicht. Offen: in der Cloud-Session nachsehen, ob dort noch nicht gepushte Arbeit liegt.
+  Management-API angelegt (Migration `anhaenge_speicher`, Zeit laut Postgres-Log), laut Thomas aus seiner
+  Cloud-Session. Das SQL steht jetzt in `supabase/aenderungen/2026-12-04-anhaenge-speicher.sql` und `schema.sql`;
+  einen Branch der Cloud-Session gibt es nicht. Offen: in der Cloud-Session nachsehen, ob dort noch nicht gepushte
+  Arbeit liegt.
 - **Rücksprung in die App nach dem Anmeldelink nicht am Handy geprüft:** gebaut und im Klicktest mit nachgebildetem
   Capacitor grün (#5); beim Test am 29.11. war die App nach dem Update noch angemeldet. Prüfen bei der nächsten Anmeldung.
 - **Zweite Person:** Konto anlegen (E-Mail, Zeile in `mitglieder` mit der Familie). E-Mail-Versand läuft seit
