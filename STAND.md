@@ -72,6 +72,9 @@ Läufe auf grün prüfen; Inhalte kommen aus dem privaten Repo (siehe README).
 
 ## Erledigt
 
+- **04.12.** Ausgeliefert: #17, #18, #19 gemergt, Läufe Prüfung, Web-Seite und App auf `main` grün; die Web-App
+  enthält den neuen Hinweistext im Ablauf, die APK im Release „neueste“ ist vom 04.12., 20:46 (UTC). Nächster Schritt:
+  Gerätetest nach `GERAETETEST.md`.
 - **04.12.** Hinweistext beim Link eines Termins im Ablauf: verweist jetzt auf „🔗 Link“ auf der Web-Seite von Gipfel &
   Gasse (in deren App ist der Knopf ausgeblendet) statt auf „Link teilen“.
 - **04.12.** Checkliste für den Gerätetest (`GERAETETEST.md`): Abgleich mit Offline-Fall, Rücksprung nach dem
