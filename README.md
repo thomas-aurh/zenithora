@@ -5,7 +5,7 @@ zum Abstimmen (Eltern stimmen ab, das Kind vergibt Sterne), für jede gewählte 
 Buchungen und Budget, dazu eine große Karte mit Ideen, Anfahrt, Klima je Monat und Rückblick.
 
 Für die Reise selbst: Countdown, Unterkunft mit Adresse und Check-in, ein Ablauf mit Uhrzeiten (kommt mit in den
-Kalender), Wetterbericht für die Reisetage (Open-Meteo, ab 16 Tage vorher), Notrufnummern je Land, Suche über die
+Kalender), Wetterbericht für die Reisetage (Open-Meteo, ab 15 Tage vorher), Notrufnummern je Land, Suche über die
 Ideen und eine Sicherung aller eigenen Daten als Datei zum Speichern und Einlesen.
 
 Mit dem Tourenplaner [Gipfel & Gasse](https://github.com/thomas-aurh/gipfel-und-gasse): Orte, Touren, eine ganze Reise

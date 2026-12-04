@@ -1,6 +1,7 @@
 # Zenithora: Stand
 
-Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es weitergeht.
+Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es weitergeht. Die offenen Prüfungen am Gerät
+sammelt [GERAETETEST.md](GERAETETEST.md).
 
 ## Offen
 
@@ -30,6 +31,9 @@ Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es
 - **Nächste Funktionen** (Vorschlag 01.12., nicht entschieden): Dokumente und Tickets an Buchungen hängen (der
   Speicher dafür steht schon, siehe oben). Später: Push-Erinnerungen, Kostenaufteilung, Teilen per Link (bräuchte
   Lesen ohne Konto).
+- **Hinweistext im Ablauf falsch:** Beim Link eines Termins sagt Zenithora „dort ‚Link teilen‘“. In Gipfel & Gasse
+  heißt der Knopf „🔗 Link“ und ist in der App ausgeblendet, nur die Web-Seite hat ihn (`src/js/25-alltag.js`, Feld
+  `a-link`). Text anpassen.
 - **Später:** Vereinigung mit Gipfel & Gasse (gemeinsames Konto für Touren und Tagebuch).
 
 ## Entscheidungen
@@ -49,8 +53,8 @@ Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es
   Fotos, Reiseziele und Gipfelbuch gibt es dort schon, Zenithora baut sie nicht nach. Übergabe als Anker mit Nutzlast
   (JSON, base64url, v 1) in beide Richtungen: `#reise-`, `#ziele-` nach Gipfel & Gasse (App: `gipfelundgasse://anker/…`),
   `#einfall-` nach Zenithora (App: `zenithora://einfall/…`). Gipfel & Gasse fragt vor dem Anlegen und legt nichts doppelt an.
-- **Wetter von Open-Meteo** (01.12.): frei, ohne Schlüssel, Abruf nur für Reisen, die in höchstens 16 Tagen beginnen
-  oder laufen, für den Ort der Idee. Verworfen: Wetter im Service Worker vorhalten (Vorhersage veraltet schnell).
+- **Wetter von Open-Meteo** (01.12.): frei, ohne Schlüssel, Abruf nur für Reisen, die in höchstens 15 Tagen beginnen
+  oder laufen (16 Vorhersagetage, heute mitgezählt), für den Ort der Idee. Verworfen: Wetter im Service Worker vorhalten (Vorhersage veraltet schnell).
 - **Ohne Claude in der App** (29.11.): Tagesplan und Vorschläge von Claude erscheinen nur, wo eine Claude-Schnittstelle
   da ist; neue Ideen kommen über das Einspeisen in Supabase.
 - **PC als installierbare Web-App statt .exe**, **Android über Capacitor** wie Gipfel & Gasse.
@@ -71,6 +75,8 @@ Läufe auf grün prüfen; Inhalte kommen aus dem privaten Repo (siehe README).
 
 ## Erledigt
 
+- **04.12.** Checkliste für den Gerätetest (`GERAETETEST.md`): Abgleich mit Offline-Fall, Rücksprung nach dem
+  Anmeldelink, Reise-Alltag, Zusammenspiel mit Gipfel & Gasse, zweite Person.
 - **04.12.** SQL des Speichers `anhaenge` ins Repo geholt (Wortlaut aus Supabase, mit den live gesetzten Regeln
   abgeglichen); Herkunft laut Thomas: seine Cloud-Session vom 04.12.
 - **04.12.** Ausgeliefert: #13, #14, #15 gemergt, Läufe Prüfung, Web-Seite und App auf `main` grün. Die Web-App enthält
