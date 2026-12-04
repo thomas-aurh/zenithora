@@ -9,13 +9,16 @@ const datei = 'file:///' + path.join(__dirname, '..', 'dist', 'Zenithora.html').
 const out = path.join(__dirname, 'out');
 fs.mkdirSync(out, { recursive: true });
 let FEHLER = 0;
+// Feste Uhr für alle Seiten: Ferien, Fristen und Termine im Test gelten so unabhängig vom Tag des Laufs.
+const JETZT = new Date('2026-12-01T10:00:00');
 const pruefe = (bed, text) => { if (!bed) { FEHLER++; console.log('FEHLER  ' + text); if (!process.env.ZT_WEITER) throw new Error('Fehlgeschlagen: ' + text); } else console.log('ok  ' + text); };
 
 (async () => {
   const b = await chromium.launch(process.env.ZT_CHROME ? { executablePath: process.env.ZT_CHROME } : {});
+  const neueSeite = async (opt) => { const s = await b.newPage(opt); await s.clock.setFixedTime(JETZT); return s; };
   const ohneNetz = (t) => /Failed to load resource|ERR_/.test(t);
   const fehler = [];
-  const p = await b.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  const p = await neueSeite({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   p.on('pageerror', (e) => fehler.push(e.message));
   p.on('console', (m) => m.type() === 'error' && !ohneNetz(m.text()) && fehler.push(m.text()));
   // Kartenbilder aus dem Netz sperren, wie auf claude.ai (eingebaute Karte); die Online-Karte prüft ein eigener Block unten
@@ -172,7 +175,7 @@ const pruefe = (bed, text) => { if (!bed) { FEHLER++; console.log('FEHLER  ' + t
   pruefe((await p.textContent('#ansicht-reisen')).includes('Noch keine Reise'), 'Reise löschen');
 
   // Handybreite dunkel
-  const h = await b.newPage({ viewport: { width: 400, height: 860 }, colorScheme: 'dark' });
+  const h = await neueSeite({ viewport: { width: 400, height: 860 }, colorScheme: 'dark' });
   h.on('pageerror', (e) => fehler.push(e.message));
   await h.goto(datei);
   pruefe((await h.evaluate(() => getComputedStyle(document.querySelector('.nav')).position)) === 'fixed', 'Handy: Menü als Leiste unten');
@@ -191,7 +194,7 @@ const pruefe = (bed, text) => { if (!bed) { FEHLER++; console.log('FEHLER  ' + t
   await h.screenshot({ path: path.join(out, 'handy-karte.png') });
 
   // Online-Karte (Mischlösung): Kartenbilder laden dürfen -> OpenStreetMap wie in Gipfel & Gasse, umschaltbar
-  const o = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  const o = await neueSeite({ viewport: { width: 1280, height: 900 } });
   o.on('pageerror', (e) => fehler.push(e.message));
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==', 'base64');
   const geladen = [];
@@ -210,7 +213,7 @@ const pruefe = (bed, text) => { if (!bed) { FEHLER++; console.log('FEHLER  ' + t
   await o.close();
 
   // Vorschläge von Claude je Ferien (Fähigkeit sample nachgebildet)
-  const v = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  const v = await neueSeite({ viewport: { width: 1280, height: 900 } });
   v.on('pageerror', (e) => fehler.push(e.message));
   await v.addInitScript(() => {
     const antwort = { ideen: [
@@ -255,7 +258,7 @@ const pruefe = (bed, text) => { if (!bed) { FEHLER++; console.log('FEHLER  ' + t
   await v.close();
 
   // Grundfunktionen 11.11.: Reise aus Ferien, Buchungshinweis, Buchung bearbeiten, Packliste als Text, Jahresbudget, Kinderansicht
-  const g = await b.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  const g = await neueSeite({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   g.on('pageerror', (e) => fehler.push(e.message));
   await g.goto(datei);
   pruefe(await g.locator('[data-zeit="weihnachten"]').count() === 0 && await g.locator('[data-zeit="pfingsten"]').count() === 1, 'Filter zeigt nur Reisezeiten mit Ideen');
@@ -302,7 +305,7 @@ const pruefe = (bed, text) => { if (!bed) { FEHLER++; console.log('FEHLER  ' + t
   await g.close();
 
   // Tagesplan: Link zu Gipfel & Gasse je Tag (sample nachgebildet), ungültige Koordinate fällt aufs Ziel zurück
-  const t = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  const t = await neueSeite({ viewport: { width: 1280, height: 900 } });
   t.on('pageerror', (e) => fehler.push(e.message));
   await t.addInitScript(() => {
     const plan = { tage: [
@@ -322,11 +325,11 @@ const pruefe = (bed, text) => { if (!bed) { FEHLER++; console.log('FEHLER  ' + t
   await t.close();
 
   // Reise-Alltag (1.12.2026): Suche, Countdown, Wetter, Unterkunft, Notfall, Ablauf, Sicherung
-  const a = await b.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  const a = await neueSeite({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   a.on('pageerror', (e) => fehler.push(e.message));
   a.on('console', (m) => m.type() === 'error' && !ohneNetz(m.text()) && fehler.push(m.text()));
   const isoTag = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  const tage = [...Array(16)].map((_, n) => { const d = new Date(); d.setDate(d.getDate() + n); return isoTag(d); });
+  const tage = [...Array(16)].map((_, n) => { const d = new Date(JETZT); d.setDate(d.getDate() + n); return isoTag(d); });
   let wetterAbrufe = 0;
   await a.route(/api\.open-meteo\.com/, (r) => {
     wetterAbrufe++;
@@ -397,7 +400,7 @@ const pruefe = (bed, text) => { if (!bed) { FEHLER++; console.log('FEHLER  ' + t
   await a.close();
 
   // Info-Feld der Karte nach unten wegziehen (Handy, 1.12.2026)
-  const w = await b.newPage({ viewport: { width: 400, height: 860 } });
+  const w = await neueSeite({ viewport: { width: 400, height: 860 } });
   w.on('pageerror', (e) => fehler.push(e.message));
   await w.route(/tile\.(openstreetmap|opentopomap)\.org/, (r) => r.abort());
   await w.goto(datei);
@@ -418,7 +421,7 @@ const pruefe = (bed, text) => { if (!bed) { FEHLER++; console.log('FEHLER  ' + t
   await w.close();
 
   // Gipfel & Gasse direkt in der App öffnen (Android-App nachgebildet, 1.12.2026)
-  const ga = await b.newPage({ viewport: { width: 400, height: 860 } });
+  const ga = await neueSeite({ viewport: { width: 400, height: 860 } });
   ga.on('pageerror', (e) => fehler.push(e.message));
   await ga.addInitScript(() => {
     window.__geoeffnet = []; window.__fenster = [];
@@ -433,7 +436,7 @@ const pruefe = (bed, text) => { if (!bed) { FEHLER++; console.log('FEHLER  ' + t
   await ga.waitForTimeout(1700);
   pruefe(String(await ga.evaluate(() => window.__fenster[0])).startsWith('https://thomas-aurh.github.io/gipfel-und-gasse/#ort-46.28000_13.88000'), 'App fehlt: nach kurzer Zeit die Web-Seite');
   await ga.close();
-  const gb = await b.newPage({ viewport: { width: 400, height: 860 }, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36' });
+  const gb = await neueSeite({ viewport: { width: 400, height: 860 }, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36' });
   gb.on('pageerror', (e) => fehler.push(e.message));
   await gb.addInitScript(() => { window.__geoeffnet = []; window.ztOeffne = (u) => window.__geoeffnet.push(u); });
   await gb.goto(datei);
@@ -446,7 +449,7 @@ const pruefe = (bed, text) => { if (!bed) { FEHLER++; console.log('FEHLER  ' + t
 
   // Zusammenspiel mit Gipfel & Gasse (1.12.2026): Reise übergeben, Merkliste als Reiseziele, Tour im Ablauf, Einfall empfangen
   const nutzlast = (u, vor) => { const i = u.indexOf(vor); return i < 0 ? null : JSON.parse(Buffer.from(u.slice(i + vor.length), 'base64url').toString('utf8')); };
-  const za = await b.newPage({ viewport: { width: 400, height: 860 } });
+  const za = await neueSeite({ viewport: { width: 400, height: 860 } });
   za.on('pageerror', (e) => fehler.push(e.message));
   await za.addInitScript(() => {
     window.__geoeffnet = []; window.__fenster = []; window.__appLinks = [];
@@ -507,7 +510,7 @@ const pruefe = (bed, text) => { if (!bed) { FEHLER++; console.log('FEHLER  ' + t
   const uw2 = await za.textContent('.unterwegs');
   pruefe(uw2.includes('5 Touren') && uw2.includes('45 km') && !uw2.includes('Testgipfel') && !uw2.includes('57 Fotos'), 'Neue Meldung ersetzt den alten Stand');
   await za.close();
-  const zb = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  const zb = await neueSeite({ viewport: { width: 1280, height: 900 } });
   zb.on('pageerror', (e) => fehler.push(e.message));
   await zb.goto(datei + '#einfall-' + einfall);
   await zb.waitForSelector('.einfall-frage');

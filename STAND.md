@@ -14,8 +14,7 @@ Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es
 - **Aus dem alten Artifact übernommen, weiter offen:** Herbstferien und Buß- und Bettag 2027 stammen aus der
   KMK-Übersicht, vor einer Buchung auf km.bayern.de prüfen. Bundes- und Hauptstraßen nur die wichtigsten (Natural
   Earth; OSM-Abruf mit `werkzeuge/strassen-bauen.js osm` steht aus). Auswahl der Bahnhöfe hat Thomas nicht
-  durchgesehen. `test/ui.js` legt Reisen in den Weihnachtsferien 2026 und im Sommer 2027 an: nach dem 8.1.2027 auf
-  spätere Termine umstellen.
+  durchgesehen.
 - **Reise-Alltag nur im Klicktest geprüft** (01.12.): Wetterbericht mit echtem Open-Meteo-Abruf, Datei einlesen am
   Handy (Dateiauswahl in der Android-App) und Anrufen über tel:-Links noch nicht auf dem Gerät ausprobiert.
 - **Zusammenspiel mit Gipfel & Gasse nur im Klicktest geprüft** (01.12.): Reise übergeben, Merkliste als Reiseziele,
@@ -68,6 +67,7 @@ Läufe auf grün prüfen; Inhalte kommen aus dem privaten Repo (siehe README).
 - **04.12.** Abgleich lädt nach Eingangszeit des Servers; abgelehnte Änderung blockiert die Warteschlange nicht mehr,
   Anzeige nennt die Art des Fehlers. Spalte per `supabase/aenderungen/2026-12-04-eingegangen.sql`. Klicktest
   `test/abgleich_test.js` mit nachgebildetem Supabase.
+- **04.12.** Klicktest mit fester Uhr (1.12.2026, `page.clock`): Ferien, Fristen und Termine darin veralten nicht mehr.
 - **01.12.** Zusammenspiel mit Gipfel & Gasse: Reise übergeben (Ziel, Unterkunft, Zeitraum für Reiseziele und
   Tagebuch), Merkliste als Reiseziele-Liste, Link einer Tour an einem Termin im Ablauf, Einfälle aus Gipfel & Gasse
   empfangen (Rückfrage, mit Koordinate); nach der Reise kommen Touren, km, Höhenmeter, Gipfel, Fotos und Tage aus
