@@ -11,8 +11,7 @@ Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es
   Capacitor grün (#5); beim Test am 29.11. war die App nach dem Update noch angemeldet. Prüfen bei der nächsten Anmeldung.
 - **Zweite Person:** Konto anlegen (E-Mail, Zeile in `mitglieder` mit der Familie). E-Mail-Versand läuft seit
   29.11. über eigenes SMTP (bis 30 Anmelde-E-Mails pro Stunde); Registrierung bleibt aus.
-- **Aus dem alten Artifact übernommen, weiter offen:** Herbstferien und Buß- und Bettag 2027 stammen aus der
-  KMK-Übersicht, vor einer Buchung auf km.bayern.de prüfen. Bundes- und Hauptstraßen nur die wichtigsten (Natural
+- **Aus dem alten Artifact übernommen, weiter offen:** Bundes- und Hauptstraßen nur die wichtigsten (Natural
   Earth; OSM-Abruf mit `werkzeuge/strassen-bauen.js osm` steht aus). Auswahl der Bahnhöfe hat Thomas nicht
   durchgesehen.
 - **Reise-Alltag nur im Klicktest geprüft** (01.12.): Wetterbericht mit echtem Open-Meteo-Abruf, Datei einlesen am
@@ -68,6 +67,9 @@ Läufe auf grün prüfen; Inhalte kommen aus dem privaten Repo (siehe README).
   Anzeige nennt die Art des Fehlers. Spalte per `supabase/aenderungen/2026-12-04-eingegangen.sql`. Klicktest
   `test/abgleich_test.js` mit nachgebildetem Supabase.
 - **04.12.** Klicktest mit fester Uhr (1.12.2026, `page.clock`): Ferien, Fristen und Termine darin veralten nicht mehr.
+- **04.12.** Ferien bis Weihnachten 2028/29 nach der amtlichen Ferienordnung (Bekanntmachung vom 7.12.2022, gilt bis
+  2029/30), gegengeprüft; Herbst und Buß- und Bettag 2027 damit bestätigt. Buß- und Bettag 2028 nur nachgerechnet.
+  Einzelne Schulen dürfen bis zu sechs Ferientage anders legen: bei der Schule nachfragen.
 - **01.12.** Zusammenspiel mit Gipfel & Gasse: Reise übergeben (Ziel, Unterkunft, Zeitraum für Reiseziele und
   Tagebuch), Merkliste als Reiseziele-Liste, Link einer Tour an einem Termin im Ablauf, Einfälle aus Gipfel & Gasse
   empfangen (Rückfrage, mit Koordinate); nach der Reise kommen Touren, km, Höhenmeter, Gipfel, Fotos und Tage aus

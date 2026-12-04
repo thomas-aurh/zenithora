@@ -1,6 +1,6 @@
 {
-  "stand": "2026-11-07",
-  "quelle": "Termine des Bayerischen Kultusministeriums (km.bayern.de, Ferien und Feiertage) und KMK-Übersicht; in der Session über die Websuche abgeglichen, weil km.bayern.de dort gesperrt war.",
+  "stand": "2026-12-04",
+  "quelle": "Ferienordnung des Bayerischen Kultusministeriums für die Schuljahre 2024/25 bis 2029/30 (Bekanntmachung vom 7.12.2022, BayMBl. 2022 Nr. 747, gesetze-bayern.de), gegengeprüft mit kalenderpedia.de. Buß- und Bettag (unterrichtsfrei nach Art. 4 Nr. 3 Feiertagsgesetz) steht nicht in der Ferienordnung: Mittwoch vor dem 23. November.",
   "ferien": [
     {
       "id": "bub-2026",
@@ -64,6 +64,57 @@
       "name": "Weihnachtsferien",
       "von": "2027-12-24",
       "bis": "2028-01-07",
+      "zeit": "weihnachten"
+    },
+    {
+      "id": "winter-2028",
+      "name": "Frühjahrsferien",
+      "von": "2028-02-28",
+      "bis": "2028-03-03",
+      "zeit": "fasching"
+    },
+    {
+      "id": "ostern-2028",
+      "name": "Osterferien",
+      "von": "2028-04-10",
+      "bis": "2028-04-21",
+      "zeit": "ostern"
+    },
+    {
+      "id": "pfingsten-2028",
+      "name": "Pfingstferien",
+      "von": "2028-06-06",
+      "bis": "2028-06-16",
+      "zeit": "pfingsten",
+      "hinweis": "Pfingstsonntag ist der 4. Juni, die Ferien beginnen erst am Dienstag nach Pfingsten. Anfang Juni haben die meisten Bergbahnen geöffnet, höhere Hütten teils erst Mitte Juni: vorher beim Betreiber nachsehen."
+    },
+    {
+      "id": "sommer-2028",
+      "name": "Sommerferien",
+      "von": "2028-07-31",
+      "bis": "2028-09-11",
+      "zeit": "sommer",
+      "hinweis": "Italien ist um Ferragosto (15. August) voll, Frankreich den ganzen August. In der Schweiz beginnt die Schule Mitte August, dann wird es dort ruhiger."
+    },
+    {
+      "id": "herbst-2028",
+      "name": "Herbstferien (Allerheiligen)",
+      "von": "2028-10-30",
+      "bis": "2028-11-03",
+      "zeit": "allerheiligen",
+      "hinweis": "Kurze Tage, viele Bergbahnen sind in Revision. Gut für Städte, Museen und Thermen."
+    },
+    {
+      "id": "bub-2028",
+      "name": "Buß- und Bettag",
+      "von": "2028-11-22",
+      "bis": "2028-11-22"
+    },
+    {
+      "id": "weihnachten-2028",
+      "name": "Weihnachtsferien",
+      "von": "2028-12-23",
+      "bis": "2029-01-05",
       "zeit": "weihnachten"
     }
   ]
