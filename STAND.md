@@ -31,9 +31,6 @@ sammelt [GERAETETEST.md](GERAETETEST.md).
 - **Nächste Funktionen** (Vorschlag 01.12., nicht entschieden): Dokumente und Tickets an Buchungen hängen (der
   Speicher dafür steht schon, siehe oben). Später: Push-Erinnerungen, Kostenaufteilung, Teilen per Link (bräuchte
   Lesen ohne Konto).
-- **Hinweistext im Ablauf falsch:** Beim Link eines Termins sagt Zenithora „dort ‚Link teilen‘“. In Gipfel & Gasse
-  heißt der Knopf „🔗 Link“ und ist in der App ausgeblendet, nur die Web-Seite hat ihn (`src/js/25-alltag.js`, Feld
-  `a-link`). Text anpassen.
 - **Später:** Vereinigung mit Gipfel & Gasse (gemeinsames Konto für Touren und Tagebuch).
 
 ## Entscheidungen
@@ -75,6 +72,8 @@ Läufe auf grün prüfen; Inhalte kommen aus dem privaten Repo (siehe README).
 
 ## Erledigt
 
+- **04.12.** Hinweistext beim Link eines Termins im Ablauf: verweist jetzt auf „🔗 Link“ auf der Web-Seite von Gipfel &
+  Gasse (in deren App ist der Knopf ausgeblendet) statt auf „Link teilen“.
 - **04.12.** Checkliste für den Gerätetest (`GERAETETEST.md`): Abgleich mit Offline-Fall, Rücksprung nach dem
   Anmeldelink, Reise-Alltag, Zusammenspiel mit Gipfel & Gasse, zweite Person.
 - **04.12.** SQL des Speichers `anhaenge` ins Repo geholt (Wortlaut aus Supabase, mit den live gesetzten Regeln
