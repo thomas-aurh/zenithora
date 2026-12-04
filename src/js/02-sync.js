@@ -1,8 +1,10 @@
 /* Abgleich mit Supabase: Speicherart „supabase“ hinter abo/setze/aendere/weg (00-kern.js).
    Jede Änderung geht sofort in eine Kopie im Gerät (Anzeige) und in eine Warteschlange; online wird sie an die
    Datenbankfunktion dok_schreiben geschickt, sonst beim nächsten Netz. Konflikte: Zeit der Änderung auf dem Gerät,
-   „aendern“ wird tief zusammengeführt, „loeschen“ setzt geloescht. Die reinen Teile (oben) laufen auch in Node
-   (test/sync_test.js). */
+   „aendern“ wird tief zusammengeführt, „loeschen“ setzt geloescht. Nachgeladen wird nach der Zeit des Servers
+   (eingegangen), nicht nach der Gerätezeit: eine offline gemachte Änderung kommt später an, als ihre Zeit sagt.
+   Lehnt der Server eine Änderung ab, wird sie zur Seite gelegt, damit die übrigen ankommen. Die reinen Teile (oben)
+   laufen auch in Node (test/sync_test.js). */
 
 /* ---------- reine Teile ---------- */
 function istObjekt(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
@@ -45,10 +47,31 @@ function wsAbarbeiten(ws, senden) {
   }
   return weiter();
 }
-if (typeof module !== 'undefined' && module.exports) module.exports = { zusammenfuehren: zusammenfuehren, dokAnwenden: dokAnwenden, zeileAnwenden: zeileAnwenden, sichtbar: sichtbar, wsAbarbeiten: wsAbarbeiten };
+// Höchste Eingangszeit der Zeilen (Zeit des Servers); ohne eingegangen bleibt der alte Stand
+function neuerStand(stand, zeilen) {
+  zeilen.forEach(function (z) { if (z.eingegangen && zeitWert(z.eingegangen) > zeitWert(stand)) stand = z.eingegangen; });
+  return stand;
+}
+// Ab wann nachladen: zwei Minuten vor dem Stand. Zeilen aus Schreibvorgängen, die früher begonnen, aber später
+// abgeschlossen haben, tragen eine etwas ältere Eingangszeit; doppelt geladene Zeilen schaden nicht.
+var NACHLADEN_VORLAUF_MS = 2 * 60 * 1000;
+function nachladenAb(stand) { var t = zeitWert(stand); return t ? new Date(t - NACHLADEN_VORLAUF_MS).toISOString() : null; }
+// Art eines Fehlers beim Senden (Antwort von supabase-js: { error, status }):
+// netz | anmeldung | konto | server (später noch einmal) oder abgelehnt (der Server will diese Änderung nicht)
+function fehlerArt(r) {
+  var st = (r && r.status) || 0, err = (r && r.error) || {}, code = String(err.code || '');
+  if (st === 401 || /^PGRST30/.test(code) || /jwt/i.test(err.message || '')) return 'anmeldung';
+  if (st === 403 || code === '42501') return 'konto';
+  if (!st) return 'netz';
+  if (st === 408 || st === 429 || st >= 500) return 'server';
+  if (st >= 400) return 'abgelehnt';
+  return 'server';
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = { zusammenfuehren: zusammenfuehren, dokAnwenden: dokAnwenden, zeileAnwenden: zeileAnwenden, sichtbar: sichtbar, wsAbarbeiten: wsAbarbeiten, neuerStand: neuerStand, nachladenAb: nachladenAb, fehlerArt: fehlerArt };
 
 /* ---------- Netz und Kopie im Gerät (nur im Browser) ---------- */
-var SB = { client: null, sitzung: null, familie: null, kopie: {}, ws: [], abos: {}, kanal: null, sendet: false, stand: null, fehler: null, geladen: false };
+var SB = { client: null, sitzung: null, familie: null, kopie: {}, ws: [], abgelehnt: [], abos: {}, kanal: null, sendet: false, stand: null, fehler: null, geladen: false };
+var SB_SPALTEN = 'pfad,id,daten,geaendert,geloescht,eingegangen';
 function sbLies(k, def) { try { var v = localStorage.getItem('zt:sb:' + k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
 function sbSchreib(k, v) { try { localStorage.setItem('zt:sb:' + k, JSON.stringify(v)); } catch (e) {} }
 function sbBereit() { return typeof window !== 'undefined' && !window.claude && !!window.supabase && !!(D.dienst && D.dienst.url && D.dienst.anonKey); }
@@ -74,22 +97,43 @@ function sbSenden() {
   SB.sendet = true;
   wsAbarbeiten(SB.ws, function (e) {
     return SB.client.rpc('dok_schreiben', { p_pfad: e.pfad, p_id: e.id, p_daten: e.daten, p_art: e.art, p_zeit: e.zeit }).then(function (r) {
-      if (r.error) { SB.fehler = r.error; throw r.error; }
+      if (r.error) {
+        var art = fehlerArt(r);
+        if (art === 'abgelehnt') { sbAbgelehnt(e, r.error); return; }
+        SB.fehler = { art: art, message: r.error.message || '' }; throw SB.fehler;
+      }
       if (r.data) { SB.kopie[e.pfad] = zeileAnwenden(SB.kopie[e.pfad] || {}, r.data); }
       SB.ws = SB.ws.filter(function (x) { return x !== e; });
       SB.fehler = null;
-    });
+    }, function (err) { SB.fehler = { art: 'netz', message: String((err && err.message) || err) }; throw SB.fehler; });
   }).then(function () {
     SB.sendet = false;
     sbKopieSichern();
-    // Fehler: in 20 s noch einmal (Netz weg, Sitzung abgelaufen); die Einträge bleiben in der Warteschlange
-    if (SB.ws.length && SB.fehler) setTimeout(sbSenden, 20000);
+    // Fehler: in 20 s noch einmal (Netz weg, Sitzung abgelaufen, Server gestört); die Einträge bleiben in der Warteschlange
+    if (SB.ws.length && SB.fehler && SB.fehler.art !== 'konto') setTimeout(sbSenden, 20000);
   });
+}
+// Vom Server abgelehnte Änderung: aus der Warteschlange nehmen und merken, den Stand des Servers für dieses Dokument
+// holen (die Kopie im Gerät zeigt sonst weiter die abgelehnte Fassung)
+function sbAbgelehnt(e, err) {
+  SB.ws = SB.ws.filter(function (x) { return x !== e; });
+  SB.abgelehnt = SB.abgelehnt.concat([{ pfad: e.pfad, id: e.id, art: e.art, zeit: e.zeit, grund: String(err.message || err.code || 'abgelehnt'), am: new Date().toISOString() }]).slice(-20);
+  sbSchreib('abgelehnt', SB.abgelehnt);
+  melde('Der Server hat eine Änderung abgelehnt (' + String(err.message || 'ohne Grund').slice(0, 120) + '). Es gilt der Stand vom Server.');
+  if (SB.ws.some(function (x) { return x.pfad === e.pfad && x.id === e.id; })) return;
+  var samm = Object.assign({}, SB.kopie[e.pfad] || {}); delete samm[e.id]; SB.kopie[e.pfad] = samm;
+  sbKopieSichern(); sbMelden(e.pfad);
+  SB.client.from('dokumente').select(SB_SPALTEN).eq('pfad', e.pfad).eq('id', e.id).maybeSingle().then(function (r) {
+    if (r.error || !r.data) return;
+    SB.kopie[e.pfad] = zeileAnwenden(SB.kopie[e.pfad] || {}, r.data);
+    sbKopieSichern(); sbMelden(e.pfad);
+  }, function () {});
 }
 function sbZeilen(zeilen) {
   var geaendert = {};
-  zeilen.forEach(function (z) { SB.kopie[z.pfad] = zeileAnwenden(SB.kopie[z.pfad] || {}, z); geaendert[z.pfad] = true; if (!SB.stand || zeitWert(z.geaendert) > zeitWert(SB.stand)) SB.stand = z.geaendert; });
-  sbSchreib('stand', SB.stand);
+  zeilen.forEach(function (z) { SB.kopie[z.pfad] = zeileAnwenden(SB.kopie[z.pfad] || {}, z); geaendert[z.pfad] = true; });
+  SB.stand = neuerStand(SB.stand, zeilen);
+  sbSchreib('eingang', SB.stand);
   sbKopieSichern();
   Object.keys(geaendert).forEach(sbMelden);
 }
@@ -105,7 +149,7 @@ function sbLaden() {
   return c.from('mitglieder').select('familie_id,user_id,name').then(function (r) {
     if (r.error) throw r.error;
     var ich = (r.data || []).filter(function (m) { return m.user_id === SB.sitzung.user.id; })[0];
-    if (!ich) { SB.fehler = { message: 'Dieses Konto gehört zu keiner Familie.' }; throw SB.fehler; }
+    if (!ich) { SB.fehler = { art: 'konto', message: 'Dieses Konto gehört zu keiner Familie.' }; throw SB.fehler; }
     SB.familie = ich.familie_id;
     (r.data || []).forEach(function (m) { S.namen[m.user_id] = m.name || 'jemand'; });
     sbSchreib('familie', { id: SB.familie, namen: S.namen });
@@ -113,8 +157,8 @@ function sbLaden() {
   }).then(function (r) {
     if (r.error) throw r.error;
     sbInhalte(r.data || []);
-    var q = c.from('dokumente').select('pfad,id,daten,geaendert,geloescht').order('geaendert');
-    if (SB.stand) q = q.gt('geaendert', SB.stand);
+    var q = c.from('dokumente').select(SB_SPALTEN).order('eingegangen');
+    if (SB.stand) q = q.gt('eingegangen', nachladenAb(SB.stand));
     return q;
   }).then(function (r) {
     if (r.error) throw r.error;
@@ -140,8 +184,8 @@ function sbAngemeldet(sitzung) {
 }
 // Abmelden: Kopie im Gerät löschen (sonst sähe ein anderes Konto die alten Daten)
 function sbVergessen(ganz) {
-  ['dok', 'ws', 'inhalte', 'stand', 'familie'].forEach(function (k) { try { localStorage.removeItem('zt:sb:' + k); } catch (e) {} });
-  SB.kopie = {}; SB.ws = []; SB.stand = null; SB.familie = null; SB.geladen = false;
+  ['dok', 'ws', 'inhalte', 'stand', 'eingang', 'familie', 'abgelehnt'].forEach(function (k) { try { localStorage.removeItem('zt:sb:' + k); } catch (e) {} });
+  SB.kopie = {}; SB.ws = []; SB.abgelehnt = []; SB.stand = null; SB.familie = null; SB.geladen = false;
   if (SB.kanal) { SB.client.removeChannel(SB.kanal); SB.kanal = null; }
   if (ganz) { SB.sitzung = null; S.ich = 'ich'; S.user = null; }
   inhalteAnwenden(null);
@@ -152,7 +196,9 @@ function sbStart() {
   SB.client = window.supabase.createClient(D.dienst.url, D.dienst.anonKey, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'zt:sb:auth' }
   });
-  SB.kopie = sbLies('dok', {}); SB.ws = sbLies('ws', []); SB.stand = sbLies('stand', null);
+  // Stand nach Eingangszeit (eingang); ein alter Stand nach Gerätezeit (stand) gilt nicht mehr, dann einmal alles laden
+  SB.kopie = sbLies('dok', {}); SB.ws = sbLies('ws', []); SB.abgelehnt = sbLies('abgelehnt', []); SB.stand = sbLies('eingang', null);
+  try { localStorage.removeItem('zt:sb:stand'); } catch (e) {}
   var fam = sbLies('familie', null); if (fam) { SB.familie = fam.id; S.namen = fam.namen || {}; }
   var inh = sbLies('inhalte', null); if (inh) inhalteAnwenden(inh);
   SB.client.auth.onAuthStateChange(function (ereignis, sitzung) {
@@ -169,13 +215,21 @@ function sbStatus() {
   var el = typeof document !== 'undefined' && document.getElementById('sync-status');
   if (!el) return;
   var offline = typeof navigator !== 'undefined' && navigator.onLine === false;
-  var text = '', art = '';
+  var text = '', art = '', titel = '';
+  var abgelehnt = SB.abgelehnt.filter(function (a) { return Date.now() - zeitWert(a.am) < 7 * 864e5; });
   if (S.art !== 'supabase' || !SB.sitzung) text = '';
   else if (offline) { text = 'offline' + (SB.stand ? ', Stand vom ' + datumLang(String(SB.stand).slice(0, 10)) : '') + (SB.ws.length ? ' · ' + SB.ws.length + ' Änderung' + (SB.ws.length > 1 ? 'en warten' : ' wartet') : ''); art = 'aus'; }
-  else if (SB.fehler) { text = 'Server antwortet nicht' + (SB.ws.length ? ' · ' + SB.ws.length + ' warten' : ''); art = 'fehler'; }
+  else if (SB.fehler) {
+    text = ({ netz: 'Server nicht erreichbar', anmeldung: 'Anmeldung abgelaufen', konto: 'Konto ohne Familie', server: 'Server gestört' })[SB.fehler.art] || 'Server antwortet nicht';
+    text += SB.ws.length ? ' · ' + SB.ws.length + ' warten' : ''; art = 'fehler'; titel = SB.fehler.message || '';
+  }
   else if (SB.ws.length) { text = SB.ws.length + ' Änderung' + (SB.ws.length > 1 ? 'en werden' : ' wird') + ' gesendet'; art = 'sendet'; }
   else if (SB.geladen) { text = 'abgeglichen'; art = 'ok'; }
-  el.textContent = text; el.hidden = !text; el.className = 'sync-status ' + art;
+  if (text && abgelehnt.length) {
+    text += ' · ' + abgelehnt.length + ' abgelehnt';
+    titel = (titel ? titel + '\n' : '') + abgelehnt.map(function (a) { return a.pfad + '/' + a.id + ': ' + a.grund; }).join('\n');
+  }
+  el.textContent = text; el.hidden = !text; el.className = 'sync-status ' + art; el.title = titel;
 }
 if (typeof window !== 'undefined') {
   window.addEventListener('online', function () { sbStatus(); if (SB.sitzung && !SB.geladen) sbLaden().catch(function () {}); else sbSenden(); });

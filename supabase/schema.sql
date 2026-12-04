@@ -23,9 +23,13 @@ create table public.dokumente (
   geaendert timestamptz not null default now(),
   geaendert_von uuid,
   geloescht boolean not null default false,
+  -- Zeit des Servers, zu der die Zeile zuletzt geschrieben wurde. Die App lädt nach dieser Zeit nach, nicht nach
+  -- geaendert: eine offline gemachte Änderung kommt später an, als ihr geaendert sagt.
+  eingegangen timestamptz not null default now(),
   primary key (familie_id, pfad, id)
 );
 create index dokumente_seit on public.dokumente (familie_id, geaendert);
+create index dokumente_eingang on public.dokumente (familie_id, eingegangen);
 
 create table public.inhalte (
   familie_id uuid not null references public.familien(id) on delete cascade,
@@ -72,10 +76,10 @@ begin
   if found and alt.geaendert > p_zeit then
     return alt; -- neuere Fassung liegt schon da
   end if;
-  insert into public.dokumente as d (familie_id, pfad, id, daten, geaendert, geaendert_von, geloescht)
+  insert into public.dokumente as d (familie_id, pfad, id, daten, geaendert, geaendert_von, geloescht, eingegangen)
   values (fam, p_pfad, p_id,
           case when p_art = 'loeschen' then '{}'::jsonb else coalesce(p_daten, '{}'::jsonb) end,
-          p_zeit, auth.uid(), p_art = 'loeschen')
+          p_zeit, auth.uid(), p_art = 'loeschen', now())
   on conflict (familie_id, pfad, id) do update set
     daten = case
       when p_art = 'loeschen' then '{}'::jsonb
@@ -83,7 +87,8 @@ begin
       else coalesce(p_daten, '{}'::jsonb) end,
     geaendert = p_zeit,
     geaendert_von = auth.uid(),
-    geloescht = p_art = 'loeschen'
+    geloescht = p_art = 'loeschen',
+    eingegangen = now()
   returning * into neu;
   return neu;
 end $$;

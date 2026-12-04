@@ -7,7 +7,7 @@
   "scripts": {
     "bauen": "node build.js",
     "pruefen": "sh pruefen.sh",
-    "klicktest": "node build.js --beispiel && node test/ui.js && node build.js && node test/anmeldung_test.js && node test/deeplink_test.js",
+    "klicktest": "node build.js --beispiel && node test/ui.js && node build.js && node test/anmeldung_test.js && node test/deeplink_test.js && node test/abgleich_test.js",
     "web": "node build.js && mkdir -p www && cp dist/Zenithora.html www/index.html",
     "sync": "npm run web && npx cap sync android"
   },

@@ -28,6 +28,12 @@ Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es
 
 ## Entscheidungen
 
+- **Nachladen nach Eingangszeit des Servers** (04.12.): `dokumente.eingegangen` (Server, `now()`) statt `geaendert`
+  (Gerätezeit). Sonst fehlte einem Gerät eine Änderung, die ein anderes offline gemacht und später hochgeladen hat.
+  Zwei Minuten Vorlauf, doppelt geladene Zeilen schaden nicht. Konflikte entscheidet weiter `geaendert`.
+- **Abgelehnte Änderung zur Seite legen** (04.12.): Lehnt der Server eine Änderung ab (4xx außer 401/403/408/429),
+  kommt sie aus der Warteschlange, die Anzeige nennt sie („1 abgelehnt“, Grund im Tooltip), es gilt der Stand vom
+  Server. Netz, Anmeldung, Konto und Serverstörung halten die Warteschlange an wie bisher.
 - **Öffentliches Repo ohne Familieninhalte** (29.11.): Ideen, Profil, Vorlagen und Klima je Idee liegen in Supabase,
   nicht hier. Sperrliste nur als Geheimnis bzw. lokale Datei.
 - **Gipfel & Gasse per eigenem Link-Schema** (01.12.): `gipfelundgasse://ort/…` statt App-Links auf die https-Adresse;
@@ -59,6 +65,9 @@ Läufe auf grün prüfen; Inhalte kommen aus dem privaten Repo (siehe README).
 
 ## Erledigt
 
+- **04.12.** Abgleich lädt nach Eingangszeit des Servers; abgelehnte Änderung blockiert die Warteschlange nicht mehr,
+  Anzeige nennt die Art des Fehlers. Spalte per `supabase/aenderungen/2026-12-04-eingegangen.sql`. Klicktest
+  `test/abgleich_test.js` mit nachgebildetem Supabase.
 - **01.12.** Zusammenspiel mit Gipfel & Gasse: Reise übergeben (Ziel, Unterkunft, Zeitraum für Reiseziele und
   Tagebuch), Merkliste als Reiseziele-Liste, Link einer Tour an einem Termin im Ablauf, Einfälle aus Gipfel & Gasse
   empfangen (Rückfrage, mit Koordinate); nach der Reise kommen Touren, km, Höhenmeter, Gipfel, Fotos und Tage aus

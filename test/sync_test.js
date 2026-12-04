@@ -46,5 +46,40 @@ const fall = (name, fn) => Promise.resolve().then(fn).then(() => { n++; console.
     assert.deepStrictEqual(gesendet, [1, 2, 3]);
     assert.deepStrictEqual(rest2, []);
   });
+  await fall('Nachladen nach Eingangszeit: offline gemachte Änderung eines anderen Geräts geht nicht verloren', () => {
+    // PC hat um 11:00 selbst geschrieben (Eingang 11:00); Handy ändert offline um 10:00, lädt um 12:00 hoch
+    let stand = s.neuerStand(null, [{ pfad: 'reisen', id: 'r1', geaendert: '2027-01-01T11:00:00Z', eingegangen: '2027-01-01T11:00:01Z' }]);
+    const handy = { pfad: 'reisen', id: 'r2', daten: { titel: 'vom Handy' }, geaendert: '2027-01-01T10:00:00Z', eingegangen: '2027-01-01T12:00:00Z', geloescht: false };
+    const ab = s.nachladenAb(stand);
+    assert.ok(handy.eingegangen > ab, 'Abfrage gt eingegangen findet die Zeile vom Handy');
+    assert.ok(!(handy.geaendert > stand), 'nach Gerätezeit wäre sie verloren gegangen');
+    stand = s.neuerStand(stand, [handy]);
+    assert.strictEqual(stand, '2027-01-01T12:00:00Z');
+  });
+  await fall('Nachladen beginnt zwei Minuten vor dem Stand, ohne Stand alles', () => {
+    assert.strictEqual(s.nachladenAb('2027-01-01T12:00:00+00:00'), '2027-01-01T11:58:00.000Z');
+    assert.strictEqual(s.nachladenAb(null), null);
+    assert.strictEqual(s.neuerStand('2027-01-01T12:00:00Z', [{ geaendert: '2027-02-01T00:00:00Z' }]), '2027-01-01T12:00:00Z');
+  });
+  await fall('Fehlerarten: Netz, Anmeldung, Konto, Server bleiben in der Warteschlange, Ablehnung nicht', () => {
+    assert.strictEqual(s.fehlerArt({ status: 0, error: { message: 'TypeError: Failed to fetch' } }), 'netz');
+    assert.strictEqual(s.fehlerArt({ status: 401, error: { message: 'JWT expired', code: 'PGRST301' } }), 'anmeldung');
+    assert.strictEqual(s.fehlerArt({ status: 403, error: { message: 'kein Mitglied einer Familie', code: '42501' } }), 'konto');
+    assert.strictEqual(s.fehlerArt({ status: 503, error: { message: 'Service Unavailable' } }), 'server');
+    assert.strictEqual(s.fehlerArt({ status: 429, error: { message: 'Too Many Requests' } }), 'server');
+    assert.strictEqual(s.fehlerArt({ status: 400, error: { message: 'unbekannte Art x', code: 'P0001' } }), 'abgelehnt');
+  });
+  await fall('abgelehnter Eintrag hält die Warteschlange nicht auf', async () => {
+    const gesendet = [], abgelehnt = [];
+    const antwort = { 2: { status: 400, error: { message: 'unbekannte Art x' } } };
+    const rest = await s.wsAbarbeiten([{ id: 1 }, { id: 2 }, { id: 3 }], (e) => {
+      const r = antwort[e.id] || { status: 200, data: {} };
+      if (r.error) { if (s.fehlerArt(r) === 'abgelehnt') { abgelehnt.push(e.id); return; } return Promise.reject(r.error); }
+      gesendet.push(e.id);
+    });
+    assert.deepStrictEqual(gesendet, [1, 3]);
+    assert.deepStrictEqual(abgelehnt, [2]);
+    assert.deepStrictEqual(rest, []);
+  });
   console.log('Abgleich: ' + n + ' Fälle in Ordnung');
 })();
