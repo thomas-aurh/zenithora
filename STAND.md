@@ -5,6 +5,9 @@ sammelt [GERAETETEST.md](GERAETETEST.md).
 
 ## Offen
 
+- **Gerätetest steht aus** (04.12.): Checkliste in `GERAETETEST.md`, deckt die Punkte „Abgleich zwischen zwei
+  Geräten“, „Rücksprung nach dem Anmeldelink“, „Reise-Alltag“ und „Zusammenspiel mit Gipfel & Gasse“ unten ab. Thomas
+  konnte ihn am 04.12. nicht machen; noch kein Termin.
 - **Abgleich zwischen zwei Geräten nicht geprüft:** Anmeldung am PC (Web-App) und am Handy (APK) geht, Stand
   29.11.2026. Offen: auf einem Gerät abhaken und auf dem anderen sehen, dazu einmal offline am Handy ändern und
   danach am PC öffnen (Nachladen nach Eingangszeit, #14). Danach in `dokumente` die Spalten `geaendert` und
@@ -28,6 +31,16 @@ sammelt [GERAETETEST.md](GERAETETEST.md).
 - **Zusammenspiel mit Gipfel & Gasse nur im Klicktest geprüft** (01.12.): Reise übergeben, Merkliste als Reiseziele,
   Tour im Ablauf, Einfall und Rückblick empfangen am Pixel ausprobieren; braucht den Bau von Gipfel & Gasse mit
   Übergabe.
+- **Kleinere Funde aus der Durchsicht vom 04.12.** (nur aus dem Code, nicht begonnen):
+  - Ist der Speicher im Gerät voll, gehen die Kopie und wartende Änderungen beim nächsten Start ohne Hinweis verloren:
+    `sbSchreib` (`src/js/02-sync.js`) und `lokalSchreib` (`src/js/00-kern.js`) verschlucken den Fehler. Einmal melden.
+  - Ein Rückblick-Link aus Gipfel & Gasse wird nach fester Zeit (8 s) verworfen, wenn die Reise noch nicht geladen ist
+    (`src/js/97-uebergabe.js`); bei kaltem Start mit langsamer Anmeldung kommt dann „Die Reise aus Gipfel & Gasse gibt es
+    in Zenithora nicht (mehr).“ Besser warten, bis der Abgleich geladen hat. Nicht nachgestellt.
+  - `sbLaden` holt beim ersten Laden (ohne Stand im Gerät) alle Zeilen in einer Abfrage ohne Seiten; Supabase begrenzt
+    die Zeilen je Abfrage (Projekteinstellung „Max Rows“, Wert nicht nachgesehen). Bei 4 Zeilen (04.12.) kein Thema,
+    bei vielen Reisen mit Listen später prüfen.
+  - Erinnerung an die Sicherung („letzte Sicherung vor N Tagen“) wäre ein kleiner Zusatz.
 - **Nächste Funktionen** (Vorschlag 01.12., nicht entschieden): Dokumente und Tickets an Buchungen hängen (der
   Speicher dafür steht schon, siehe oben). Später: Push-Erinnerungen, Kostenaufteilung, Teilen per Link (bräuchte
   Lesen ohne Konto).
