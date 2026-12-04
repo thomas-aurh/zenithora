@@ -12,8 +12,12 @@ Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es
 - **Speicher `anhaenge` in Supabase ohne Gegenstück im Repo:** Migration `anhaenge_speicher` (04.12., 16:06, nicht
   aus dieser Session) legt einen privaten Bucket für Anhänge an Buchungen an (PDF und Bilder bis 10 MB, Pfad
   `<familie_id>/<reise_id>/<buchung_id>/<datei>`, Lesen, Hochladen und Löschen nur für die eigene Familie). Im Repo
-  gibt es dazu weder SQL noch Code noch PR. Klären, woher sie stammt; das SQL nach `supabase/aenderungen/` und
-  `schema.sql` holen, falls die Funktion kommt.
+  gibt es dazu weder SQL noch Code noch PR. Herkunft eingegrenzt (04.12.): Die Migration kam über die
+  Management-API von Supabase (Log: „apply sql from post body“, Name in `schema_migrations`), also über ein
+  Claude-Werkzeug für Supabase, nicht über den SQL-Editor im Dashboard. Keine Code-Session auf dem PC hat sie angelegt
+  (alle Verläufe durchsucht, auch archivierte); um 16:06 UTC gab es keine Aktivität im Repo. Bleibt: ein Chat in
+  claude.ai oder in der App am Handy, oder eine Cloud-Session. Der Bucket ist leer. Thomas fragen; das SQL nach
+  `supabase/aenderungen/` und `schema.sql` holen, falls die Funktion kommt.
 - **Rücksprung in die App nach dem Anmeldelink nicht am Handy geprüft:** gebaut und im Klicktest mit nachgebildetem
   Capacitor grün (#5); beim Test am 29.11. war die App nach dem Update noch angemeldet. Prüfen bei der nächsten Anmeldung.
 - **Zweite Person:** Konto anlegen (E-Mail, Zeile in `mitglieder` mit der Familie). E-Mail-Versand läuft seit
