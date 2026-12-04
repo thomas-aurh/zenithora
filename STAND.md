@@ -1,6 +1,7 @@
 # Zenithora: Stand
 
-Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es weitergeht.
+Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es weitergeht. Die offenen Prüfungen am Gerät
+sammelt [GERAETETEST.md](GERAETETEST.md).
 
 ## Offen
 
@@ -71,6 +72,8 @@ Läufe auf grün prüfen; Inhalte kommen aus dem privaten Repo (siehe README).
 
 ## Erledigt
 
+- **04.12.** Checkliste für den Gerätetest (`GERAETETEST.md`): Abgleich mit Offline-Fall, Rücksprung nach dem
+  Anmeldelink, Reise-Alltag, Zusammenspiel mit Gipfel & Gasse, zweite Person.
 - **04.12.** SQL des Speichers `anhaenge` ins Repo geholt (Wortlaut aus Supabase, mit den live gesetzten Regeln
   abgeglichen); Herkunft laut Thomas: seine Cloud-Session vom 04.12.
 - **04.12.** Ausgeliefert: #13, #14, #15 gemergt, Läufe Prüfung, Web-Seite und App auf `main` grün. Die Web-App enthält
