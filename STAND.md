@@ -35,10 +35,11 @@ sammelt [GERAETETEST.md](GERAETETEST.md).
   - Ist der Speicher im Gerät voll, gehen die Kopie und wartende Änderungen beim nächsten Start ohne Hinweis verloren:
     `sbSchreib` (`src/js/02-sync.js`) und `lokalSchreib` (`src/js/00-kern.js`) verschlucken den Fehler. Einmal melden.
   - Ein Rückblick-Link aus Gipfel & Gasse wird nach fester Zeit (8 s) verworfen, wenn die Reise noch nicht geladen ist
-    (`src/js/97-uebergabe.js`); bei kaltem Start mit langsamer Anmeldung kommt dann „Reise gibt es nicht (mehr)“.
-    Besser warten, bis der Abgleich geladen hat. Nicht nachgestellt.
-  - Das Nachladen in `sbLaden` holt alle Zeilen in einer Abfrage ohne Seiten; Supabase liefert in der Voreinstellung
-    höchstens 1000 Zeilen je Abfrage. Bei 4 Zeilen (04.12.) kein Thema, bei vielen Reisen mit Listen später prüfen.
+    (`src/js/97-uebergabe.js`); bei kaltem Start mit langsamer Anmeldung kommt dann „Die Reise aus Gipfel & Gasse gibt es
+    in Zenithora nicht (mehr).“ Besser warten, bis der Abgleich geladen hat. Nicht nachgestellt.
+  - `sbLaden` holt beim ersten Laden (ohne Stand im Gerät) alle Zeilen in einer Abfrage ohne Seiten; Supabase begrenzt
+    die Zeilen je Abfrage (Projekteinstellung „Max Rows“, Wert nicht nachgesehen). Bei 4 Zeilen (04.12.) kein Thema,
+    bei vielen Reisen mit Listen später prüfen.
   - Erinnerung an die Sicherung („letzte Sicherung vor N Tagen“) wäre ein kleiner Zusatz.
 - **Nächste Funktionen** (Vorschlag 01.12., nicht entschieden): Dokumente und Tickets an Buchungen hängen (der
   Speicher dafür steht schon, siehe oben). Später: Push-Erinnerungen, Kostenaufteilung, Teilen per Link (bräuchte
