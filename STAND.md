@@ -9,15 +9,12 @@ Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es
   danach am PC öffnen (Nachladen nach Eingangszeit, #14). Danach in `dokumente` die Spalten `geaendert` und
   `eingegangen` ansehen (bis 04.12. hat noch kein Gerät geschrieben: 4 Zeilen, alle aus dem Umzug). Beim ersten
   Start nach dem Update lädt jedes Gerät einmal alles neu.
-- **Speicher `anhaenge` in Supabase ohne Gegenstück im Repo:** Migration `anhaenge_speicher` (04.12., 16:06, nicht
-  aus dieser Session) legt einen privaten Bucket für Anhänge an Buchungen an (PDF und Bilder bis 10 MB, Pfad
-  `<familie_id>/<reise_id>/<buchung_id>/<datei>`, Lesen, Hochladen und Löschen nur für die eigene Familie). Im Repo
-  gibt es dazu weder SQL noch Code noch PR. Herkunft eingegrenzt (04.12.): Die Migration kam über die
-  Management-API von Supabase (Log: „apply sql from post body“, Name in `schema_migrations`), also über ein
-  Claude-Werkzeug für Supabase, nicht über den SQL-Editor im Dashboard. Keine Code-Session auf dem PC hat sie angelegt
-  (alle Verläufe durchsucht, auch archivierte); um 16:06 UTC gab es keine Aktivität im Repo. Bleibt: ein Chat in
-  claude.ai oder in der App am Handy, oder eine Cloud-Session. Der Bucket ist leer. Thomas fragen; das SQL nach
-  `supabase/aenderungen/` und `schema.sql` holen, falls die Funktion kommt.
+- **Anhänge an Buchungen: Speicher steht, App-Code fehlt.** Der Bucket `anhaenge` (privat, PDF und Bilder bis 10 MB,
+  Pfad `<familie_id>/<reise_id>/<buchung_id>/<datei>`, nur die eigene Familie) wurde am 04.12. um 16:06 UTC über die
+  Management-API angelegt (Migration `anhaenge_speicher`, Zeit laut Postgres-Log), laut Thomas aus seiner
+  Cloud-Session. Das SQL steht jetzt in `supabase/aenderungen/2026-12-04-anhaenge-speicher.sql` und `schema.sql`;
+  einen Branch der Cloud-Session gibt es nicht. Offen: in der Cloud-Session nachsehen, ob dort noch nicht gepushte
+  Arbeit liegt.
 - **Rücksprung in die App nach dem Anmeldelink nicht am Handy geprüft:** gebaut und im Klicktest mit nachgebildetem
   Capacitor grün (#5); beim Test am 29.11. war die App nach dem Update noch angemeldet. Prüfen bei der nächsten Anmeldung.
 - **Zweite Person:** Konto anlegen (E-Mail, Zeile in `mitglieder` mit der Familie). E-Mail-Versand läuft seit
@@ -74,6 +71,8 @@ Läufe auf grün prüfen; Inhalte kommen aus dem privaten Repo (siehe README).
 
 ## Erledigt
 
+- **04.12.** SQL des Speichers `anhaenge` ins Repo geholt (Wortlaut aus Supabase, mit den live gesetzten Regeln
+  abgeglichen); Herkunft laut Thomas: seine Cloud-Session vom 04.12.
 - **04.12.** Ausgeliefert: #13, #14, #15 gemergt, Läufe Prüfung, Web-Seite und App auf `main` grün. Die Web-App enthält
   die Ferien 2028 und den Abgleich nach `eingegangen`; die APK im Release „neueste“ ist vom 04.12., 19:58 (UTC). SQL
   für `eingegangen` am 04.12. in Supabase angewendet (Migration `dokumente_eingegangen`; Spalte, Index, Funktion und
