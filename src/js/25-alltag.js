@@ -55,7 +55,7 @@ function tabAblauf(id, r) {
       '<div><label for="a-zeit">Uhrzeit</label><input id="a-zeit" type="time"></div></div>' +
       '<label for="a-was">Was</label><input id="a-was" maxlength="120" required placeholder="z. B. Abfahrt zu Hause, Zug nach Ljubljana">' +
       '<label for="a-wo">Wo oder Nummer (optional)</label><input id="a-wo" maxlength="120" placeholder="z. B. Gleis 11, Platz 45">' +
-      '<label for="a-link">Link (optional, z. B. eine Tour aus Gipfel &amp; Gasse: dort „Link teilen“)</label><input id="a-link" type="url" maxlength="300" placeholder="https://">' +
+      '<label for="a-link">Link (optional, z. B. eine Tour aus Gipfel &amp; Gasse: auf der Web-Seite bei der Tour „🔗 Link“)</label><input id="a-link" type="url" maxlength="300" placeholder="https://">' +
       '<button type="submit" class="haupt">Termin hinzufügen</button></form>' : '');
 }
 
