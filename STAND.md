@@ -5,8 +5,19 @@ Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es
 ## Offen
 
 - **Abgleich zwischen zwei Geräten nicht geprüft:** Anmeldung am PC (Web-App) und am Handy (APK) geht, Stand
-  29.11.2026. Offen: auf einem Gerät abhaken und auf dem anderen sehen; nach dem Test in der Tabelle `dokumente` die
-  Spalte `geaendert` ansehen (bis 29.11. hat noch kein Gerät geschrieben).
+  29.11.2026. Offen: auf einem Gerät abhaken und auf dem anderen sehen, dazu einmal offline am Handy ändern und
+  danach am PC öffnen (Nachladen nach Eingangszeit, #14). Danach in `dokumente` die Spalten `geaendert` und
+  `eingegangen` ansehen (bis 04.12. hat noch kein Gerät geschrieben: 4 Zeilen, alle aus dem Umzug). Beim ersten
+  Start nach dem Update lädt jedes Gerät einmal alles neu.
+- **Speicher `anhaenge` in Supabase ohne Gegenstück im Repo:** Migration `anhaenge_speicher` (04.12., 16:06, nicht
+  aus dieser Session) legt einen privaten Bucket für Anhänge an Buchungen an (PDF und Bilder bis 10 MB, Pfad
+  `<familie_id>/<reise_id>/<buchung_id>/<datei>`, Lesen, Hochladen und Löschen nur für die eigene Familie). Im Repo
+  gibt es dazu weder SQL noch Code noch PR. Herkunft eingegrenzt (04.12.): Die Migration kam über die
+  Management-API von Supabase (Log: „apply sql from post body“, Name in `schema_migrations`), also über ein
+  Claude-Werkzeug für Supabase, nicht über den SQL-Editor im Dashboard. Keine Code-Session auf dem PC hat sie angelegt
+  (alle Verläufe durchsucht, auch archivierte); um 16:06 UTC gab es keine Aktivität im Repo. Bleibt: ein Chat in
+  claude.ai oder in der App am Handy, oder eine Cloud-Session. Der Bucket ist leer. Thomas fragen; das SQL nach
+  `supabase/aenderungen/` und `schema.sql` holen, falls die Funktion kommt.
 - **Rücksprung in die App nach dem Anmeldelink nicht am Handy geprüft:** gebaut und im Klicktest mit nachgebildetem
   Capacitor grün (#5); beim Test am 29.11. war die App nach dem Update noch angemeldet. Prüfen bei der nächsten Anmeldung.
 - **Zweite Person:** Konto anlegen (E-Mail, Zeile in `mitglieder` mit der Familie). E-Mail-Versand läuft seit
@@ -19,8 +30,8 @@ Was Zenithora kann, steht im [README](README.md). Hier: was offen ist und wie es
 - **Zusammenspiel mit Gipfel & Gasse nur im Klicktest geprüft** (01.12.): Reise übergeben, Merkliste als Reiseziele,
   Tour im Ablauf, Einfall und Rückblick empfangen am Pixel ausprobieren; braucht den Bau von Gipfel & Gasse mit
   Übergabe.
-- **Nächste Funktionen** (Vorschlag 01.12., nicht entschieden): Dokumente und Tickets an Buchungen hängen (braucht
-  Supabase Storage mit Regeln je Familie). Später: Push-Erinnerungen, Kostenaufteilung, Teilen per Link (bräuchte
+- **Nächste Funktionen** (Vorschlag 01.12., nicht entschieden): Dokumente und Tickets an Buchungen hängen (der
+  Speicher dafür steht schon, siehe oben). Später: Push-Erinnerungen, Kostenaufteilung, Teilen per Link (bräuchte
   Lesen ohne Konto).
 - **Später:** Vereinigung mit Gipfel & Gasse (gemeinsames Konto für Touren und Tagebuch).
 
@@ -63,6 +74,10 @@ Läufe auf grün prüfen; Inhalte kommen aus dem privaten Repo (siehe README).
 
 ## Erledigt
 
+- **04.12.** Ausgeliefert: #13, #14, #15 gemergt, Läufe Prüfung, Web-Seite und App auf `main` grün. Die Web-App enthält
+  die Ferien 2028 und den Abgleich nach `eingegangen`; die APK im Release „neueste“ ist vom 04.12., 19:58 (UTC). SQL
+  für `eingegangen` am 04.12. in Supabase angewendet (Migration `dokumente_eingegangen`; Spalte, Index, Funktion und
+  Rechte geprüft).
 - **04.12.** Abgleich lädt nach Eingangszeit des Servers; abgelehnte Änderung blockiert die Warteschlange nicht mehr,
   Anzeige nennt die Art des Fehlers. Spalte per `supabase/aenderungen/2026-12-04-eingegangen.sql`. Klicktest
   `test/abgleich_test.js` mit nachgebildetem Supabase.
