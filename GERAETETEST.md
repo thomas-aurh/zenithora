@@ -65,9 +65,11 @@ danach wieder löschen.
 - [ ] **E3** Zenithora: **Merkliste** → **Merkliste an Gipfel & Gasse**. In Gipfel & Gasse erscheint die Liste
   „Zenithora – Merkliste“.
 - [ ] **E4** Am PC im Browser die Web-Seite von Gipfel & Gasse öffnen (https://thomas-aurh.github.io/gipfel-und-gasse/),
-  eine Tour öffnen und **🔗 Link** tippen; der Link liegt in der Zwischenablage. (In der App von Gipfel & Gasse ist
-  der Knopf ausgeblendet.) Zenithora am PC: Reiter **Ablauf** → neuer Termin, den Link einfügen, speichern. Am Termin
-  steht **Tour in Gipfel & Gasse**. Am Pixel in Zenithora darauf tippen: Die Tour öffnet sich in der App Gipfel & Gasse.
+  eine dort geplante Tour öffnen (keine GPX- oder aufgezeichnete Tour, da ist der Knopf gesperrt) und **🔗 Link**
+  tippen; der Link liegt in der Zwischenablage. (In der App von Gipfel & Gasse ist der Knopf ausgeblendet.) Zenithora
+  am PC: Reiter **Ablauf** → neuer Termin, den Link einfügen, speichern. Am Termin steht **Tour in Gipfel & Gasse**.
+  Am Pixel in Zenithora darauf tippen: Die App Gipfel & Gasse öffnet sich mit derselben Strecke, neu berechnet als
+  „Geteilte Tour“ (der Link trägt Wegpunkte und Profil, nicht den Namen).
 - [ ] **E5** Gipfel & Gasse: an einem Ort oder in einer Reiseziele-Liste **✦ An Zenithora**. Zenithora öffnet sich
   und fragt „Einfall aus Gipfel & Gasse merken“. **Ja, merken**; der Einfall steht in der Merkliste.
 - [ ] **E6** Gipfel & Gasse: an der Reise aus Zenithora im Tagebuch **↩ An Zenithora melden**. Zenithora öffnet den
