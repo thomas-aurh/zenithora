@@ -115,3 +115,15 @@ alter publication supabase_realtime add table public.dokumente;
 -- Wach-Abruf (GitHub-Workflow alle 3 Tage) ohne Anmeldung: liefert nur das Datum, keine Daten
 create function public.lebenszeichen() returns timestamptz language sql stable set search_path = public as $$ select now() $$;
 grant execute on function public.lebenszeichen() to anon;
+
+-- Anhänge an Buchungen (Tickets, Bestätigungen): privater Speicher, Pfad <familie_id>/<reise_id>/<buchung_id>/<datei>
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('anhaenge', 'anhaenge', false, 10485760, array['application/pdf', 'image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do nothing;
+
+create policy anhaenge_lesen on storage.objects for select to authenticated
+  using (bucket_id = 'anhaenge' and (storage.foldername(name))[1] = public.meine_familie()::text);
+create policy anhaenge_hochladen on storage.objects for insert to authenticated
+  with check (bucket_id = 'anhaenge' and (storage.foldername(name))[1] = public.meine_familie()::text);
+create policy anhaenge_loeschen on storage.objects for delete to authenticated
+  using (bucket_id = 'anhaenge' and (storage.foldername(name))[1] = public.meine_familie()::text);
