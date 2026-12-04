@@ -41,7 +41,7 @@ Darüberfahren mit der Maus den Grund.
 
 ## D. Reise-Alltag am Handy
 
-Für den Wetterbericht braucht es eine Reise, die in höchstens 16 Tagen beginnt. Dafür eine Test-Reise anlegen und
+Für den Wetterbericht braucht es eine Reise, die in höchstens 15 Tagen beginnt. Dafür eine Test-Reise anlegen und
 danach wieder löschen.
 
 - [ ] **D1** **Ideen** → bei einer Idee **Als Reise planen**. Im Reiter **Überblick** bei **Von** ein Datum in drei
@@ -64,8 +64,10 @@ danach wieder löschen.
 - [ ] **E2** Dasselbe noch einmal: Gipfel & Gasse legt nichts doppelt an, sondern aktualisiert die Liste.
 - [ ] **E3** Zenithora: **Merkliste** → **Merkliste an Gipfel & Gasse**. In Gipfel & Gasse erscheint die Liste
   „Zenithora – Merkliste“.
-- [ ] **E4** Gipfel & Gasse: bei einer Tour **Link teilen**. Zenithora: Reiter **Ablauf** → neuer Termin, den Link
-  einfügen, speichern. Am Termin steht **Tour in Gipfel & Gasse**; tippen öffnet die Tour in der App.
+- [ ] **E4** Am PC im Browser die Web-Seite von Gipfel & Gasse öffnen (https://thomas-aurh.github.io/gipfel-und-gasse/),
+  eine Tour öffnen und **🔗 Link** tippen; der Link liegt in der Zwischenablage. (In der App von Gipfel & Gasse ist
+  der Knopf ausgeblendet.) Zenithora am PC: Reiter **Ablauf** → neuer Termin, den Link einfügen, speichern. Am Termin
+  steht **Tour in Gipfel & Gasse**. Am Pixel in Zenithora darauf tippen: Die Tour öffnet sich in der App Gipfel & Gasse.
 - [ ] **E5** Gipfel & Gasse: an einem Ort oder in einer Reiseziele-Liste **✦ An Zenithora**. Zenithora öffnet sich
   und fragt „Einfall aus Gipfel & Gasse merken“. **Ja, merken**; der Einfall steht in der Merkliste.
 - [ ] **E6** Gipfel & Gasse: an der Reise aus Zenithora im Tagebuch **↩ An Zenithora melden**. Zenithora öffnet den
