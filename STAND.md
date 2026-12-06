@@ -5,6 +5,7 @@ sammelt [GERAETETEST.md](GERAETETEST.md).
 
 ## Offen
 
+
 - **Gerätetest steht aus** (04.12.): Checkliste in `GERAETETEST.md`, deckt die Punkte „Abgleich zwischen zwei
   Geräten“, „Rücksprung nach dem Anmeldelink“, „Reise-Alltag“ und „Zusammenspiel mit Gipfel & Gasse“ unten ab. Thomas
   konnte ihn am 04.12. nicht machen; noch kein Termin.
@@ -85,6 +86,13 @@ Läufe auf grün prüfen; Inhalte kommen aus dem privaten Repo (siehe README).
 
 ## Erledigt
 
+- **06.12.** Klima je Idee für die sieben neuen Ideen in Supabase (`inhalte`, Schlüssel `klima`) nachgetragen; jetzt
+  Klimadaten für alle 73 Ideen. Abruf bei Open-Meteo vom eigenen PC (aus der Cloud-Session Tageslimit). Gegenprobe:
+  eine vorhandene Idee über alle 12 Monate nachgerechnet, deckt sich genau (Regentage ab 1 mm).
+- **05.12.** Inhalte in Supabase (`inhalte`, Schlüssel `ideen`, nicht im Repo): sieben neue Ideen zu besonderen
+  Übernachtungen, dazu Unterkunftstipps in fünf vorhandenen Karten; jetzt 73 Ideen. Alle Angaben nur über die Websuche
+  geprüft (`geprueft: websuche`), die Seiten der Anbieter waren aus der Cloud-Session nicht abrufbar. Für die
+  Cloud-Sessions gibt es eine eigene Umgebung „zenithora“, die zusätzlich `archive-api.open-meteo.com` erlaubt.
 - **04.12.** Ausgeliefert: #17, #18, #19 gemergt, Läufe Prüfung, Web-Seite und App auf `main` grün; die Web-App
   enthält den neuen Hinweistext im Ablauf, die APK im Release „neueste“ ist vom 04.12., 20:46 (UTC). Nächster Schritt:
   Gerätetest nach `GERAETETEST.md`.
