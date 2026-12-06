@@ -5,10 +5,6 @@ sammelt [GERAETETEST.md](GERAETETEST.md).
 
 ## Offen
 
-- **Klima je Idee für die neuen Ideen vom 05.12. fehlt:** Open-Meteo lehnte am 05.12. und 06.12. jeden Abruf aus der
-  Cloud-Session mit dem Tageslimit ab (geteilte Adresse). Nachtrag über ein Skript am eigenen PC: erst eine
-  vorhandene Idee nachrechnen (Schwelle für Regentage bestätigen), dann eintragen. Bis dahin zeigen die neuen Karten
-  keine Klimatabelle.
 
 - **Gerätetest steht aus** (04.12.): Checkliste in `GERAETETEST.md`, deckt die Punkte „Abgleich zwischen zwei
   Geräten“, „Rücksprung nach dem Anmeldelink“, „Reise-Alltag“ und „Zusammenspiel mit Gipfel & Gasse“ unten ab. Thomas
@@ -90,6 +86,9 @@ Läufe auf grün prüfen; Inhalte kommen aus dem privaten Repo (siehe README).
 
 ## Erledigt
 
+- **06.12.** Klima je Idee für die sieben neuen Ideen in Supabase (`inhalte`, Schlüssel `klima`) nachgetragen; jetzt
+  Klimadaten für alle 73 Ideen. Abruf bei Open-Meteo vom eigenen PC (aus der Cloud-Session Tageslimit). Gegenprobe:
+  eine vorhandene Idee über alle 12 Monate nachgerechnet, deckt sich genau (Regentage ab 1 mm).
 - **05.12.** Inhalte in Supabase (`inhalte`, Schlüssel `ideen`, nicht im Repo): sieben neue Ideen zu besonderen
   Übernachtungen, dazu Unterkunftstipps in fünf vorhandenen Karten; jetzt 73 Ideen. Alle Angaben nur über die Websuche
   geprüft (`geprueft: websuche`), die Seiten der Anbieter waren aus der Cloud-Session nicht abrufbar. Für die
