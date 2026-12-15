@@ -32,10 +32,11 @@ sammelt [GERAETETEST.md](GERAETETEST.md).
 - **Zusammenspiel mit Gipfel & Gasse nur im Klicktest geprüft** (01.12.): Reise übergeben, Merkliste als Reiseziele,
   Tour im Ablauf, Einfall und Rückblick empfangen am Pixel ausprobieren; braucht den Bau von Gipfel & Gasse mit
   Übergabe.
-- **Supabase-Projekt pausiert** (15.12.): Das Projekt „zenithora“ steht auf INACTIVE; im kostenlosen Tarif pausiert
-  Supabase ein Projekt nach etwa einer Woche ohne Zugriffe. Solange es pausiert ist, gehen Anmeldung und Abgleich nicht;
-  die Apps arbeiten mit der letzten Kopie im Gerät. Vor dem Gerätetest wieder starten (Dashboard → Restore oder über
-  Claude). Nicht entschieden: regelmäßiger Zugriff, damit es nicht wieder pausiert.
+- **Supabase pausiert, wenn niemand zugreift** (15.12.): Das Projekt „zenithora“ stand am 15.12. auf INACTIVE; im
+  kostenlosen Tarif pausiert Supabase ein Projekt nach etwa einer Woche ohne Zugriffe. Dann gehen Anmeldung und
+  Abgleich nicht, die Apps arbeiten mit der Kopie im Gerät. Am 15.12. wieder gestartet (Daten vollständig: 4 Zeilen in
+  `dokumente`, letzter Eingang 04.12., 5 Inhalte, 1 Mitglied, Speicher `anhaenge` da). Nicht entschieden: regelmäßiger
+  Zugriff, damit es nicht wieder pausiert. Ohne den vor dem Gerätetest nachsehen.
 - **Rückblick-Link wartet am Gerät ungeprüft** (15.12.): Kommt ein Rückblick aus Gipfel & Gasse bei kaltem Start,
   öffnet Zenithora die Reise jetzt, sobald sie geladen ist (vorher nur, wenn man schon im Reiter Reisen war, und nach
   8 s verworfen). Im Klicktest mit 9 s Ladezeit grün; am Pixel bei E6 mitprüfen.
