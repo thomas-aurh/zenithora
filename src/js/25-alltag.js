@@ -171,6 +171,16 @@ function sicherungPruefen(text) {
   if (!n) return 'In der Datei sind keine Einträge, die Zenithora kennt.';
   return { dokumente: dok, n: n, erstellt: String(j.erstellt || '').slice(0, 10) };
 }
+// Letzte Sicherung auf diesem Gerät (nur das Datum, im Browser-Speicher); ab 30 Tagen mit Reisen ein deutlicher Hinweis
+var SICHER_ERINNERN_TAGE = 30;
+function letzteSicherung() { try { var v = localStorage.getItem('zenithora.sicherung'); return /^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : null; } catch (e) { return null; } }
+function sicherungStand() {
+  var l = letzteSicherung(), reisen = Object.keys(REISEN).length;
+  if (!l) return reisen ? '<p class="sicherung-stand alt">Auf diesem Gerät noch keine Sicherung gespeichert.</p>' : '';
+  var n = tageZwischen(l, heuteIso());
+  var text = 'Letzte Sicherung auf diesem Gerät: ' + (n <= 0 ? 'heute' : n === 1 ? 'gestern' : 'vor ' + n + ' Tagen') + ' (' + datumLang(l) + ').';
+  return '<p class="sicherung-stand' + (n >= SICHER_ERINNERN_TAGE && reisen ? ' alt' : '') + '">' + text + '</p>';
+}
 function blockSicherung() {
   var dis = S.schreiben ? '' : ' disabled', s = zustand.sicherung;
   var frage = s && s.dokumente
@@ -180,14 +190,18 @@ function blockSicherung() {
   return '<h2>Sicherung</h2>' +
     '<p class="hinweis">Alle eure Reisen mit Listen, Stimmen, Einfälle und Änderungen am Profil als eine Datei, zum Aufheben oder für ein neues Gerät. Ideen, Vorlagen und Klima gehören nicht dazu, sie liegen ohnehin in der Datenbank.</p>' +
     (S.art === 'db' ? '<p class="hinweis">Auf claude.ai geht die Sicherung nicht; in der Web-App oder auf dem Handy schon.</p>'
-      : '<div class="knoepfe"><button type="button" class="knopf-haupt" data-sicherung="speichern">Als Datei speichern</button>' +
+      : sicherungStand() + '<div class="knoepfe"><button type="button" class="knopf-haupt" data-sicherung="speichern">Als Datei speichern</button>' +
         '<button type="button" data-sicherung="waehlen"' + dis + '>Datei einlesen</button>' +
         '<input type="file" id="sicherung-datei" accept="application/json,.json" hidden></div>' + frage);
 }
 function sicherungSpeichern() {
   var dok = alleDokumente(); if (!dok) return;
   var text = JSON.stringify({ format: 'zenithora-sicherung', version: 1, erstellt: new Date().toISOString(), dokumente: dok }, null, 1);
-  speichereDatei('zenithora-sicherung-' + heuteIso() + '.json', text, 'application/json', 'Sicherung gespeichert (' + sicherungZaehlen(dok) + ' Einträge).');
+  speichereDatei('zenithora-sicherung-' + heuteIso() + '.json', text, 'application/json', 'Sicherung gespeichert (' + sicherungZaehlen(dok) + ' Einträge).').then(function (ok) {
+    if (!ok) return;
+    try { localStorage.setItem('zenithora.sicherung', heuteIso()); } catch (e) {}
+    if (zustand.sicht === 'familie') render();
+  });
 }
 function sicherungEinlesen() {
   var s = zustand.sicherung; if (!s || !s.dokumente || !S.schreiben) return;

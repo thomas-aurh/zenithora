@@ -81,5 +81,10 @@ const fall = (name, fn) => Promise.resolve().then(fn).then(() => { n++; console.
     assert.deepStrictEqual(abgelehnt, [2]);
     assert.deepStrictEqual(rest, []);
   });
+  await fall('Seiten: Filter hinter der letzten Zeile, Werte in Anführungszeichen', () => {
+    assert.strictEqual(s.hinterZeile({ eingegangen: '2027-01-01T12:00:00.5+00:00', pfad: 'reisen/r1/listen', id: 'pa"ck' }),
+      'eingegangen.gt."2027-01-01T12:00:00.5+00:00",and(eingegangen.eq."2027-01-01T12:00:00.5+00:00",pfad.gt."reisen/r1/listen"),' +
+      'and(eingegangen.eq."2027-01-01T12:00:00.5+00:00",pfad.eq."reisen/r1/listen",id.gt."pa\\"ck")');
+  });
   console.log('Abgleich: ' + n + ' Fälle in Ordnung');
 })();

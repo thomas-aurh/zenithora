@@ -399,11 +399,12 @@ function icsReise(id, r) {
   items('buchungen').forEach(function (b) { if (b.storno_bis) termin(id + '-storno-' + b.id, b.storno_bis, null, 'Letzter Tag kostenlos stornieren: ' + b.titel, r.titel + (b.nummer ? ', Nr. ' + b.nummer : ''), true); });
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Zenithora//DE', 'CALSCALE:GREGORIAN'].concat(ev, ['END:VCALENDAR']).join('\r\n') + '\r\n';
 }
+// Liefert true, wenn die Datei gespeichert oder geteilt wurde
 function speichereDatei(name, text, typ, meldung) {
   meldung = meldung || 'Kalenderdatei gespeichert.';
   if (S.downloads) {
-    return S.downloads.save({ filename: name, data: text }).then(function () { melde(meldung); },
-      function (e) { if (!(e && /cancel|declin|abort/i.test(String(e.code || e.message)))) melde('Die Datei wurde nicht gespeichert.'); });
+    return S.downloads.save({ filename: name, data: text }).then(function () { melde(meldung); return true; },
+      function (e) { if (!(e && /cancel|declin|abort/i.test(String(e.code || e.message)))) melde('Die Datei wurde nicht gespeichert.'); return false; });
   }
   // Android-App: ein Download-Link geht in der WebView nicht; Datei im Cache ablegen und über „Teilen“ anbieten
   // (Kalender, Drive, Mail …). Plugins @capacitor/filesystem und @capacitor/share.
@@ -411,8 +412,9 @@ function speichereDatei(name, text, typ, meldung) {
   if (pl && pl.Filesystem && pl.Share && cap.isNativePlatform && cap.isNativePlatform()) {
     return pl.Filesystem.writeFile({ path: name, data: text, directory: 'CACHE', encoding: 'utf8' }).then(function (r) {
       return pl.Share.share({ title: name, url: r.uri, dialogTitle: name });
-    }).then(function () { melde(meldung.replace('gespeichert', 'geteilt')); }, function (e) {
+    }).then(function () { melde(meldung.replace('gespeichert', 'geteilt')); return true; }, function (e) {
       if (!(e && /cancel|abbr/i.test(String(e.message || e)))) melde('Die Datei wurde nicht geteilt.');
+      return false;
     });
   }
   try {
@@ -420,8 +422,8 @@ function speichereDatei(name, text, typ, meldung) {
     var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
     melde(meldung);
-  } catch (e) { melde('Speichern geht hier nicht.'); }
-  return Promise.resolve();
+  } catch (e) { melde('Speichern geht hier nicht.'); return Promise.resolve(false); }
+  return Promise.resolve(true);
 }
 
 /* ---------- Rückblick nach der Reise ---------- */

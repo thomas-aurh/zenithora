@@ -32,16 +32,13 @@ sammelt [GERAETETEST.md](GERAETETEST.md).
 - **Zusammenspiel mit Gipfel & Gasse nur im Klicktest geprüft** (01.12.): Reise übergeben, Merkliste als Reiseziele,
   Tour im Ablauf, Einfall und Rückblick empfangen am Pixel ausprobieren; braucht den Bau von Gipfel & Gasse mit
   Übergabe.
-- **Kleinere Funde aus der Durchsicht vom 04.12.** (nur aus dem Code, nicht begonnen):
-  - Ist der Speicher im Gerät voll, gehen die Kopie und wartende Änderungen beim nächsten Start ohne Hinweis verloren:
-    `sbSchreib` (`src/js/02-sync.js`) und `lokalSchreib` (`src/js/00-kern.js`) verschlucken den Fehler. Einmal melden.
-  - Ein Rückblick-Link aus Gipfel & Gasse wird nach fester Zeit (8 s) verworfen, wenn die Reise noch nicht geladen ist
-    (`src/js/97-uebergabe.js`); bei kaltem Start mit langsamer Anmeldung kommt dann „Die Reise aus Gipfel & Gasse gibt es
-    in Zenithora nicht (mehr).“ Besser warten, bis der Abgleich geladen hat. Nicht nachgestellt.
-  - `sbLaden` holt beim ersten Laden (ohne Stand im Gerät) alle Zeilen in einer Abfrage ohne Seiten; Supabase begrenzt
-    die Zeilen je Abfrage (Projekteinstellung „Max Rows“, Wert nicht nachgesehen). Bei 4 Zeilen (04.12.) kein Thema,
-    bei vielen Reisen mit Listen später prüfen.
-  - Erinnerung an die Sicherung („letzte Sicherung vor N Tagen“) wäre ein kleiner Zusatz.
+- **Supabase-Projekt pausiert** (15.12.): Das Projekt „zenithora“ steht auf INACTIVE; im kostenlosen Tarif pausiert
+  Supabase ein Projekt nach etwa einer Woche ohne Zugriffe. Solange es pausiert ist, gehen Anmeldung und Abgleich nicht;
+  die Apps arbeiten mit der letzten Kopie im Gerät. Vor dem Gerätetest wieder starten (Dashboard → Restore oder über
+  Claude). Nicht entschieden: regelmäßiger Zugriff, damit es nicht wieder pausiert.
+- **Rückblick-Link wartet am Gerät ungeprüft** (15.12.): Kommt ein Rückblick aus Gipfel & Gasse bei kaltem Start,
+  öffnet Zenithora die Reise jetzt, sobald sie geladen ist (vorher nur, wenn man schon im Reiter Reisen war, und nach
+  8 s verworfen). Im Klicktest mit 9 s Ladezeit grün; am Pixel bei E6 mitprüfen.
 - **Nächste Funktionen** (Vorschlag 01.12., nicht entschieden): Dokumente und Tickets an Buchungen hängen (der
   Speicher dafür steht schon, siehe oben). Später: Push-Erinnerungen, Kostenaufteilung, Teilen per Link (bräuchte
   Lesen ohne Konto).
@@ -86,6 +83,15 @@ Läufe auf grün prüfen; Inhalte kommen aus dem privaten Repo (siehe README).
 
 ## Erledigt
 
+- **15.12.** Kleinere Funde aus der Durchsicht vom 04.12. erledigt, nur im Klicktest geprüft:
+  - Speicher im Gerät voll: einmal je Start eine Meldung (mit Supabase: offen lassen, bis „abgeglichen“ dasteht; ohne:
+    Sicherung speichern), statt Kopie und wartende Änderungen still zu verlieren (`speicherVoll`, `00-kern.js`).
+  - Rückblick-Link aus Gipfel & Gasse wartet auf das Laden statt fester 8 s, siehe oben.
+  - `sbLaden` lädt in Seiten: weiter hinter der letzten Zeile (Eingang, Pfad, Kennung), bis eine Seite leer ist; damit
+    ist „Max Rows“ egal. Kostet je Laden eine Abfrage mehr (die leere Seite).
+  - Laden läuft nicht mehr doppelt: Beim Start riefen Anmeldeereignis und Sitzungsabfrage beide `sbLaden`.
+  - Familie → Sicherung zeigt die letzte Sicherung auf diesem Gerät; rot, wenn es mit Reisen noch keine gibt oder sie
+    30 Tage alt ist. Merkt sich nur das Datum im Gerät, nicht in Supabase.
 - **06.12.** Klima je Idee für die sieben neuen Ideen in Supabase (`inhalte`, Schlüssel `klima`) nachgetragen; jetzt
   Klimadaten für alle 73 Ideen. Abruf bei Open-Meteo vom eigenen PC (aus der Cloud-Session Tageslimit). Gegenprobe:
   eine vorhandene Idee über alle 12 Monate nachgerechnet, deckt sich genau (Regentage ab 1 mm).
