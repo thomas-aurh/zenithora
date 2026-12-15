@@ -378,7 +378,10 @@ const pruefe = (bed, text) => { if (!bed) { FEHLER++; console.log('FEHLER  ' + t
   pruefe(icsA.includes('DTSTART:' + tage[2].replace(/-/g, '') + 'T073000') && icsA.includes('SUMMARY:Abfahrt zu Hause') && icsA.includes('TRIGGER:-PT1H'), 'Kalender: Ablauf mit Uhrzeit und Erinnerung');
 
   await a.click('[data-sicht="familie"]');
+  pruefe((await a.textContent('.sicherung-stand.alt')).includes('noch keine Sicherung'), 'Sicherung: Hinweis, dass auf diesem Gerät noch keine gespeichert ist');
   const [dS] = await Promise.all([a.waitForEvent('download'), a.click('[data-sicherung="speichern"]')]);
+  await a.waitForSelector('.sicherung-stand:not(.alt)');
+  pruefe((await a.textContent('.sicherung-stand')).includes('Letzte Sicherung auf diesem Gerät: heute'), 'Sicherung: Datum der letzten Sicherung');
   const sicherDatei = await dS.path(), sich = JSON.parse(fs.readFileSync(sicherDatei, 'utf8'));
   const rid = Object.keys(sich.dokumente.reisen || {})[0];
   pruefe(sich.format === 'zenithora-sicherung' && dS.suggestedFilename().startsWith('zenithora-sicherung-') && rid && sich.dokumente.reisen[rid].unterkunft.name === 'FeWo Seeblick' &&

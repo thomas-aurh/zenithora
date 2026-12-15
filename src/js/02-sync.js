@@ -67,13 +67,20 @@ function fehlerArt(r) {
   if (st >= 400) return 'abgelehnt';
   return 'server';
 }
-if (typeof module !== 'undefined' && module.exports) module.exports = { zusammenfuehren: zusammenfuehren, dokAnwenden: dokAnwenden, zeileAnwenden: zeileAnwenden, sichtbar: sichtbar, wsAbarbeiten: wsAbarbeiten, neuerStand: neuerStand, nachladenAb: nachladenAb, fehlerArt: fehlerArt };
+// Filter für PostgREST (or=…): Zeilen hinter z in der Reihenfolge Eingang, Pfad, Kennung. Werte in Anführungszeichen,
+// weil Zeitstempel Punkt und Doppelpunkt enthalten.
+function pgWert(v) { return '"' + String(v).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"'; }
+function hinterZeile(z) {
+  var e = pgWert(z.eingegangen), p = pgWert(z.pfad), i = pgWert(z.id);
+  return 'eingegangen.gt.' + e + ',and(eingegangen.eq.' + e + ',pfad.gt.' + p + '),and(eingegangen.eq.' + e + ',pfad.eq.' + p + ',id.gt.' + i + ')';
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = { hinterZeile: hinterZeile, zusammenfuehren: zusammenfuehren, dokAnwenden: dokAnwenden, zeileAnwenden: zeileAnwenden, sichtbar: sichtbar, wsAbarbeiten: wsAbarbeiten, neuerStand: neuerStand, nachladenAb: nachladenAb, fehlerArt: fehlerArt };
 
 /* ---------- Netz und Kopie im Gerät (nur im Browser) ---------- */
-var SB = { client: null, sitzung: null, familie: null, kopie: {}, ws: [], abgelehnt: [], abos: {}, kanal: null, sendet: false, stand: null, fehler: null, geladen: false };
+var SB = { laedt: null, client: null, sitzung: null, familie: null, kopie: {}, ws: [], abgelehnt: [], abos: {}, kanal: null, sendet: false, stand: null, fehler: null, geladen: false };
 var SB_SPALTEN = 'pfad,id,daten,geaendert,geloescht,eingegangen';
 function sbLies(k, def) { try { var v = localStorage.getItem('zt:sb:' + k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
-function sbSchreib(k, v) { try { localStorage.setItem('zt:sb:' + k, JSON.stringify(v)); } catch (e) {} }
+function sbSchreib(k, v) { try { localStorage.setItem('zt:sb:' + k, JSON.stringify(v)); } catch (e) { speicherVoll(e); } }
 function sbBereit() { return typeof window !== 'undefined' && !window.claude && !!window.supabase && !!(D.dienst && D.dienst.url && D.dienst.anonKey); }
 function sbMelden(pfad) { (SB.abos[pfad] || []).forEach(function (cb) { cb(sichtbar(SB.kopie[pfad])); }); }
 function sbKopieSichern() { sbSchreib('dok', SB.kopie); sbSchreib('ws', SB.ws); sbStatus(); }
@@ -144,7 +151,15 @@ function sbInhalte(zeilen) {
   sbSchreib('inhalte', inh);
   inhalteAnwenden(inh);
 }
+// Läuft schon ein Laden (Anmeldeereignis und Sitzungsabfrage beim Start, wieder sichtbar), wird es mitbenutzt
 function sbLaden() {
+  if (SB.laedt) return SB.laedt;
+  SB.laedt = sbLadenJetzt();
+  var fertig = function () { SB.laedt = null; };
+  SB.laedt.then(fertig, fertig);
+  return SB.laedt;
+}
+function sbLadenJetzt() {
   var c = SB.client;
   return c.from('mitglieder').select('familie_id,user_id,name').then(function (r) {
     if (r.error) throw r.error;
@@ -157,16 +172,29 @@ function sbLaden() {
   }).then(function (r) {
     if (r.error) throw r.error;
     sbInhalte(r.data || []);
-    var q = c.from('dokumente').select(SB_SPALTEN).order('eingegangen');
-    if (SB.stand) q = q.gt('eingegangen', nachladenAb(SB.stand));
-    return q;
-  }).then(function (r) {
-    if (r.error) throw r.error;
-    sbZeilen(r.data || []);
+    return sbSeiten(c, SB.stand ? nachladenAb(SB.stand) : null, null);
+  }).then(function () {
     SB.geladen = true; SB.fehler = null;
     sbLive();
     sbSenden();
     render();
+  });
+}
+// Dokumente seitenweise laden: Supabase liefert je Abfrage höchstens „Max Rows“ Zeilen (Projekteinstellung). Weiter
+// geht es hinter der letzten Zeile (Eingang, Pfad, Kennung), bis eine Seite leer ist; so fehlt keine Zeile, auch wenn
+// sich während des Ladens etwas ändert (die geänderte Zeile rückt mit neuem Eingang ans Ende).
+function sbSeiten(c, ab, nach) {
+  var q = c.from('dokumente').select(SB_SPALTEN).order('eingegangen').order('pfad').order('id');
+  if (ab) q = q.gt('eingegangen', ab);
+  if (nach) q = q.or(hinterZeile(nach));
+  return q.then(function (r) {
+    if (r.error) throw r.error;
+    var zeilen = r.data || [];
+    if (!zeilen.length) return;
+    sbZeilen(zeilen);
+    var letzte = zeilen[zeilen.length - 1];
+    if (nach && letzte.eingegangen === nach.eingegangen && letzte.pfad === nach.pfad && letzte.id === nach.id) return; // Schutz vor Endlosschleife
+    return sbSeiten(c, ab, letzte);
   });
 }
 function sbLive() {

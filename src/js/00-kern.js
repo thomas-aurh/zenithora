@@ -114,9 +114,9 @@ var GUG = 'https://thomas-aurh.github.io/gipfel-und-gasse/';
 function gugLink(k, name) { return GUG + '#ort-' + k[0].toFixed(5) + '_' + k[1].toFixed(5) + (name ? '~' + encodeURIComponent(name) : ''); }
 function osmLink(k, z) { return 'https://www.openstreetmap.org/?mlat=' + k[0] + '&mlon=' + k[1] + '#map=' + (z || 11) + '/' + k[0] + '/' + k[1]; }
 var meldTimer;
-function melde(text) {
+function melde(text, ms) {
   var m = $('meldung'); m.textContent = text; m.hidden = false;
-  clearTimeout(meldTimer); meldTimer = setTimeout(function () { m.hidden = true; }, 4000);
+  clearTimeout(meldTimer); meldTimer = setTimeout(function () { m.hidden = true; }, ms || 4000);
 }
 
 /* ---------- Speicher ----------
@@ -127,8 +127,19 @@ var lokaleAbos = {};
 // Browser-Speicher: Schlüssel zt:<pfad>; ältere Stände unter uk:<pfad> (Name Urlaubskompass) werden beim Lesen übernommen.
 function lokalLies(pfad) { try { return JSON.parse(localStorage.getItem('zt:' + pfad) || localStorage.getItem('uk:' + pfad) || '{}'); } catch (e) { return {}; } }
 function lokalSchreib(pfad, docs) {
-  try { localStorage.setItem('zt:' + pfad, JSON.stringify(docs)); } catch (e) {}
+  try { localStorage.setItem('zt:' + pfad, JSON.stringify(docs)); } catch (e) { speicherVoll(e); }
   (lokaleAbos[pfad] || []).forEach(function (cb) { cb(kopie(docs)); });
+}
+// Speicher im Gerät voll (localStorage, je nach Browser etwa 5 MB): einmal je Start sagen, was das heißt
+var speicherVollGemeldet = false;
+function speicherVoll(e) {
+  if (speicherVollGemeldet || typeof document === 'undefined') return;
+  speicherVollGemeldet = true;
+  if (typeof console !== 'undefined') console.warn('Speicher im Gerät voll', e);
+  // etwas später, damit die Meldung zur Änderung selbst („Gemerkt …“) sie nicht gleich überdeckt
+  setTimeout(function () { melde(S.art === 'supabase'
+    ? 'Der Speicher im Gerät ist voll. Was noch nicht abgeglichen ist, geht beim Schließen verloren: Zenithora mit Netz offen lassen, bis oben „abgeglichen“ steht.'
+    : 'Der Speicher im Browser ist voll: Änderungen sind nach dem Schließen weg. Familie → Sicherung → Als Datei speichern.', 12000); }, 300);
 }
 function abo(pfad, cb) {
   if (S.art === 'supabase') return sbAbo(pfad, cb);
