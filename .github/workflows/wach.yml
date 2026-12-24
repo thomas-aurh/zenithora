@@ -1,11 +1,16 @@
-# Hält das kostenlose Supabase-Projekt wach: Es wird nach etwa einer Woche ohne Anfragen pausiert, eine Reise-App
-# ruht aber oft wochenlang. Alle 3 Tage eine Anfrage ohne Anmeldung an die Funktion lebenszeichen() (liefert nur die
-# Uhrzeit, keine Daten). Adresse und öffentlicher Schlüssel stehen in src/daten/dienst.json.
+# Hält das kostenlose Supabase-Projekt wach. Supabase pausiert ein Projekt, das in einer Woche zu wenig Datenbank-
+# Abfragen bekommt; laut Doku reichen „typischerweise ein paar Anfragen am Tag“
+# (https://supabase.com/docs/guides/platform/free-project-pausing). Ein Abruf alle 3 Tage reichte nicht: Das Projekt
+# wurde am 15.12. und 23.12.2026 trotzdem pausiert. Darum jetzt dreimal am Tag zwei Anfragen ohne Anmeldung: die
+# Funktion lebenszeichen() (liefert nur die Uhrzeit) und eine Abfrage auf die Tabelle inhalte, die wegen des
+# Zeilenschutzes ohne Anmeldung leer zurückkommt, aber in der Datenbank wirklich läuft.
+# Adresse und öffentlicher Schlüssel stehen in src/daten/dienst.json.
+# Hinweis: GitHub schaltet geplante Läufe in öffentlichen Repos nach 60 Tagen ohne Änderung am Repo ab.
 name: Wach-Abruf
 
 on:
   schedule:
-    - cron: "17 5 */3 * *"
+    - cron: "17 5,13,21 * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,7 +26,10 @@ jobs:
           if [ ! -f src/daten/dienst.json ]; then echo "noch kein Supabase-Projekt eingetragen"; exit 0; fi
           url=$(jq -r .url src/daten/dienst.json); key=$(jq -r .anonKey src/daten/dienst.json)
           for n in 1 2 3; do
-            if curl -fsS -X POST "$url/rest/v1/rpc/lebenszeichen" -H "apikey: $key" -H "Authorization: Bearer $key" -H "Content-Type: application/json" -d '{}'; then echo; echo "wach"; exit 0; fi
+            if curl -fsS -X POST "$url/rest/v1/rpc/lebenszeichen" -H "apikey: $key" -H "Authorization: Bearer $key" -H "Content-Type: application/json" -d '{}' &&
+               curl -fsS "$url/rest/v1/inhalte?select=schluessel&limit=1" -H "apikey: $key" -H "Authorization: Bearer $key"; then
+              echo; echo "wach"; exit 0
+            fi
             sleep 20
           done
           echo "::error::Supabase antwortet nicht (pausiert?). Im Supabase-Dashboard das Projekt fortsetzen."

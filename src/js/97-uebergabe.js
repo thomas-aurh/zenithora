@@ -117,7 +117,16 @@ function rueckblickAusLink(n) {
   if (!rb) { melde('Der Link enthält keinen lesbaren Rückblick.'); return; }
   zustand.rueckblickNeu = rb;
   if (zustand.sicht === 'reisen' && zustand.reise === rb.reise && zustand.reiseTab === 'rueckblick') render(); else rueckblickOeffnen();
-  setTimeout(function () { if (zustand.rueckblickNeu === rb && !REISEN[rb.reise]) { zustand.rueckblickNeu = null; melde('Die Reise aus Gipfel & Gasse gibt es in Zenithora nicht (mehr).'); } }, 8000);
+  rueckblickWarten(rb, 0);
+}
+// Fehlt die Reise, warten und sie öffnen, sobald sie da ist; erst nach dem Laden aufgeben: beim kalten Start mit Anmeldung kommen die Reisen spät. Nach
+// 15 Minuten ohne Laden (kein Netz, nicht angemeldet) wird die Rückfrage verworfen.
+function rueckblickWarten(rb, n) {
+  if (zustand.rueckblickNeu !== rb) return;
+  if (REISEN[rb.reise]) { rueckblickOeffnen(); return; }
+  var geladen = S.art !== 'supabase' || SB.geladen;
+  if ((geladen && n >= 2) || n >= 900) { zustand.rueckblickNeu = null; melde('Die Reise aus Gipfel & Gasse gibt es in Zenithora nicht (mehr).'); return; }
+  setTimeout(function () { rueckblickWarten(rb, n + 1); }, 1000);
 }
 // Reise öffnen, sobald sie geladen ist (nach der Anmeldung kommen die Reisen erst etwas später)
 function rueckblickOeffnen() {

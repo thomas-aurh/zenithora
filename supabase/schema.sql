@@ -112,7 +112,7 @@ grant execute on function public.meine_familie() to authenticated;
 -- Live-Änderungen für die App
 alter publication supabase_realtime add table public.dokumente;
 
--- Wach-Abruf (GitHub-Workflow alle 3 Tage) ohne Anmeldung: liefert nur das Datum, keine Daten
+-- Wach-Abruf (GitHub-Workflow .github/workflows/wach.yml) ohne Anmeldung: liefert nur das Datum, keine Daten
 create function public.lebenszeichen() returns timestamptz language sql stable set search_path = public as $$ select now() $$;
 grant execute on function public.lebenszeichen() to anon;
 
