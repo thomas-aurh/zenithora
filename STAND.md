@@ -32,11 +32,13 @@ sammelt [GERAETETEST.md](GERAETETEST.md).
 - **Zusammenspiel mit Gipfel & Gasse nur im Klicktest geprüft** (01.12.): Reise übergeben, Merkliste als Reiseziele,
   Tour im Ablauf, Einfall und Rückblick empfangen am Pixel ausprobieren; braucht den Bau von Gipfel & Gasse mit
   Übergabe.
-- **Supabase pausiert, wenn niemand zugreift** (15.12.): Das Projekt „zenithora“ stand am 15.12. auf INACTIVE; im
-  kostenlosen Tarif pausiert Supabase ein Projekt nach etwa einer Woche ohne Zugriffe. Dann gehen Anmeldung und
-  Abgleich nicht, die Apps arbeiten mit der Kopie im Gerät. Am 15.12. wieder gestartet (Daten vollständig: 4 Zeilen in
-  `dokumente`, letzter Eingang 04.12., 5 Inhalte, 1 Mitglied, Speicher `anhaenge` da). Nicht entschieden: regelmäßiger
-  Zugriff, damit es nicht wieder pausiert. Ohne den vor dem Gerätetest nachsehen.
+- **Supabase pausiert trotz Wach-Abruf** (15.12., 23.12.): Das Projekt stand zweimal auf INACTIVE, obwohl der
+  Wach-Abruf (`.github/workflows/wach.yml`, seit 29.11.) alle 3 Tage grün lief; der vom 22.12. bekam noch eine Antwort
+  aus der Datenbank. Laut Supabase-Doku zählt „zu wenig Datenbank-Aktivität in einer Woche“, typischerweise reichen
+  „ein paar Anfragen am Tag“. Beide Male wieder gestartet, Daten jeweils vollständig. Seit 24.12. (mit dem Merge von
+  #23) dreimal am Tag zwei Anfragen, davon eine echte Tabellenabfrage auf `inhalte` (ohne Anmeldung leer). Ob das
+  reicht, sagt Supabase nicht genau: Ende Dezember nachsehen, ob das Projekt noch läuft. Sicher verhindert das
+  Pausieren nur der bezahlte Tarif (Pro).
 - **Rückblick-Link wartet am Gerät ungeprüft** (15.12.): Kommt ein Rückblick aus Gipfel & Gasse bei kaltem Start,
   öffnet Zenithora die Reise jetzt, sobald sie geladen ist (vorher nur, wenn man schon im Reiter Reisen war, und nach
   8 s verworfen). Im Klicktest mit 9 s Ladezeit grün; am Pixel bei E6 mitprüfen.
